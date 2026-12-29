@@ -160,7 +160,7 @@
     <div class="callout ok">
       <h3><span data-zh>发现二：可验证原语库 + 无梯度结构-参数分离，抹平 84.2% 小模型差距</span><span data-en>Finding 2: Verified Primitives + AutoTuner Close 84.2% of the Gap</span></h3>
       <p style="margin:0;">
-        <span data-zh>当我们将“文本提示”升级为<strong>单元测试验证过的纯 NumPy 领域原语库（<code>miniheuristic.opt.primitives</code>）+ 无梯度坐标搜索 <code>AutoTuner</code></strong>（<code>Harness v2</code>），平均仅需 <strong>41 行代码</strong>，MH-Score 就从 <code>32.65</code> 飙升至 <code>80.88</code>（抹平与最高档 Oracle <code>90.35</code> 之间 <strong>84.2%</strong> 的差距）。例如 <code>control_pendulum</code> 仅凭 49 次 CPU 无梯度搜索，ID 分数便从 <code>60.05</code> 跃升至 <code>91.26</code>。</span>
+        <span data-zh>当我们将“文本提示”升级为<strong>单元测试验证过的纯 NumPy 领域原语库（<code>miniheuristic.primitives</code>）+ 无梯度坐标搜索 <code>AutoTuner</code></strong>（<code>Harness v2</code>），平均仅需 <strong>41 行代码</strong>，MH-Score 就从 <code>32.65</code> 飙升至 <code>80.88</code>（抹平与最高档 Oracle <code>90.35</code> 之间 <strong>84.2%</strong> 的差距）。例如 <code>control_pendulum</code> 仅凭 49 次 CPU 无梯度搜索，ID 分数便从 <code>60.05</code> 跃升至 <code>91.26</code>。</span>
         <span data-en>Replacing prose hints with <strong>unit-tested pure-NumPy primitives + derivative-free <code>AutoTuner</code></strong> (<code>Harness v2</code>) vaulted MH-Score from <code>32.65</code> to <code>80.88</code> in just <strong>41 avg SLOC</strong>, closing <strong>84.2%</strong> of the gap to our <code>90.35</code> XHigh Oracle.</span>
       </p>
     </div>

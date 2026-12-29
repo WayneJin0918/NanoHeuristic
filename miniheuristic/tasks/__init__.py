@@ -1,26 +1,9 @@
-"""Task registry for MiniHeuristic."""
+"""Downstream task suite for MiniHeuristic (registered in canonical benchmark order)."""
 
-from __future__ import annotations
+from miniheuristic.tasks import control_pendulum as _t1  # noqa: F401
+from miniheuristic.tasks import vision_shapetex as _t2  # noqa: F401
+from miniheuristic.tasks import game_hexgrid as _t3  # noqa: F401
+from miniheuristic.tasks import plan_logistics as _t4  # noqa: F401, I001
+from miniheuristic.tasks._base import TASK_REGISTRY, BaseTask, TaskEvalResult, register_task
 
-from miniheuristic.tasks.base import BaseTask, TaskEvalResult
-from miniheuristic.tasks.control_pendulum import ControlPendulumTask
-from miniheuristic.tasks.game_hexgrid import GameHexGridTask
-from miniheuristic.tasks.plan_logistics import PlanGridLogisticsTask
-from miniheuristic.tasks.vision_shapetex import VisionShapeTexTask
-
-TASK_REGISTRY: dict[str, BaseTask] = {
-    "control_pendulum": ControlPendulumTask(),
-    "vision_shapetex": VisionShapeTexTask(),
-    "game_hexgrid": GameHexGridTask(),
-    "plan_logistics": PlanGridLogisticsTask(),
-}
-
-__all__ = [
-    "BaseTask",
-    "TaskEvalResult",
-    "ControlPendulumTask",
-    "VisionShapeTexTask",
-    "GameHexGridTask",
-    "PlanGridLogisticsTask",
-    "TASK_REGISTRY",
-]
+__all__ = ["BaseTask", "TASK_REGISTRY", "TaskEvalResult", "register_task"]

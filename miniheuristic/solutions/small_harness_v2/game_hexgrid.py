@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from miniheuristic.opt.primitives import (
+from miniheuristic.primitives import (
     hex_canonicalize,
     hex_resistance_score,
     hex_shortest_path,
@@ -20,7 +20,6 @@ PARAMS = {
 class HexPolicy:
     def select_move(self, board: np.ndarray, player: int, step: int) -> tuple[int, int]:
         cb = hex_canonicalize(board, player)
-        n = cb.shape[0]
         empties = list(zip(*np.where(cb == 0)))
         if len(empties) == 1:
             r, c = int(empties[0][0]), int(empties[0][1])

@@ -49,7 +49,7 @@ Inspecting the generated code revealed why:
 - Furthermore, when given a long prompt describing an external library without pre-wired imports, `Flash-Lite` even defaulted back to rewriting buggy boilerplate from scratch.
 
 ### Reflection 3: Verified Primitives + Structure-Parameter Separation Closes 84.2% of the Gap
-When we shifted from *prose hints* (`Harness v1`) to **executable, unit-tested, domain-general primitives (`miniheuristic.opt.primitives`) + derivative-free `AutoTuner` (`Harness v2`)**:
+When we shifted from *prose hints* (`Harness v1`) to **executable, unit-tested, domain-general primitives (`miniheuristic.primitives`) + derivative-free `AutoTuner` (`Harness v2`)**:
 - `control_pendulum` jumped from `1.58 → 91.26` ID (`64.56` OOD) — `AutoTuner` alone added **+31.2 ID points (`60.05 → 91.26`)** in 49 CPU evals with zero gradient descent.
 - `game_hexgrid` jumped from `12.50 → 100.00` ID and **`85.00%` blind OOD win rate** against the stronger 2-ply tactical opponent.
 - Overall MH-Score leaped from **`32.65 → 80.88`**, closing **84.2%** of the gap between `Small-Raw` (`36.87`) and the `Gemini Neon (XHigh)` Oracle (`90.35`), in just **41 SLOC average**!

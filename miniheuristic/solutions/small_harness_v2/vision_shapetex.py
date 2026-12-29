@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from miniheuristic.opt.primitives import (
+from miniheuristic.primitives import (
     closed_form_rbf_ridge_fit,
     closed_form_rbf_ridge_predict,
     extract_invariant_shape_texture,

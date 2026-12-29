@@ -96,10 +96,12 @@ $$\text{MH-Score} = 0.35 \cdot \text{ID} + 0.45 \cdot \text{OOD} + 0.10 \cdot \t
 
 ---
 
-## Small-Model HL Harness
+## Minimalist Architecture (`miniheuristic/`)
 
-- `miniheuristic/opt/harness_opt.py`: `FailureSlicer` (structured error-mode diagnostics), `AutoTuner` (derivative-free coordinate pattern search on `PARAMS`), `EvolutionArchive` (MAP-Elites / rollback), and `HeuristicKit`.
-- `miniheuristic/opt/primitives.py`: Compact, unit-tested, pure-NumPy/stdlib domain primitives (`swingup_energy_control`, `upright_lqr_control`, `extract_invariant_shape_texture`, `closed_form_rbf_ridge_fit`, `hex_resistance_score`, `grid_bfs_distances`) that let small models focus on composition & invariants instead of debugging low-level math.
+- `miniheuristic/eval.py`: Unified AST `IntegrityGuard`, 5-pillar `H-Eval` scorer, `evaluate_suite()`, and `verify_submission()`.
+- `miniheuristic/opt.py`: `FailureSlicer` (structured error-mode diagnostics) and `AutoTuner` (derivative-free coordinate search on `PARAMS`, ID-only).
+- `miniheuristic/primitives.py`: Compact, vectorized pure-NumPy/stdlib domain primitives (`swingup_energy_control`, `upright_lqr_control`, `extract_invariant_shape_texture`, `closed_form_rbf_ridge_fit`, `hex_resistance_score`, `grid_bfs_distances`).
+- `miniheuristic/tasks/`: 4 self-contained `@register_task` downstream benchmarks — adding a new community task requires **only 1 file**.
 
 ---
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from miniheuristic.opt.primitives import grid_bfs_distances
+from miniheuristic.primitives import grid_bfs_distances
 
 PARAMS = {
     "safety_margin": 1,
