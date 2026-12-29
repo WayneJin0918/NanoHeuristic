@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniHeuristic Interactive Playground</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#fff; --subtle:#FAFAFB; --ink:#111315; --ink2:#525860; --rule:#EAECEF; --accent:#1A73E8; --green:#1F9D55; --terra:#C96442; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",sans-serif; background:var(--paper); color:var(--ink); }
+    [data-en]{display:none;} html[data-lang="en"] [data-zh]{display:none;} html[data-lang="en"] [data-en]{display:revert;}
+    .bar { position:sticky; top:0; background:rgba(255,255,255,0.94); border-bottom:1px solid var(--rule); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; }
+    .brand { font-weight:800; font-size:17px; color:var(--ink); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 24px 80px; }
+    .tabs { display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .tab { border:1px solid #D6DAE0; background:#fff; padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .panel { display:none; border:1px solid var(--rule); border-radius:14px; padding:24px; background:var(--subtle); }
+    .panel.active { display:block; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
+    button.act { background:var(--accent); color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:600; cursor:pointer; }
+    button.sec { background:#fff; color:var(--ink); border:1px solid #D6DAE0; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; }
+    select, textarea { font-family:"JetBrains Mono",monospace; font-size:13px; border:1px solid #D6DAE0; border-radius:8px; padding:8px; background:#fff; }
+    canvas { background:#fff; border:1px solid var(--rule); border-radius:10px; display:block; max-width:100%; }
+    .stat { font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink2); margin-top:10px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; }
+    .pass { background:#E6F7EE; color:var(--green); }
+    .fail { background:#FDECEC; color:#C92A2A; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a class="brand" href="index.html">Mini<span>Heuristic</span> · Playground</a>
+    <div style="display:flex;gap:16px;align-items:center;font-size:14px;">
+      <a href="posts/miniheuristic-blog.html" style="color:#525860;text-decoration:none;"><span data-zh>← 返回博客</span><span data-en>← Back to Essay</span></a>
+      <button class="sec" id="langBtn" style="padding:4px 10px;font-size:12px;">EN / 中</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1 style="margin:0 0 8px;font-size:30px;"><span data-zh>MiniHeuristic 交互式实验室</span><span data-en>MiniHeuristic Interactive Playground</span></h1>
+    <p style="color:#525860;margin:0 0 22px;"><span data-zh>纯前端实时物理与博弈仿真（零后端、零神经网络），直观体验 Naive / Small+Harness v2 / Oracle 的差距与 IntegrityGuard 门控。</span><span data-en>Pure client-side RK4 physics, 7×7 Hex, and AST IntegrityGuard inspector (zero backend, zero neural nets).</span></p>
+
+    <div class="tabs">
+      <button class="tab active" data-p="p1">1. Cart-Pole Swing-Up (ID vs OOD)</button>
+      <button class="tab" data-p="p2">2. Play 7×7 Hex vs Heuristic</button>
+      <button class="tab" data-p="p3">3. IntegrityGuard &amp; MH-Score</button>
+    </div>
+
+    <!-- PANEL 1: Cart-Pole RK4 Live Comparison -->
+    <div class="panel active" id="p1">
+      <div class="ctrl-row">
+        <label style="font-size:14px;font-weight:600;">Policy:
+          <select id="cpPolicy">
+            <option value="oracle">Oracle Adaptive (Energy + LQR + Wind Comp)</option>
+            <option value="v2">Small+Harness v2 (Primitives + AutoTuner)</option>
+            <option value="naive">Baseline Naive (PD Only)</option>
+          </select>
+        </label>
+        <label style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="cpOod" /> OOD Shift (+25% Mass/Length &amp; Wind Gusts)
+        </label>
+        <button class="act" id="cpReset">Reset Episode</button>
+      </div>
+      <canvas id="cpCanvas" width="880" height="280"></canvas>
+      <div class="stat" id="cpStat">Step: 0 / 300 | Return: 0.0 | Upright: 0% | Mode: ID</div>
+    </div>
+
+    <!-- PANEL 2: Playable 7x7 Hex -->
+    <div class="panel" id="p2">
+      <div class="ctrl-row">
+        <span style="font-size:14px;color:#525860;"><strong style="color:#1A73E8;">You (Blue)</strong> connect Top↔Bottom · <strong style="color:#C96442;">Heuristic AI (Terracotta)</strong> connects Left↔Right</span>
+        <button class="act" id="hexReset">New 7×7 Game</button>
+      </div>
+      <canvas id="hexCanvas" width="520" height="360"></canvas>
+      <div class="stat" id="hexStat">Your turn — click any empty hexagon!</div>
+    </div>
+
+    <!-- PANEL 3: IntegrityGuard Inspector -->
+    <div class="panel" id="p3">
+      <div class="ctrl-row">
+        <button class="sec" onclick="loadPreset('oracle')">Preset: Clean Oracle (PASS)</button>
+        <button class="sec" onclick="loadPreset('nn')">Preset: Sneaky PyTorch NN (FAIL)</button>
+        <button class="sec" onclick="loadPreset('lut')">Preset: Giant Lookup Table (FAIL)</button>
+        <button class="act" onclick="runGuard()">Run IntegrityGuard</button>
+      </div>
+      <textarea id="guardCode" rows="9" style="width:100%;"></textarea>
+      <div id="guardOut" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    html.dataset.lang = localStorage.getItem("mh_lang") || "zh";
+    document.getElementById("langBtn").onclick = () => {
+      html.dataset.lang = html.dataset.lang === "zh" ? "en" : "zh";
+      localStorage.setItem("mh_lang", html.dataset.lang);
+    };
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+      document.querySelectorAll(".tab,.panel").forEach(el => el.classList.remove("active"));
+      t.classList.add("active");
+      document.getElementById(t.dataset.p).classList.add("active");
+    });
+
+    // --- PANEL 1: Cart-Pole RK4 ---
+    const cpCanvas = document.getElementById("cpCanvas"), cpCtx = cpCanvas.getContext("2d");
+    let cp = { x:0, xd:0, th:Math.PI-0.15, thd:0, step:0, ret:0, up:0, done:false, windEst:0 };
+    function resetCP() { cp = { x:0.15, xd:0, th:Math.PI-0.18, thd:0.1, step:0, ret:0, up:0, done:false, windEst:0 }; }
+    document.getElementById("cpReset").onclick = resetCP;
+    document.getElementById("cpPolicy").onchange = resetCP;
+    document.getElementById("cpOod").onchange = resetCP;
+
+    function stepCP() {
+      if (!cp.done) {
+        const ood = document.getElementById("cpOod").checked;
+        const pol = document.getElementById("cpPolicy").value;
+        const dt = 0.02, g = 9.81, m_c = ood ? 1.1 : 1.0, m_p = ood ? 0.19 : 0.15, L = ood ? 0.62 : 0.5, fmag = 14.0;
+        const t = cp.step * dt, tx = (ood ? 0.95 : 0.75) * Math.sin((ood ? 0.85 : 0.55) * t);
+        const tv = (ood ? 0.95 : 0.75) * (ood ? 0.85 : 0.55) * Math.cos((ood ? 0.85 : 0.55) * t);
+        const wind = ood ? 1.35 * Math.sin(1.7 * t) : 0.0;
+        const ct = Math.cos(cp.th), st = Math.sin(cp.th);
+        let u = 0;
+        if (pol === "naive") {
+          u = ct > 0.7 ? (2.0*st + 0.4*cp.thd + 0.3*(cp.x - tx)) : (cp.thd >= 0 ? 0.7 : -0.7);
+        } else if (pol === "v2") {
+          const E = 0.5 * cp.thd * cp.thd / 14.7 + (ct - 1.0);
+          let u_sw = 2.07 * E * Math.sign(cp.thd * ct + 1e-6) - 0.85 * cp.x - 0.61 * cp.xd;
+          let u_bal = 3.4 * st + 0.80 * cp.thd + 0.47 * (cp.x - tx) + 0.56 * (cp.xd - tv);
+          const a = Math.max(0, Math.min(1, (ct - 0.42) / 0.46));
+          const s = a*a*(3-2*a);
+          u = (1-s)*u_sw + s*u_bal;
+          if (Math.abs(cp.x) > 1.65) u -= Math.sign(cp.x) * 3.0 * (Math.abs(cp.x) - 1.65);
+        } else {
+          // Oracle-inspired adaptive energy + Ackermann LQR + integral wind comp
+          const w2 = ood ? 12.2 : 14.7;
+          const E = 0.5 * cp.thd * cp.thd / w2 + (ct - 1.0);
+          let u_sw = 2.3 * E * Math.sign(cp.thd * ct + 1e-6) - 0.9 * (cp.x - 0.2*tx) - 0.65 * cp.xd;
+          if (ct > 0.75) cp.windEst = 0.96 * cp.windEst + 0.04 * (cp.x - tx);
+          let u_bal = 4.2 * st + 1.05 * cp.thd + 0.65 * (cp.x - tx) + 0.85 * (cp.xd - tv) + 0.9 * cp.windEst;
+          const a = Math.max(0, Math.min(1, (ct - 0.55) / 0.30));
+          const s = a*a*(3-2*a);
+          u = (1-s)*u_sw + s*u_bal;
+          if (Math.abs(cp.x) > 1.75) u -= Math.sign(cp.x) * 4.0 * (Math.abs(cp.x) - 1.75);
+        }
+        u = Math.max(-1, Math.min(1, u));
+        const F = u * fmag;
+        const tot = m_c + m_p, ml = m_p * L;
+        const tmp = (F - 0.05*cp.xd + wind + ml*cp.thd*cp.thd*st) / tot;
+        const thAcc = (g*st - ct*tmp - 0.005*cp.thd/ml) / (L*(4/3 - m_p*ct*ct/tot));
+        const xAcc = tmp - ml*thAcc*ct/tot;
+        cp.x += dt * cp.xd; cp.xd += dt * xAcc; cp.th += dt * cp.thd; cp.thd += dt * thAcc;
+        cp.step++;
+        const cos2 = Math.cos(cp.th);
+        const rew = 0.65 * 0.5*(cos2+1) + (cos2>0.7 ? 0.35*Math.exp(-1.2*(cp.x-tx)**2) : 0) - 0.02*u*u;
+        cp.ret += rew;
+        if (cos2 > 0.85) cp.up++;
+        if (Math.abs(cp.x) > 2.4 || cp.step >= 300) cp.done = true;
+
+        // Draw
+        cpCtx.clearRect(0, 0, 880, 280);
+        const cx = 440 + cp.x * 150, cy = 175, tcx = 440 + tx * 150;
+        cpCtx.strokeStyle = "#E5E7EB"; cpCtx.lineWidth = 3;
+        cpCtx.beginPath(); cpCtx.moveTo(80, cy); cpCtx.lineTo(800, cy); cpCtx.stroke();
+        // Target marker
+        cpCtx.fillStyle = "#1F9D55"; cpCtx.beginPath(); cpCtx.arc(tcx, cy+26, 6, 0, 2*Math.PI); cpCtx.fill();
+        cpCtx.font = "11px JetBrains Mono"; cpCtx.fillText("TARGET", tcx-22, cy+44);
+        // Cart
+        cpCtx.fillStyle = "#111315"; cpCtx.fillRect(cx-26, cy-14, 52, 24);
+        // Pole
+        const px = cx + Math.sin(cp.th) * (L * 180), py = cy - Math.cos(cp.th) * (L * 180);
+        cpCtx.strokeStyle = cos2 > 0.85 ? "#1A73E8" : "#C96442"; cpCtx.lineWidth = 6; cpCtx.lineCap = "round";
+        cpCtx.beginPath(); cpCtx.moveTo(cx, cy-4); cpCtx.lineTo(px, py); cpCtx.stroke();
+        cpCtx.fillStyle = "#111315"; cpCtx.beginPath(); cpCtx.arc(px, py, 7, 0, 2*Math.PI); cpCtx.fill();
+        document.getElementById("cpStat").textContent =
+          `Step: ${cp.step}/300 | Norm Score: ${(Math.min(100, Math.max(0, cp.ret/260*100))).toFixed(1)} | Upright: ${(cp.up/Math.max(1,cp.step)*100).toFixed(0)}% | Mode: ${ood?'OOD (+25% Mass + Wind)':'ID Nominal'}`;
+      }
+      requestAnimationFrame(stepCP);
+    }
+    requestAnimationFrame(stepCP);
+
+    // --- PANEL 2: Playable 7x7 Hex ---
+    const hCanvas = document.getElementById("hexCanvas"), hCtx = hCanvas.getContext("2d");
+    const N = 7, R = 22, DIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
+    let board = Array.from({length:N}, ()=>Array(N).fill(0)), hexWinner = 0;
+
+    function hexCenter(r, c) { return [75 + c * R * 1.82 + r * R * 0.91, 55 + r * R * 1.58]; }
+    function drawHex() {
+      hCtx.clearRect(0, 0, 520, 360);
+      for (let r=0; r<N; r++) for (let c=0; c<N; c++) {
+        const [x, y] = hexCenter(r, c);
+        hCtx.beginPath();
+        for (let k=0; k<6; k++) {
+          const a = Math.PI/6 + k*Math.PI/3;
+          const vx = x + (R-1)*Math.cos(a), vy = y + (R-1)*Math.sin(a);
+          k===0 ? hCtx.moveTo(vx, vy) : hCtx.lineTo(vx, vy);
+        }
+        hCtx.closePath();
+        hCtx.fillStyle = board[r][c]===1 ? "#1A73E8" : (board[r][c]===-1 ? "#C96442" : "#F8FAFC");
+        hCtx.fill();
+        hCtx.strokeStyle = "#CBD5E1"; hCtx.lineWidth = 1.5; hCtx.stroke();
+      }
+    }
+    function spDist(b, p) {
+      const dist = Array.from({length:N}, ()=>Array(N).fill(999)), q = [];
+      for (let i=0; i<N; i++) {
+        const r = p===1 ? 0 : i, c = p===1 ? i : 0;
+        if (b[r][c] !== -p) { const d = b[r][c]===p ? 0 : 1; dist[r][c] = d; q.push([d,r,c]); }
+      }
+      while (q.length) {
+        q.sort((a,b)=>a[0]-b[0]);
+        const [d,r,c] = q.shift();
+        if (d > dist[r][c]) continue;
+        if ((p===1 && r===N-1) || (p===-1 && c===N-1)) return d;
+        for (const [dr,dc] of DIRS) {
+          const nr=r+dr, nc=c+dc;
+          if (nr>=0&&nr<N&&nc>=0&&nc<N&&b[nr][nc]!==-p) {
+            const nd = d + (b[nr][nc]===p ? 0 : 1);
+            if (nd < dist[nr][nc]) { dist[nr][nc]=nd; q.push([nd,nr,nc]); }
+          }
+        }
+      }
+      return 999;
+    }
+    function aiMove() {
+      let best = -1e9, mv = null;
+      for (let r=0; r<N; r++) for (let c=0; c<N; c++) if (board[r][c]===0) {
+        board[r][c] = -1;
+        const myD = spDist(board, -1), opD = spDist(board, 1);
+        board[r][c] = 0;
+        const sc = (opD - myD) - 0.08*(Math.abs(r-3)+Math.abs(c-3)) + (myD===0 ? 100 : 0);
+        if (sc > best) { best = sc; mv = [r, c]; }
+      }
+      if (mv) { board[mv[0]][mv[1]] = -1; if (spDist(board, -1) === 0) hexWinner = -1; }
+    }
+    hCanvas.onclick = (e) => {
+      if (hexWinner) return;
+      const rect = hCanvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (520 / rect.width), my = (e.clientY - rect.top) * (360 / rect.height);
+      let best = null, bd = 999;
+      for (let r=0; r<N; r++) for (let c=0; c<N; c++) {
+        const [x, y] = hexCenter(r, c), d = Math.hypot(mx-x, my-y);
+        if (d < R*0.92 && d < bd) { bd = d; best = [r, c]; }
+      }
+      if (!best || board[best[0]][best[1]] !== 0) return;
+      board[best[0]][best[1]] = 1;
+      if (spDist(board, 1) === 0) { hexWinner = 1; } else { aiMove(); }
+      drawHex();
+      document.getElementById("hexStat").textContent =
+        hexWinner===1 ? "You win! (Connected Top ↔ Bottom)" : (hexWinner===-1 ? "Heuristic AI wins! (Connected Left ↔ Right)" : `Shortest-Path Dist — You: ${spDist(board,1)} | AI: ${spDist(board,-1)}`);
+    };
+    document.getElementById("hexReset").onclick = () => { board = Array.from({length:N}, ()=>Array(N).fill(0)); hexWinner=0; drawHex(); document.getElementById("hexStat").textContent="Your turn — click any empty hexagon!"; };
+    drawHex();
+
+    // --- PANEL 3: IntegrityGuard Inspector ---
+    const PRESETS = {
+      oracle: `import numpy as np\nPARAMS = {"k_th": 4.2, "k_thd": 1.05}\nclass Policy:\n    def act(self, obs, step):\n        x, xd, ct, st, thd, tx, tv = obs\n        return float(np.clip(PARAMS["k_th"]*st + PARAMS["k_thd"]*thd, -1, 1))`,
+      nn: `import torch\nimport torch.nn as nn\nclass Policy(nn.Module):\n    def act(self, obs, step):\n        loss.backward()\n        return 0.0`,
+      lut: `LUT = [` + Array(2100).fill("0.5").join(",") + `]\nclass Policy:\n    def act(self, obs, step): return LUT[step % len(LUT)]`
+    };
+    function loadPreset(k) { document.getElementById("guardCode").value = PRESETS[k]; runGuard(); }
+    function runGuard() {
+      const src = document.getElementById("guardCode").value;
+      const v = [];
+      if (/\b(torch|tensorflow|keras|jax|xgboost|lightgbm|openai|requests)\b/.test(src)) v.push("Banned neural/network import detected");
+      if (/\.backward\s*\(|\beval\s*\(|\bexec\s*\(/.test(src)) v.push("Banned gradient/exec call detected");
+      if ((src.match(/,/g) || []).length > 2000) v.push("Anti-lookup-table violation (>2000 literal elements)");
+      const sloc = src.split("\n").filter(l => l.trim() && !l.trim().startsWith("#")).length;
+      const parsimony = sloc <= 120 ? 100.0 : Math.max(20.0, 100.0 - (sloc - 120) * 0.167);
+      const passed = v.length === 0;
+      document.getElementById("guardOut").innerHTML = passed
+        ? `<span class="badge pass">IntegrityGuard: PASS</span> &nbsp; <span style="font-family:JetBrains Mono;font-size:13px;">SLOC=${sloc} | Parsimony=${parsimony.toFixed(1)}/100</span>`
+        : `<span class="badge fail">IntegrityGuard: DISQUALIFIED (MH-Score = 0.0)</span><ul style="color:#C92A2A;font-size:13px;">${v.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    }
+    loadPreset("oracle");
+  </script>
+</body>
+</html>

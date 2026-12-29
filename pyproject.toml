@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miniheuristic"
+version = "0.1.0"
+description = "MiniHeuristic: Principled Evaluation, Optimization, and Small-Model Empowerment for Heuristic Learning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Weiyang Jin", email = "wayneyjin@gmail.com"}]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+miniheuristic = "miniheuristic.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["miniheuristic*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["miniheuristic/solutions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

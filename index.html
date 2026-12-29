@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniHeuristic | Research Blog &amp; Interactive Lab</title>
+  <meta name="description" content="MiniHeuristic — Principled evaluation, gradient-free optimization, and small-model empowerment for Heuristic Learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --paper-subtle: #FAFAFB;
+      --ink: #111315;
+      --ink-2: #525860;
+      --ink-3: #858C94;
+      --rule: #EAECEF;
+      --rule-strong: #D6DAE0;
+      --accent: #1A73E8;
+      --green: #1F9D55;
+      --terra: #C96442;
+      --purple: #6F42C1;
+      --max-w: 960px;
+      --gutter: 28px;
+      --font-sans: "Hanken Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--paper); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    [data-en] { display: none; }
+    html[data-lang="en"] [data-zh] { display: none; }
+    html[data-lang="en"] [data-en] { display: revert; }
+
+    .site-bar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+    .site-bar-inner { max-width: calc(var(--max-w) + 2*var(--gutter)); margin: 0 auto; min-height: 60px; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; }
+    .brand span { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav a { color: var(--ink-2); }
+    .nav a:hover, .nav a.active { color: var(--ink); font-weight: 600; }
+    .lang-btn { border: 1px solid var(--rule-strong); background: var(--paper); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .wrap { max-width: calc(var(--max-w) + 2*var(--gutter)); margin: 0 auto; padding: 48px var(--gutter) 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: #EEF4FF; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    h1 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.15; letter-spacing: -0.03em; margin: 16px 0 14px; }
+    .subtitle { font-size: 18px; color: var(--ink-2); max-width: 740px; margin: 0 0 32px; }
+
+    .hero-card { border: 1px solid var(--rule); border-radius: 16px; padding: 32px; background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%); box-shadow: 0 4px 20px rgba(17,19,21,0.04); margin-bottom: 40px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-bottom: 12px; }
+    .hero-card h2 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .hero-card p { color: var(--ink-2); margin: 0 0 22px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0 26px; }
+    .kpi { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; background: var(--paper); }
+    .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-family: var(--font-mono); }
+    .kpi-val.blue { color: var(--accent); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.terra { color: var(--terra); }
+    .kpi-lbl { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: all 0.15s; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline { border: 1px solid var(--rule-strong); background: #fff; color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+    .card { border: 1px solid var(--rule); border-radius: 14px; padding: 22px; background: var(--paper); }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
+    .tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--paper-subtle); border: 1px solid var(--rule); color: var(--ink-2); margin-bottom: 10px; }
+
+    footer { border-top: 1px solid var(--rule); padding: 28px var(--gutter); text-align: center; font-size: 13px; color: var(--ink-3); }
+  </style>
+</head>
+<body>
+  <header class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="index.html">Mini<span>Heuristic</span></a>
+      <nav class="nav">
+        <a class="active" href="index.html"><span data-zh>研究博客</span><span data-en>Blog</span></a>
+        <a href="posts/miniheuristic-blog.html"><span data-zh>实证长文</span><span data-en>Essay</span></a>
+        <a href="demo.html"><span data-zh>交互式 Demo</span><span data-en>Interactive Demo</span></a>
+        <a href="https://github.com/WayneJin0918/MiniHeuristic" target="_blank">GitHub</a>
+        <button class="lang-btn" id="langBtn">EN / 中</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">OPEN HEURISTIC LEARNING BENCHMARK · 2026.12</span>
+    <h1>
+      <span data-zh>重新思考 Heuristic Learning：如何评估、如何优化、如何让小模型逼近前沿上限</span>
+      <span data-en>Rethinking Heuristic Learning: Evaluation, Optimization, and Closing the Small-Model Gap</span>
+    </h1>
+    <p class="subtitle">
+      <span data-zh>受 Jiayi Weng《Beating Neural Nets with Code》启发，我们在控制、非神经视觉、7×7 Hex 博弈与迷雾物流规划 4 大领域上，用最高档 Oracle 与轻量级小模型完成严格 ID-Only + 盲测 OOD 实证对照。</span>
+      <span data-en>Inspired by Jiayi Weng’s “Beating Neural Nets with Code,” we build H-Eval and run strict ID-only + blind-OOD experiments across Control, Non-Neural Vision, 7×7 Hex, and Fog-of-War Logistics comparing a Frontier Oracle against Small-Model scaffolds.</span>
+    </p>
+
+    <section class="hero-card">
+      <div class="hero-meta">
+        <span>POST #01 · 2026-12-30</span>
+        <span>·</span>
+        <span>5 TIERS × 4 DOMAINS · 100% CPU REPRODUCIBLE</span>
+      </div>
+      <h2>
+        <span data-zh>MiniHeuristic 实证报告：文本提示悖论、原语库平权（抹平 84.2% 差距）与盲测 OOD 过拟合陷阱</span>
+        <span data-en>The MiniHeuristic Report: The Prose-Hint Paradox, Verified Primitives (84.2% Gap Closed), and the Blind-OOD Trap</span>
+      </h2>
+      <p>
+        <span data-zh>为什么只看开发集分数会让启发式学习掉进颜色捷径与参数过拟合？为什么给小模型写文本提示反而掉分（36.87 → 32.65），而“可验证原语库 + 无梯度 AutoTuner”能把小模型一举拉升至 80.88（逼近最高档 Oracle 的 90.35）？</span>
+        <span data-en>Why does dev-only evaluation fail HL via color shortcuts and margin overfitting? Why do prose hints hurt Flash-Lite (36.87 → 32.65), while Verified Primitives + gradient-free AutoTuner lift it to 80.88 (closing 84.2% of the gap to our 90.35 XHigh Oracle)?</span>
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val blue">90.35 MH</div>
+          <div class="kpi-lbl"><span data-zh>最高档 Oracle (XHigh)：ID 95.57 / 盲测 OOD 83.64 / 4/4 AST 锁通过</span><span data-en>Frontier Oracle (XHigh): 95.57 ID / 83.64 Blind OOD / 4/4 Integrity PASS</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val green">84.2% Gap</div>
+          <div class="kpi-lbl"><span data-zh>Harness v2（原语库+AutoTuner）将小模型从 36.87 拉升至 80.88</span><span data-en>Harness v2 (Primitives + AutoTuner) lifts Small Model from 36.87 → 80.88</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val terra">+51.32 Gap</div>
+          <div class="kpi-lbl"><span data-zh>视觉任务 ID/OOD 过拟合实锤：纯标量优化跌入颜色捷径陷阱</span><span data-en>Vision Goodhart Trap: raw ID optimization collapses on OOD color shift</span></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="posts/miniheuristic-blog.html"><span data-zh>阅读完整交互式博客 →</span><span data-en>Read Full Interactive Essay →</span></a>
+        <a class="btn btn-outline" href="demo.html"><span data-zh>打开浏览器实时 Demo Playground</span><span data-en>Launch Browser Demo Playground</span></a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <span class="tag">PILLAR 01 · H-EVAL</span>
+        <h3><span data-zh>五维评测与 AST 防作弊门控</span><span data-en>5-Pillar H-Eval &amp; AST IntegrityGuard</span></h3>
+        <p><span data-zh>盲测 OOD 权重（45%）高于 ID（35%），静态 AST 强制封禁神经网络、梯度下降、运行时 LLM/IO 与查表作弊。</span><span data-en>Blind OOD (45%) outweighs ID (35%), gated by an AST verifier blocking NNs, autograd, runtime I/O, and lookup tables.</span></p>
+      </div>
+      <div class="card">
+        <span class="tag">PILLAR 02 · SMALL-MODEL OPT</span>
+        <h3><span data-zh>结构-参数分离与可验证原语库</span><span data-en>Structure-Parameter Separation</span></h3>
+        <p><span data-zh>让小模型专注组合高阶策略与安全不变量，把连续常数交给无梯度坐标搜索 AutoTuner，彻底消除手写底层算子的符号 Bug。</span><span data-en>Free small models from sign/indexing bugs via unit-tested NumPy primitives while derivative-free AutoTuner optimizes constants.</span></p>
+      </div>
+      <div class="card">
+        <span class="tag">PILLAR 03 · OPEN COMMUNITY</span>
+        <h3><span data-zh>面向社区开放挑战与榜单验证</span><span data-en>Open Community Tracks &amp; Verifier</span></h3>
+        <p><span data-zh>欢迎提交更强纯代码策略、7B/14B 小模型脚手架或新 HL-Breaker 任务，一行命令 `miniheuristic verify-submission` 自动复核。</span><span data-en>Submit stronger policies, 7B–14B small-model scaffolds, or new HL-Breaker tasks—verified in one command via `miniheuristic verify-submission`.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MiniHeuristic · Open Research Benchmark &amp; Toolbox · Apache-2.0 · Inspired by Jiayi Weng &amp; LatentLab
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const btn = document.getElementById("langBtn");
+    const saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "zh";
+    html.dataset.lang = saved;
+    btn.addEventListener("click", () => {
+      html.dataset.lang = html.dataset.lang === "zh" ? "en" : "zh";
+      localStorage.setItem("mh_lang", html.dataset.lang);
+    });
+  </script>
+</body>
+</html>

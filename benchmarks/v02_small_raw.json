@@ -1,0 +1,365 @@
+{
+  "tier": "small_raw",
+  "tasks": {
+    "control_pendulum": {
+      "task_name": "control_pendulum",
+      "solution_path": "miniheuristic/solutions/small_raw/control_pendulum.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 15,
+        "ast_nodes": 124,
+        "max_literal_container": 7,
+        "parsimony_score": 100.0
+      },
+      "id_score": 1.324,
+      "ood_score": 0.974,
+      "gen_gap": 0.349,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "mh_score": 20.902,
+      "id_latency_ms": 0.0071,
+      "ood_latency_ms": 0.0058,
+      "id_diagnostics": {
+        "oob_rate": 1.0,
+        "swingup_fail_rate": 1.0,
+        "mean_upright_frac": 0.0,
+        "mean_upright_pos_err": null,
+        "worst_3_scores": [
+          1.01,
+          1.03,
+          1.14
+        ],
+        "score_std": 0.18
+      },
+      "ood_diagnostics": {
+        "oob_rate": 1.0,
+        "swingup_fail_rate": 1.0,
+        "mean_upright_frac": 0.0,
+        "mean_upright_pos_err": null,
+        "worst_3_scores": [
+          0.5,
+          0.64,
+          0.81
+        ],
+        "score_std": 0.22
+      },
+      "id_per_seed": [
+        1.2768552865873073,
+        1.141988759664916,
+        1.508341138726274,
+        1.3438939841529443,
+        1.677804555211525,
+        1.027667313926603,
+        1.2406542427523704,
+        1.359197265866997,
+        1.0114720835834257,
+        1.5254970226439717,
+        1.3030029464199842,
+        1.4684552102747934,
+        1.2714854433220286,
+        1.5390924054214878,
+        1.2507763265597152,
+        1.2305057601672431
+      ],
+      "ood_per_seed": [
+        0.9772437059370566,
+        1.2047616461857873,
+        0.8400975022238194,
+        0.8247060690559687,
+        0.8482842329256788,
+        0.8278315073497987,
+        0.9855433987038321,
+        0.9421393198243012,
+        0.8064283793983622,
+        0.8382182080702685,
+        0.8182505603973964,
+        1.0997809665090552,
+        1.2895942969496377,
+        1.0039156019323554,
+        0.8797833093324245,
+        1.029170896111002,
+        1.3709338416881078,
+        0.6368407872556497,
+        0.8792424790901769,
+        1.2769701949448395,
+        0.9245415251592847,
+        0.4962145658323619,
+        1.3881052230053728,
+        1.1970427608461112
+      ],
+      "error": null
+    },
+    "vision_shapetex": {
+      "task_name": "vision_shapetex",
+      "solution_path": "miniheuristic/solutions/small_raw/vision_shapetex.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 43,
+        "ast_nodes": 667,
+        "max_literal_container": 6,
+        "parsimony_score": 100.0
+      },
+      "id_score": 71.944,
+      "ood_score": 20.625,
+      "gen_gap": 51.319,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "mh_score": 54.462,
+      "id_latency_ms": 0.2091,
+      "ood_latency_ms": 0.208,
+      "id_diagnostics": {
+        "fit_time_sec": 0.153,
+        "shape_acc": 80.28,
+        "texture_acc": 87.22,
+        "top_confusions": [
+          [
+            "2->5",
+            9
+          ],
+          [
+            "3->0",
+            8
+          ],
+          [
+            "11->10",
+            5
+          ],
+          [
+            "8->6",
+            5
+          ],
+          [
+            "9->3",
+            4
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c11",
+            46.7
+          ],
+          [
+            "c2",
+            63.3
+          ],
+          [
+            "c3",
+            63.3
+          ]
+        ]
+      },
+      "ood_diagnostics": {
+        "fit_time_sec": 0.151,
+        "shape_acc": 33.96,
+        "texture_acc": 46.67,
+        "top_confusions": [
+          [
+            "7->1",
+            26
+          ],
+          [
+            "11->1",
+            21
+          ],
+          [
+            "6->1",
+            20
+          ],
+          [
+            "9->1",
+            20
+          ],
+          [
+            "0->1",
+            18
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c7",
+            0.0
+          ],
+          [
+            "c9",
+            2.5
+          ],
+          [
+            "c11",
+            2.5
+          ]
+        ]
+      },
+      "id_per_seed": [
+        71.11111111111111,
+        71.11111111111111,
+        68.88888888888889,
+        76.66666666666667
+      ],
+      "ood_per_seed": [
+        16.666666666666664,
+        21.666666666666668,
+        23.333333333333332,
+        20.833333333333336
+      ],
+      "error": null
+    },
+    "game_hexgrid": {
+      "task_name": "game_hexgrid",
+      "solution_path": "miniheuristic/solutions/small_raw/game_hexgrid.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 28,
+        "ast_nodes": 330,
+        "max_literal_container": 6,
+        "parsimony_score": 100.0
+      },
+      "id_score": 0.0,
+      "ood_score": 0.0,
+      "gen_gap": 0.0,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "mh_score": 20.0,
+      "id_latency_ms": 0.0722,
+      "ood_latency_ms": 0.0788,
+      "id_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0,
+        "illegal_moves": 0,
+        "opponent": "greedy",
+        "total_games": 16
+      },
+      "ood_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0,
+        "illegal_moves": 0,
+        "opponent": "tactical_strong",
+        "total_games": 20
+      },
+      "id_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ood_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    "plan_logistics": {
+      "task_name": "plan_logistics",
+      "solution_path": "miniheuristic/solutions/small_raw/plan_logistics.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 60,
+        "ast_nodes": 645,
+        "max_literal_container": 4,
+        "parsimony_score": 100.0
+      },
+      "id_score": 49.259,
+      "ood_score": 33.043,
+      "gen_gap": 16.216,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "mh_score": 52.11,
+      "id_latency_ms": 0.0592,
+      "ood_latency_ms": 0.0777,
+      "id_diagnostics": {
+        "on_time_rate": 47.5,
+        "late_rate": 13.8,
+        "undelivered_rate": 38.8,
+        "battery_death_rate": 6.2,
+        "mean_wall_bumps": 0.0
+      },
+      "ood_diagnostics": {
+        "on_time_rate": 35.0,
+        "late_rate": 8.6,
+        "undelivered_rate": 56.4,
+        "battery_death_rate": 25.0,
+        "mean_wall_bumps": 0.0
+      },
+      "id_per_seed": [
+        11.700000000000001,
+        63.9,
+        73.8,
+        45.9,
+        55.8,
+        27.9,
+        37.800000000000004,
+        18.0,
+        63.9,
+        45.9,
+        18.0,
+        72.0,
+        72.0,
+        91.54545454545455,
+        36.0,
+        54.0
+      ],
+      "ood_per_seed": [
+        39.85714285714286,
+        0.0,
+        0.0,
+        45.64285714285714,
+        51.42857142857142,
+        64.28571428571429,
+        33.42857142857142,
+        45.64285714285714,
+        32.785714285714285,
+        0.0,
+        39.85714285714286,
+        12.857142857142856,
+        45.64285714285714,
+        51.42857142857142,
+        16.71428571428571,
+        52.71428571428571,
+        16.71428571428571,
+        45.64285714285714,
+        33.42857142857142,
+        32.785714285714285
+      ],
+      "error": null
+    }
+  },
+  "summary": {
+    "mean_id": 30.632,
+    "mean_ood": 13.66,
+    "mean_mh": 36.868,
+    "mean_gen_gap": 16.971
+  }
+}
