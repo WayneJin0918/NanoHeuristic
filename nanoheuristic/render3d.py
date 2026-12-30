@@ -45,6 +45,10 @@ _CAM_PRESETS: dict[str, dict[str, Any]] = {
         "main": {"lookat": (1.00, 0.86, 0.17), "distance": 0.45, "azimuth": 140.0, "elevation": -29.0},
         "pip": {"lookat": (1.00, 0.87, 0.17), "distance": 0.24, "azimuth": 64.0, "elevation": -21.0},
     },
+    "loco_hopper": {
+        "main": {"lookat": (0.00, 0.00, 0.85), "distance": 2.95, "azimuth": 90.0, "elevation": -14.0},
+        "pip": {"lookat": (0.00, 0.00, 0.35), "distance": 1.25, "azimuth": 115.0, "elevation": -12.0},
+    },
 }
 
 
@@ -106,6 +110,8 @@ def _pip_focus_target(task_name: str, u: Any, obs: np.ndarray) -> np.ndarray:
         return u.data.xpos[u.obj_body_id].ravel().copy()
     if task_name == "adroit_pen":
         return np.asarray(obs[24:27], dtype=np.float64)
+    if task_name == "loco_hopper":
+        return u.data.xpos[u.model.body("foot").id].ravel().copy()
     return np.asarray(obs[153:156], dtype=np.float64)
 
 
@@ -233,7 +239,7 @@ def rollout_3d_with_telemetry(
     cam_pip = _make_mj_camera(preset["pip"])
     pip_look = np.array(preset["pip"]["lookat"], dtype=np.float64)
 
-    max_steps = 100 if task_name == "dactyl_block" else 200
+    max_steps = 100 if task_name == "dactyl_block" else (300 if task_name == "loco_hopper" else 200)
     policy = policy_cls()
     if hasattr(policy, "reset"):
         policy.reset({"nu": u.model.nu, "max_steps": max_steps})
@@ -260,10 +266,14 @@ def rollout_3d_with_telemetry(
 
         pip_look = 0.78 * pip_look + 0.22 * _pip_focus_target(task_name, u, obs)
         cam_pip.lookat[:] = pip_look
+        if task_name == "loco_hopper":
+            cam_main.lookat[0] = float(u.data.qpos[0]) + 0.25
 
         ok_now = bool(info.get("success", False) or float(info.get("is_success", 0.0)) > 0.5)
         if task_name == "dactyl_block":
             ok_now = ok_now or (_quat_angle_diff(obs[156:160], obs[163:167]) < 0.12)
+        elif task_name == "loco_hopper":
+            ok_now = float(u.data.qpos[0]) >= 3.2
         ever_ok = ever_ok or ok_now
 
         if step % stride == 0 or step == max_steps - 1:
@@ -294,6 +304,11 @@ def rollout_3d_with_telemetry(
                 ok_disp = ok_now and not dropped
                 tag = " [DROPPED]" if dropped else (" [ALIGNED]" if ok_disp else "")
                 metric = f"t={step:03d} | cos_sim {val:+.2f}/0.95{tag}"
+            elif task_name == "loco_hopper":
+                val = float(u.data.qpos[0])
+                prog = max(0.0, min(1.0, val / 4.5))
+                ok_disp = ok_now
+                metric = f"t={step:03d} | hop x={val:.2f} m" + (" [HOPPING]" if ok_disp else "")
             else:
                 ang = _quat_angle_diff(obs[156:160], obs[163:167])
                 val = math.degrees(ang)

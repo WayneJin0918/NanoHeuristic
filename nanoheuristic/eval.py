@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from nanoheuristic.tasks import TASK_REGISTRY, TaskEvalResult, tasks_for_track
+from nanoheuristic.tasks import TASK_REGISTRY, TRACKS, TaskEvalResult, tasks_for_track
 
 BANNED_IMPORTS = frozenset({
     "torch", "tensorflow", "keras", "jax", "flax", "optax", "onnxruntime",
@@ -184,7 +184,7 @@ def _agg(items: list[dict[str, Any]], include_ood: bool) -> dict[str, float]:
 
 
 def evaluate_suite(sol_dir: str | Path, tier: str = "", track: str = "all", include_ood: bool = True) -> dict[str, Any]:
-    """Evaluate tasks in `sol_dir` across `track` ('all', 'dex', or 'classic')."""
+    """Evaluate tasks in `sol_dir` across `track` ('all', 'dex', 'vision', 'ml_opt', or 'ctrl_game')."""
     root = Path(sol_dir)
     tasks_out: dict[str, Any] = {}
     for name in tasks_for_track(track):
@@ -193,16 +193,14 @@ def evaluate_suite(sol_dir: str | Path, tier: str = "", track: str = "all", incl
             tasks_out[name] = evaluate_solution(name, p, include_ood=include_ood).to_dict()
 
     all_vals = list(tasks_out.values())
-    dex_vals = [d for d in all_vals if d["track"] == "dex"]
-    cls_vals = [d for d in all_vals if d["track"] == "classic"]
     return {
         "benchmark": "NanoHeuristic",
         "tier": tier or root.name,
         "track": track,
         "tasks": tasks_out,
         "track_summaries": {
-            "dex": _agg(dex_vals, include_ood),
-            "classic": _agg(cls_vals, include_ood),
+            trk: _agg([d for d in all_vals if d["track"] == trk], include_ood)
+            for trk in TRACKS
         },
         "summary": _agg(all_vals, include_ood),
     }

@@ -1,22 +1,10 @@
-"""Baseline-Naive heuristic for Game-HexGrid: center-first empty cell."""
-
-from __future__ import annotations
+"""Nano Baseline (8 SLOC): Center-closest empty cell heuristic for 7x7 Hex."""
 
 import numpy as np
 
 
 class HexPolicy:
     def select_move(self, board: np.ndarray, player: int, step: int) -> tuple[int, int]:
-        n = board.shape[0]
-        mid = n // 2
-        best = None
-        best_dist = 999
-        for r in range(n):
-            for c in range(n):
-                if board[r, c] == 0:
-                    d = abs(r - mid) + abs(c - mid)
-                    if d < best_dist:
-                        best_dist = d
-                        best = (r, c)
-        assert best is not None
-        return best
+        rs, cs = np.where(board == 0)
+        i = int(np.argmin(np.abs(rs - 3) + np.abs(cs - 3)))
+        return int(rs[i]), int(cs[i])

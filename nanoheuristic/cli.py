@@ -9,7 +9,7 @@ from pathlib import Path
 
 from nanoheuristic.eval import evaluate_solution, evaluate_suite, verify_submission
 from nanoheuristic.opt import autotune_params, format_failure_slice
-from nanoheuristic.tasks import TASK_REGISTRY
+from nanoheuristic.tasks import TASK_REGISTRY, TRACKS
 
 
 def main() -> None:
@@ -37,7 +37,7 @@ def main() -> None:
     p_su = sub.add_parser("suite", help="Evaluate tasks in a solution directory")
     p_su.add_argument("--dir", required=True)
     p_su.add_argument("--tier", default="")
-    p_su.add_argument("--track", default="all", choices=["all", "dex", "classic"])
+    p_su.add_argument("--track", default="all", choices=["all", *TRACKS])
     p_su.add_argument("--id-only", action="store_true")
     p_su.add_argument("--out", default="")
 
@@ -77,12 +77,12 @@ def main() -> None:
     elif args.cmd == "suite":
         res = evaluate_suite(args.dir, tier=args.tier, track=args.track, include_ood=not args.id_only)
         for name, d in res["tasks"].items():
-            print(f"{d['track']:7s} | {name:21s} | ID={d['id_score']:6.2f} | OOD={d['ood_score']:6.2f} | Gap={d['gen_gap']:+6.2f} | SLOC={d['integrity']['sloc']:3d} | NH={d['nh_score']:6.2f}")
+            print(f"{d['track']:9s} | {name:18s} | ID={d['id_score']:6.2f} | OOD={d['ood_score']:6.2f} | Gap={d['gen_gap']:+6.2f} | SLOC={d['integrity']['sloc']:3d} | NH={d['nh_score']:6.2f}")
         print("-" * 92)
-        for trk in ("dex", "classic"):
+        for trk in TRACKS:
             ts = res["track_summaries"][trk]
             if ts["mean_sloc"] > 0:
-                print(f"TRACK   [{trk:7s}]               | ID={ts['mean_id']:6.2f} | OOD={ts['mean_ood']:6.2f} | Gap={ts['mean_gen_gap']:+6.2f} | SLOC={ts['mean_sloc']:4.1f} | NH={ts['mean_nh']:6.2f}")
+                print(f"TRACK   [{trk:9s}]          | ID={ts['mean_id']:6.2f} | OOD={ts['mean_ood']:6.2f} | Gap={ts['mean_gen_gap']:+6.2f} | SLOC={ts['mean_sloc']:4.1f} | NH={ts['mean_nh']:6.2f}")
         s = res["summary"]
         print(f"OVERALL [{res['tier']:21s}] | ID={s['mean_id']:6.2f} | OOD={s['mean_ood']:6.2f} | Gap={s['mean_gen_gap']:+6.2f} | SLOC={s['mean_sloc']:4.1f} | NH={s['mean_nh']:6.2f}")
         if args.out:

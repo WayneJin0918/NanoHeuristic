@@ -1,0 +1,1077 @@
+{
+  "benchmark": "NanoHeuristic",
+  "tier": "nano_baseline",
+  "track": "all",
+  "tasks": {
+    "control_pendulum": {
+      "task_name": "control_pendulum",
+      "track": "ctrl_game",
+      "solution_path": "nanoheuristic/solutions/baseline/control_pendulum.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "ast_nodes": 95,
+        "max_literal_container": 7,
+        "parsimony_score": 100.0
+      },
+      "id_score": 1.327,
+      "ood_score": 1.019,
+      "gen_gap": 0.309,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 20.923,
+      "id_latency_ms": 0.0048,
+      "ood_latency_ms": 0.0047,
+      "id_diagnostics": {
+        "mean_upright_frac": 0.0,
+        "worst_3_scores": [
+          0.88,
+          1.02,
+          1.03
+        ]
+      },
+      "ood_diagnostics": {
+        "mean_upright_frac": 0.0,
+        "worst_3_scores": [
+          0.7,
+          0.71,
+          0.74
+        ]
+      },
+      "id_per_seed": [
+        1.0311847249435704,
+        1.2773325784035845,
+        1.5116610537129487,
+        1.511446772413001,
+        1.7022840106733832,
+        1.0308199454420768,
+        1.3115558720777984,
+        1.4083591471967383,
+        0.8822060833348818,
+        1.4863545359495471,
+        1.3063490743839021,
+        1.5559779648517746,
+        1.4736119975914053,
+        1.5627953133798551,
+        1.168787598917128,
+        1.016711459332702
+      ],
+      "ood_per_seed": [
+        0.696269989072027,
+        1.0195601440584563,
+        1.0947253144347806,
+        1.0616698918762513,
+        0.8988072468657925,
+        0.8859099320084912,
+        1.027645089972675,
+        0.9346896007515583,
+        1.0514119402502349,
+        0.8124070770570239,
+        0.7840994773221844,
+        1.1664698371277835,
+        1.158986212311728,
+        0.8931891813297352,
+        0.9583363738976995,
+        0.9988195760672005,
+        1.360466515322,
+        0.741277864897302,
+        1.047021517056541,
+        1.4750883375716994,
+        0.7406418919527558,
+        0.7056510504813145,
+        1.5182275327416452,
+        1.4156093698670207
+      ],
+      "error": null
+    },
+    "game_hexgrid": {
+      "task_name": "game_hexgrid",
+      "track": "ctrl_game",
+      "solution_path": "nanoheuristic/solutions/baseline/game_hexgrid.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "ast_nodes": 101,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 0.0,
+      "ood_score": 0.0,
+      "gen_gap": 0.0,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 20.0,
+      "id_latency_ms": 0.0118,
+      "ood_latency_ms": 0.0114,
+      "id_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0
+      },
+      "ood_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0
+      },
+      "id_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ood_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    "game_2048": {
+      "task_name": "game_2048",
+      "track": "ctrl_game",
+      "solution_path": "nanoheuristic/solutions/baseline/game_2048.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 5,
+        "ast_nodes": 33,
+        "max_literal_container": 4,
+        "parsimony_score": 100.0
+      },
+      "id_score": 37.06,
+      "ood_score": 36.602,
+      "gen_gap": 0.458,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 49.442,
+      "id_latency_ms": 0.0006,
+      "ood_latency_ms": 0.0006,
+      "id_diagnostics": {
+        "mean_max_tile": 149,
+        "best_tile": 256
+      },
+      "ood_diagnostics": {
+        "mean_max_tile": 144,
+        "best_tile": 256
+      },
+      "id_per_seed": [
+        54.714666666666666,
+        54.93066666666667,
+        22.077333333333332,
+        35.3,
+        37.292,
+        22.557333333333332,
+        21.69333333333333,
+        50.82666666666667,
+        35.804,
+        22.24533333333333,
+        36.763999999999996,
+        50.51466666666666
+      ],
+      "ood_per_seed": [
+        35.9,
+        47.922666666666665,
+        34.172,
+        34.364,
+        21.50133333333333,
+        52.458666666666666,
+        35.924,
+        35.204,
+        36.980000000000004,
+        52.31466666666667,
+        34.652,
+        35.444,
+        22.917333333333332,
+        35.156,
+        35.084,
+        35.635999999999996
+      ],
+      "error": null
+    },
+    "opt_mystery": {
+      "task_name": "opt_mystery",
+      "track": "ml_opt",
+      "solution_path": "nanoheuristic/solutions/baseline/opt_mystery.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 5,
+        "ast_nodes": 29,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 31.769,
+      "ood_score": 25.332,
+      "gen_gap": 6.437,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 42.518,
+      "id_latency_ms": 0.0012,
+      "ood_latency_ms": 0.0012,
+      "id_diagnostics": {
+        "diverge_rate": 0.0,
+        "matrix_score": 0.0,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ood_diagnostics": {
+        "diverge_rate": 0.067,
+        "matrix_score": 11.37,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "id_per_seed": [
+        0.0,
+        82.90547314467219,
+        18.872093543780878,
+        0.0,
+        58.799745750243346,
+        18.878185207096678,
+        0.0,
+        77.43112202318092,
+        18.874780640264767,
+        0.0,
+        86.58529472850567,
+        18.877239907581988
+      ],
+      "ood_per_seed": [
+        55.4491068840649,
+        48.59908881605829,
+        14.004511313543816,
+        0.0,
+        56.48816675333396,
+        5.13886011102379,
+        0.0,
+        0.0,
+        17.650283618813976,
+        1.4130377483053647,
+        67.85830656814088,
+        21.271607666378607,
+        0.0,
+        74.15058163421703,
+        17.952685285110643
+      ],
+      "error": null
+    },
+    "ml_tabular": {
+      "task_name": "ml_tabular",
+      "track": "ml_opt",
+      "solution_path": "nanoheuristic/solutions/baseline/ml_tabular.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "ast_nodes": 96,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 63.333,
+      "ood_score": 54.0,
+      "gen_gap": 9.333,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 66.467,
+      "id_latency_ms": 0.0002,
+      "ood_latency_ms": 0.0002,
+      "id_diagnostics": {
+        "accuracy": 63.33
+      },
+      "ood_diagnostics": {
+        "accuracy": 54.0
+      },
+      "id_per_seed": [
+        61.66666666666667,
+        56.666666666666664,
+        66.66666666666666,
+        68.33333333333333
+      ],
+      "ood_per_seed": [
+        52.0,
+        46.666666666666664,
+        58.666666666666664,
+        58.666666666666664
+      ],
+      "error": null
+    },
+    "ml_timeseries": {
+      "task_name": "ml_timeseries",
+      "track": "ml_opt",
+      "solution_path": "nanoheuristic/solutions/baseline/ml_timeseries.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 5,
+        "ast_nodes": 45,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 41.885,
+      "ood_score": 40.714,
+      "gen_gap": 1.17,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 52.981,
+      "id_latency_ms": 0.0038,
+      "ood_latency_ms": 0.0032,
+      "id_diagnostics": {
+        "mean_nmae": 0.855,
+        "worst_3_scores": [
+          16.08,
+          23.42,
+          25.8
+        ]
+      },
+      "ood_diagnostics": {
+        "mean_nmae": 1.125,
+        "worst_3_scores": [
+          0.09,
+          0.33,
+          17.07
+        ]
+      },
+      "id_per_seed": [
+        34.13255697147755,
+        25.801907246228602,
+        53.373721428868606,
+        51.718000852111054,
+        47.93489442924101,
+        39.39020455245671,
+        25.891456952748047,
+        45.04697457819511,
+        51.65461567124839,
+        48.824042441982044,
+        44.94368920503919,
+        52.625658240970786,
+        44.21904710191439,
+        50.11497916867044,
+        36.589726541055214,
+        23.42443151048632,
+        52.14316920572798,
+        47.475636553515564,
+        48.9233681143887,
+        16.07918437512271,
+        50.25323409441469,
+        28.3073019120503,
+        33.53356895100612,
+        52.83160043535284
+      ],
+      "ood_per_seed": [
+        53.39513652229599,
+        46.10961435820222,
+        23.082543289724118,
+        47.2400795288368,
+        64.29821837131473,
+        40.487080727935286,
+        27.35997721562926,
+        31.645029660575364,
+        0.332233993084073,
+        17.065667718243706,
+        27.97518466970143,
+        47.62885177830245,
+        35.235948770596245,
+        49.06375881396808,
+        49.50282826057477,
+        46.49232354754527,
+        40.115176654459084,
+        55.741315626804045,
+        26.30094448092157,
+        64.42344152559617,
+        33.12516239604146,
+        0.0851949454846836,
+        39.55325948512875,
+        56.032308622436844,
+        52.1442754851702,
+        49.15530923107117,
+        49.78660664565466,
+        50.34460857910399,
+        42.29948207939269,
+        60.72879252259939,
+        48.302278786788115,
+        27.80355631646822
+      ],
+      "error": null
+    },
+    "ml_bandit": {
+      "task_name": "ml_bandit",
+      "track": "ml_opt",
+      "solution_path": "nanoheuristic/solutions/baseline/ml_bandit.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 9,
+        "ast_nodes": 163,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 34.789,
+      "ood_score": 13.8,
+      "gen_gap": 20.99,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 38.386,
+      "id_latency_ms": 0.0034,
+      "ood_latency_ms": 0.0038,
+      "id_diagnostics": {
+        "optimal_arm_pct": 29.0,
+        "worst_3_scores": [
+          5.86,
+          7.78,
+          18.42
+        ]
+      },
+      "ood_diagnostics": {
+        "optimal_arm_pct": 21.0,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "id_per_seed": [
+        40.021848389975474,
+        30.154270400219218,
+        26.94772567989281,
+        63.5339142876981,
+        18.41853463836554,
+        34.84087112681335,
+        32.83532216762542,
+        5.861499441118196,
+        59.32895632003956,
+        7.781965497532164,
+        39.36222728749714,
+        32.26231105181103,
+        55.1492461646337,
+        40.72437989142087,
+        50.091657455748305,
+        19.316991241943764
+      ],
+      "ood_per_seed": [
+        17.03744315747335,
+        12.233277498067094,
+        19.54152842313729,
+        23.976496919135503,
+        22.65374652278334,
+        0.0,
+        34.40286634755251,
+        0.0,
+        14.14705430804673,
+        14.409521461672176,
+        11.467079525255949,
+        11.234580938167227,
+        0.0,
+        28.16803710111828,
+        0.0,
+        0.0,
+        21.519290459752835,
+        7.11849135591444,
+        18.793712197394775,
+        19.291863875578986
+      ],
+      "error": null
+    },
+    "adroit_door": {
+      "task_name": "adroit_door",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_door.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "ast_nodes": 93,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 10.316,
+      "ood_score": 11.042,
+      "gen_gap": -0.726,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 28.579,
+      "id_latency_ms": 0.0074,
+      "ood_latency_ms": 0.0076,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "mean_max_door_rad": 0.012,
+        "max_latch_rad": 0.0,
+        "min_handle_dist_m": 0.154,
+        "worst_3_scores": [
+          8.68,
+          9.56,
+          10.07
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "mean_max_door_rad": 0.012,
+        "max_latch_rad": 0.0,
+        "min_handle_dist_m": 0.137,
+        "worst_3_scores": [
+          9.26,
+          9.65,
+          10.34
+        ]
+      },
+      "id_per_seed": [
+        10.343720052124612,
+        8.679735226205281,
+        9.561647284434093,
+        11.612620567283953,
+        10.530631056750682,
+        11.369538983587512,
+        10.357262927946936,
+        10.070681103758648
+      ],
+      "ood_per_seed": [
+        10.417579398880003,
+        11.09383165847934,
+        9.648428296174181,
+        10.77711323416573,
+        12.267360782326174,
+        11.567668261488691,
+        11.1899063944502,
+        10.344706298529406,
+        11.751576099935328,
+        12.63578549008071,
+        9.259163897310867,
+        11.548185566684525
+      ],
+      "error": null
+    },
+    "adroit_hammer": {
+      "task_name": "adroit_hammer",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_hammer.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 9,
+        "ast_nodes": 95,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 4.298,
+      "ood_score": 5.322,
+      "gen_gap": -1.025,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 23.899,
+      "id_latency_ms": 0.0059,
+      "ood_latency_ms": 0.0059,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "lift_rate": 0.0,
+        "mean_nail_progress_pct": 0.0,
+        "worst_3_scores": [
+          3.55,
+          3.64,
+          3.89
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "lift_rate": 0.0,
+        "mean_nail_progress_pct": 0.0,
+        "worst_3_scores": [
+          4.45,
+          4.67,
+          5.01
+        ]
+      },
+      "id_per_seed": [
+        3.897551118325109,
+        3.6374199523658675,
+        5.502629321386701,
+        5.171145152330074,
+        3.8888535256360757,
+        4.382515520140106,
+        3.5461862785056875,
+        4.356830500155067
+      ],
+      "ood_per_seed": [
+        4.671882321701476,
+        4.446095929897576,
+        5.012339647408169,
+        5.445416913853478,
+        5.796051570996577,
+        5.653951545370411,
+        5.115265148318576,
+        5.674184404846041,
+        5.487812625746851,
+        5.700797473512848,
+        5.6300658882132435,
+        5.235984770670532
+      ],
+      "error": null
+    },
+    "adroit_relocate": {
+      "task_name": "adroit_relocate",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_relocate.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "ast_nodes": 97,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 15.703,
+      "ood_score": 16.683,
+      "gen_gap": -0.98,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 33.003,
+      "id_latency_ms": 0.0076,
+      "ood_latency_ms": 0.0075,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "lift_rate": 0.0,
+        "mean_min_goal_dist_m": 0.36,
+        "worst_3_scores": [
+          9.46,
+          9.86,
+          10.37
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "lift_rate": 0.0,
+        "mean_min_goal_dist_m": 0.329,
+        "worst_3_scores": [
+          8.84,
+          11.47,
+          12.12
+        ]
+      },
+      "id_per_seed": [
+        9.464816349826318,
+        28.34836942066905,
+        12.157764129517464,
+        17.630811701246444,
+        10.374593887441176,
+        9.861297911391198,
+        13.950192371499213,
+        23.835345388240288
+      ],
+      "ood_per_seed": [
+        15.390042939428277,
+        20.4550326589785,
+        23.86221941846467,
+        19.887677251121495,
+        23.908126001379973,
+        12.11875220701153,
+        13.842792346458523,
+        8.835970212536257,
+        14.88464450419633,
+        18.821639483066427,
+        11.470148333400896,
+        16.720120923002675
+      ],
+      "error": null
+    },
+    "adroit_pen": {
+      "task_name": "adroit_pen",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_pen.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "ast_nodes": 68,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 28.057,
+      "ood_score": 24.11,
+      "gen_gap": 3.947,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 40.67,
+      "id_latency_ms": 0.0067,
+      "ood_latency_ms": 0.0066,
+      "id_diagnostics": {
+        "success_rate": 12.5,
+        "drop_rate": 12.5,
+        "mean_best_cos_sim": 0.265,
+        "worst_3_scores": [
+          18.31,
+          20.0,
+          20.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "drop_rate": 25.0,
+        "mean_best_cos_sim": 0.386,
+        "worst_3_scores": [
+          9.24,
+          16.07,
+          19.24
+        ]
+      },
+      "id_per_seed": [
+        22.835715760393093,
+        20.0,
+        18.30655347947533,
+        20.0,
+        27.802088131870963,
+        75.504616957501,
+        20.0,
+        20.008559016219824
+      ],
+      "ood_per_seed": [
+        21.050626067539827,
+        20.0,
+        20.0,
+        16.06609595018401,
+        9.244166676680516,
+        53.068400228277305,
+        20.741263611222145,
+        35.55073738203345,
+        34.344512589731025,
+        20.0,
+        20.01418797718244,
+        19.243653852683966
+      ],
+      "error": null
+    },
+    "dactyl_block": {
+      "task_name": "dactyl_block",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/dactyl_block.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "ast_nodes": 47,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 19.076,
+      "ood_score": 25.523,
+      "gen_gap": -6.447,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 38.162,
+      "id_latency_ms": 0.0029,
+      "ood_latency_ms": 0.0031,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "drop_rate": 0.0,
+        "mean_rot_progress_pct": 1.9,
+        "worst_3_scores": [
+          18.0,
+          18.0,
+          18.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 8.3,
+        "drop_rate": 0.0,
+        "mean_rot_progress_pct": 9.5,
+        "worst_3_scores": [
+          18.0,
+          18.0,
+          18.0
+        ]
+      },
+      "id_per_seed": [
+        22.289801661557114,
+        18.748587721639552,
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        20.24817517953609,
+        19.322133568457055
+      ],
+      "ood_per_seed": [
+        100.0,
+        18.579702225923842,
+        24.189897930193823,
+        18.0,
+        18.0,
+        18.0,
+        18.39002614055436,
+        19.120437642462544,
+        18.0,
+        18.0,
+        18.0,
+        18.0
+      ],
+      "error": null
+    },
+    "loco_hopper": {
+      "task_name": "loco_hopper",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/loco_hopper.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 5,
+        "ast_nodes": 68,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 36.219,
+      "ood_score": 36.309,
+      "gen_gap": -0.091,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 49.016,
+      "id_latency_ms": 0.0048,
+      "ood_latency_ms": 0.0047,
+      "id_diagnostics": {
+        "mean_alive_steps": 300.0,
+        "mean_vx": -0.004,
+        "worst_3_scores": [
+          36.1,
+          36.11,
+          36.18
+        ]
+      },
+      "ood_diagnostics": {
+        "mean_alive_steps": 300.0,
+        "mean_vx": -0.001,
+        "worst_3_scores": [
+          36.22,
+          36.23,
+          36.28
+        ]
+      },
+      "id_per_seed": [
+        36.199166990478645,
+        36.109306539281995,
+        36.103433541472484,
+        36.32920949913691,
+        36.18157504730018,
+        36.283338623530675,
+        36.29068487875971,
+        36.25317369749575
+      ],
+      "ood_per_seed": [
+        36.303381257383585,
+        36.38516942059549,
+        36.22595978531967,
+        36.32107993328907,
+        36.31674612681064,
+        36.30433401211565,
+        36.32923017896412,
+        36.21555090157692,
+        36.37480174534498,
+        36.36042857890295,
+        36.30113985765539,
+        36.27601290550087
+      ],
+      "error": null
+    },
+    "vision_shapetex": {
+      "task_name": "vision_shapetex",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/vision_shapetex.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "ast_nodes": 132,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 56.944,
+      "ood_score": 28.542,
+      "gen_gap": 28.403,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 52.774,
+      "id_latency_ms": 0.0301,
+      "ood_latency_ms": 0.0231,
+      "id_diagnostics": {
+        "shape_acc": 65.56,
+        "texture_acc": 81.94
+      },
+      "ood_diagnostics": {
+        "shape_acc": 40.21,
+        "texture_acc": 56.46
+      },
+      "id_per_seed": [
+        56.666666666666664,
+        56.666666666666664,
+        52.22222222222223,
+        62.22222222222222
+      ],
+      "ood_per_seed": [
+        25.833333333333336,
+        25.833333333333336,
+        35.0,
+        27.500000000000004
+      ],
+      "error": null
+    },
+    "vision_oneshot": {
+      "task_name": "vision_oneshot",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/vision_oneshot.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 6,
+        "ast_nodes": 90,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 62.969,
+      "ood_score": 29.25,
+      "gen_gap": 33.719,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 55.202,
+      "id_latency_ms": 0.0144,
+      "ood_latency_ms": 0.0139,
+      "id_diagnostics": {
+        "accuracy": 62.97,
+        "worst_episode": 53.75
+      },
+      "ood_diagnostics": {
+        "accuracy": 29.25,
+        "worst_episode": 18.75
+      },
+      "id_per_seed": [
+        61.25000000000001,
+        62.5,
+        66.25,
+        53.75,
+        68.75,
+        65.0,
+        62.5,
+        63.74999999999999
+      ],
+      "ood_per_seed": [
+        26.25,
+        31.25,
+        33.75,
+        18.75,
+        31.25,
+        37.5,
+        26.25,
+        32.5,
+        31.25,
+        23.75
+      ],
+      "error": null
+    },
+    "vision_seg": {
+      "task_name": "vision_seg",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/vision_seg.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "ast_nodes": 102,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 88.827,
+      "ood_score": 53.723,
+      "gen_gap": 35.104,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 75.265,
+      "id_latency_ms": 0.0868,
+      "ood_latency_ms": 0.0844,
+      "id_diagnostics": {
+        "miou": 88.83,
+        "pixel_acc": 96.65
+      },
+      "ood_diagnostics": {
+        "miou": 53.72,
+        "pixel_acc": 74.16
+      },
+      "id_per_seed": [
+        88.77613209482406,
+        88.31369932445287,
+        88.81950325099285,
+        89.41099708463791
+      ],
+      "ood_per_seed": [
+        58.790426400927515,
+        54.23560294246687,
+        53.85061562807907,
+        47.63189748016569
+      ],
+      "error": null
+    }
+  },
+  "track_summaries": {
+    "dex": {
+      "mean_id": 18.945,
+      "mean_ood": 19.831,
+      "mean_nh": 35.555,
+      "mean_gen_gap": -0.887,
+      "mean_sloc": 7.3
+    },
+    "vision": {
+      "mean_id": 69.58,
+      "mean_ood": 37.172,
+      "mean_nh": 61.08,
+      "mean_gen_gap": 32.408,
+      "mean_sloc": 7.0
+    },
+    "ml_opt": {
+      "mean_id": 42.944,
+      "mean_ood": 33.462,
+      "mean_nh": 50.088,
+      "mean_gen_gap": 9.483,
+      "mean_sloc": 6.8
+    },
+    "ctrl_game": {
+      "mean_id": 12.796,
+      "mean_ood": 12.54,
+      "mean_nh": 30.122,
+      "mean_gen_gap": 0.255,
+      "mean_sloc": 6.3
+    }
+  },
+  "summary": {
+    "mean_id": 33.286,
+    "mean_ood": 25.123,
+    "mean_nh": 42.955,
+    "mean_gen_gap": 8.163,
+    "mean_sloc": 6.9
+  }
+}

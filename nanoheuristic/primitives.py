@@ -500,3 +500,112 @@ def dactyl_palm_gait_project(
         s[6], 0.5 * s[6], s[7], 0.85 * s[7], s[8], s[9], -0.5 * s[10], s[10], s[11],
     ], dtype=np.float64)
     return np.clip(a, -1.0, 1.0)
+
+
+# ---------------------------------------------------------------------------
+# 6. Mysterious Optimizer, Tabular/TimeSeries ML & One-Shot Vision Primitives
+# ---------------------------------------------------------------------------
+
+
+def newton_schulz_ortho(G: np.ndarray, steps: int = 3) -> np.ndarray:
+    """Muon-style quintic/cubic Newton-Schulz matrix orthogonalization `X <- 1.5*X - 0.5*X@X.T@X`."""
+    X = G / (float(np.linalg.norm(G)) + 1e-8)
+    tall = X.shape[0] > X.shape[1]
+    if tall:
+        X = X.T
+    for _ in range(steps):
+        X = 1.5 * X - 0.5 * (X @ X.T @ X)
+    return X.T if tall else X
+
+
+def rank_gauss_fit_transform(X_tr: np.ndarray, X_ev: np.ndarray | None = None) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+    """Monotonic-skew & 20-sigma-outlier-invariant empirical quantile normal score (RankGauss)."""
+    from scipy.special import erfinv
+
+    med = np.nanmedian(X_tr, axis=0)
+    tr = np.where(np.isnan(X_tr), med[None, :], X_tr)
+    n, d = tr.shape
+    sorted_cols = np.sort(tr, axis=0)
+
+    def _map(arr: np.ndarray) -> np.ndarray:
+        clean = np.where(np.isnan(arr), med[None, :], arr)
+        out = np.empty_like(clean, dtype=np.float64)
+        for j in range(d):
+            ranks = np.searchsorted(sorted_cols[:, j], clean[:, j], side="left")
+            u = np.clip((ranks + 0.5) / (n + 1.0), 1e-4, 1.0 - 1e-4)
+            out[:, j] = math.sqrt(2.0) * erfinv(2.0 * u - 1.0)
+        return out
+
+    z_tr = _map(tr)
+    return z_tr if X_ev is None else (z_tr, _map(X_ev))
+
+
+def hampel_despike(series: np.ndarray, half_win: int = 2, thresh: float = 2.8) -> np.ndarray:
+    """Rolling median + MAD Hampel spike suppressor for wild sensor glitches."""
+    y = series.copy().astype(np.float64)
+    n = len(y)
+    out = y.copy()
+    for i in range(n):
+        seg = y[max(0, i - half_win) : min(n, i + half_win + 1)]
+        m = float(np.median(seg))
+        mad = float(np.median(np.abs(seg - m))) + 1e-6
+        if abs(y[i] - m) > thresh * 1.4826 * mad:
+            out[i] = m
+    return out
+
+
+def deskew_glyph_hog(img: np.ndarray) -> np.ndarray:
+    """Moment-whitened (translation/scale/shear invariant) 28x28 glyph + 4x4 oriented HOG descriptor."""
+    from scipy.ndimage import affine_transform
+
+    bw = np.maximum(0.0, img - float(np.percentile(img, 60)))
+    ys, xs = np.mgrid[0:28, 0:28].astype(np.float64)
+    tot = float(bw.sum())
+    if tot > 1.0:
+        cy, cx = float((ys * bw).sum() / tot), float((xs * bw).sum() / tot)
+        dy, dx = ys - cy, xs - cx
+        cyy = float((dy * dy * bw).sum() / tot) + 0.5
+        cxx = float((dx * dx * bw).sum() / tot) + 0.5
+        cyx = float((dy * dx * bw).sum() / tot)
+        # Cholesky/eigen whitening removes anisotropic scale & horizontal shear!
+        cov = np.array([[cyy, cyx], [cyx, cxx]], dtype=np.float64)
+        vals, vecs = np.linalg.eigh(cov)
+        # Scale- & shear-normalize without arbitrary 90/180 eigen-flip: remove shear `sh = cyx / cyy` + scale!
+        sh = np.clip(cyx / max(cyy, 1.0), -0.45, 0.45)
+        ry = math.sqrt(cyy) / 6.2
+        rx = math.sqrt(max(cxx - sh * cyx, 1.0)) / 6.2
+        mat = np.array([[ry, 0.0], [sh * ry, rx]], dtype=np.float64)
+        off = np.array([cy, cx]) - mat @ np.array([13.5, 13.5])
+        norm_img = affine_transform(bw, mat, offset=off, order=1, mode="constant", cval=0.0)
+    else:
+        norm_img = bw
+    mx = float(norm_img.max()) + 1e-6
+    norm_img = norm_img / mx
+    gy, gx = np.gradient(norm_img)
+    mag = np.hypot(gx, gy)
+    ang = np.arctan2(gy, gx) % math.pi
+    bins = []
+    for r0 in range(0, 28, 7):
+        for c0 in range(0, 28, 7):
+            m_sub = mag[r0 : r0 + 7, c0 : c0 + 7].ravel()
+            a_sub = ang[r0 : r0 + 7, c0 : c0 + 7].ravel()
+            h, _ = np.histogram(a_sub, bins=6, range=(0.0, math.pi), weights=m_sub)
+            bins.extend(h.tolist())
+    coarse = norm_img.reshape(7, 4, 7, 4).mean(axis=(1, 3)).ravel()
+    feat = np.concatenate([np.array(bins, dtype=np.float64), coarse * 1.4])
+    return feat / (float(np.linalg.norm(feat)) + 1e-8)
+
+
+def raibert_hopper_step(
+    obs: np.ndarray, step: int,
+    period: float = 42.5, v_tgt: float = 1.81, kp_p: float = 3.83, kd_p: float = 0.89, ft_amp: float = 0.76,
+) -> np.ndarray:
+    """Raibert cyclic hopping primitive for 3D MuJoCo Hopper-v5 (`[thigh, leg, foot]`)."""
+    z, pitch, th, leg, foot, vx, _, vp, vth, vleg, vfoot = (float(v) for v in obs)
+    ph = 2.0 * math.pi * step / max(period, 10.0)
+    s_ph, c_ph = math.sin(ph), math.cos(ph)
+    p_err = pitch - (0.035 + 0.027 * (v_tgt - vx))
+    u_th = -kp_p * p_err - kd_p * vp + 0.11 * c_ph - 0.8 * (th + 0.15) - 0.12 * vth
+    u_leg = 3.2 * (-0.22 + 0.18 * s_ph - leg) - 0.22 * vleg + (0.65 if (s_ph > 0.15 and z < 1.24) else 0.0)
+    u_ft = 18.8 * (ft_amp * s_ph - 0.5 * (pitch + th + leg) - foot) - 0.18 * vfoot + 3.87 * p_err
+    return np.clip(np.array([u_th, u_leg, u_ft], dtype=np.float64), -1.0, 1.0)

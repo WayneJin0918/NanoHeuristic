@@ -1,9 +1,11 @@
-"""Plug-and-play task abstractions and registry for NanoHeuristic."""
+"""Plug-and-play task abstractions and 4-track registry for NanoHeuristic (16 benchmarks)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
+
+TRACKS = ("dex", "vision", "ml_opt", "ctrl_game")
 
 
 @dataclass
@@ -31,15 +33,10 @@ class TaskEvalResult:
 
 
 class BaseTask:
-    """Self-contained downstream task specification.
-
-    Tracks:
-      - `dex`: Embodied & Dexterous Manipulation (`dex_inhand_rotate`, `dex_tactile_grasp`, `dex_pusht`, `dex_bimanual_handover`)
-      - `classic`: Classic Cross-Domain HL (`control_pendulum`, `vision_shapetex`, `game_hexgrid`, `plan_logistics`)
-    """
+    """Self-contained downstream task specification across 4 tracks: `dex`, `vision`, `ml_opt`, `ctrl_game`."""
 
     name: str = ""
-    track: str = "classic"  # "dex" or "classic"
+    track: str = "ctrl_game"
     domain: str = ""
     policy_class: str = "Policy"
     target_latency_ms: float = 1.0

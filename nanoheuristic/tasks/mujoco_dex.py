@@ -82,6 +82,12 @@ def apply_ood_physics(env: Any, task_name: str, seed: int) -> None:
             if m.geom_bodyid[gid] == bid:
                 m.geom_friction[gid, 0] *= float(rng.uniform(0.68, 0.82))
 
+    elif task_name == "loco_hopper":
+        bid = m.body("torso").id
+        m.body_mass[bid] *= float(rng.uniform(1.22, 1.38))
+        for gid in range(m.ngeom):
+            m.geom_friction[gid, 0] *= float(rng.uniform(0.70, 0.82))
+
 
 def flatten_obs(obs: Any) -> np.ndarray:
     if isinstance(obs, dict):
@@ -619,6 +625,89 @@ class DactylBlockTask(BaseTask):
                 "success_rate": round(succs / len(seeds) * 100.0, 1),
                 "drop_rate": round(drops / len(seeds) * 100.0, 1),
                 "mean_rot_progress_pct": round(float(np.mean(rot_progs)), 1),
+                "worst_3_scores": [round(x, 2) for x in sorted(per_seed)[:3]],
+            },
+        )
+
+
+@register_task
+class LocoHopperTask(BaseTask):
+    name = "loco_hopper"
+    env_id = "Hopper-v5"
+    track = "dex"
+    domain = "3D MuJoCo Raibert Agile Single-Leg Hopping"
+    policy_class = "Policy"
+    target_latency_ms = 0.25
+    interface_hint = (
+        "Define `class Policy` with `act(self, obs: np.ndarray, step: int) -> np.ndarray` of shape (3,) in [-1, 1] "
+        "(torques: [thigh, leg, foot]). obs (11,): [z, pitch, thigh, leg, foot, vx, vz, vpitch, vthigh, vleg, vfoot]. "
+        "Hop forward swiftly without falling (even under +30% torso mass & slippery OOD floor)!"
+    )
+    kit = (
+        "HeuristicKit [Raibert 3-Part Hopping Symmetry]:\n"
+        "1. Detect Stance vs Flight from `(z, vz)`: in flight (`z > 1.24` or rising fast), swing thigh toward Raibert "
+        "neutral foot-placement `th_des ~ -pitch + k_v * (vx - v_des)` so landing decelerates/accelerates symmetrically!\n"
+        "2. During compression/push-off stance (`z < 1.23` and `vz >= -0.25`), extend knee (`leg -> 0`) & push ankle (`foot`) "
+        "strongly while stabilizing torso pitch via hip reaction torque!"
+    )
+
+    def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+        hints = []
+        if diag.get("mean_alive_steps", 0.0) < 180.0:
+            hints.append("Hopper falling early! Use Raibert forward-speed foot placement (`thigh ~ k_v*(vx - v_target)`) in flight.")
+        elif diag.get("mean_vx", 0.0) < 1.6:
+            hints.append("Hopper surviving in place, but slow forward speed! Bias neutral foot-placement slightly backward and boost ankle push-off.")
+        return hints
+
+    def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+        policy_cls, err = self.get_policy_cls(module)
+        if err:
+            err.split = split
+            return err
+
+        seeds = ID_SEEDS if split == "id" else OOD_SEEDS
+        ood = split == "ood"
+        per_seed, alives, vxs = [], [], []
+        steps, elapsed = 0, 0.0
+
+        for seed in seeds:
+            env, obs = make_dex_env(self.name, self.env_id, ood=ood, seed=seed)
+            policy = policy_cls()
+            if hasattr(policy, "reset"):
+                policy.reset({"nu": 3, "max_steps": 300})
+
+            ep_ret, alive, sum_vx = 0.0, 0, 0.0
+            for step in range(300):
+                t0 = time.perf_counter()
+                try:
+                    act = np.asarray(policy.act(obs.copy(), step), dtype=np.float64).reshape(-1)
+                except Exception as exc:
+                    env.close()
+                    return TaskEvalResult(self.name, split, per_seed_scores=per_seed, error=f"Runtime error: {exc}")
+                elapsed += time.perf_counter() - t0
+                steps += 1
+                if act.shape != (3,):
+                    env.close()
+                    return TaskEvalResult(self.name, split, error=f"Expected action shape (3,), got {act.shape}")
+
+                raw_obs, rew, term, trunc, _ = env.step(np.clip(act, -1.0, 1.0))
+                obs = flatten_obs(raw_obs)
+                ep_ret += float(rew)
+                alive += 1
+                sum_vx += float(obs[5])
+                if term or trunc:
+                    break
+            env.close()
+
+            per_seed.append(float(np.clip(ep_ret / 825.0 * 100.0, 0.0, 100.0)))
+            alives.append(float(alive))
+            vxs.append(sum_vx / max(alive, 1))
+
+        return TaskEvalResult(
+            self.name, split, float(np.mean(per_seed)), per_seed, (elapsed / max(steps, 1)) * 1000.0,
+            {
+                "mean_alive_steps": round(float(np.mean(alives)), 1),
+                "mean_vx": round(float(np.mean(vxs)), 3),
                 "worst_3_scores": [round(x, 2) for x in sorted(per_seed)[:3]],
             },
         )
