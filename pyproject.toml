@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nanoheuristic"
-version = "0.2.0"
-description = "NanoHeuristic: Ultra-Minimalist Benchmark, Evaluation & Optimization Harness for Heuristic Learning (Embodied Dexterous Manipulation + Classic AI)"
+version = "0.4.0"
+description = "NanoHeuristic: Beating Trained PyTorch Neural Networks with Kilobyte-Scale Pure Code (12 Real Arenas across 3D MuJoCo Robotics, Vision & Discovery)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
@@ -29,6 +29,9 @@ nanoheuristic = "nanoheuristic.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["nanoheuristic*"]
+
+[tool.setuptools.package-data]
+nanoheuristic = ["data/*.npz", "data/*.json"]
 
 [tool.ruff]
 line-length = 100

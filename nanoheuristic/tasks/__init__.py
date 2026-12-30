@@ -1,16 +1,16 @@
-"""16-Task Panoramic Heuristic Learning Suite across 4 Tracks (`dex`, `vision`, `ml_opt`, `ctrl_game`)."""
+"""12-Arena Code-vs-Neural-Net Heuristic Learning Suite across 3 Real Tracks (`robotics`, `vision`, `discovery`)."""
 
-from nanoheuristic.tasks import ctrl_game as _cg
-from nanoheuristic.tasks import ml_opt as _ml
-from nanoheuristic.tasks import mujoco_dex as _dex
-from nanoheuristic.tasks import vision_cv as _cv
+from nanoheuristic.tasks import discovery_real as _disc
+from nanoheuristic.tasks import robotics_3d as _rob
+from nanoheuristic.tasks import vision_real as _vis
 from nanoheuristic.tasks._base import (
     TASK_REGISTRY,
     TRACKS,
     BaseTask,
     TaskEvalResult,
+    get_nn_opponent,
     register_task,
     tasks_for_track,
 )
 
-__all__ = ["BaseTask", "TASK_REGISTRY", "TRACKS", "TaskEvalResult", "register_task", "tasks_for_track"]
+__all__ = ["BaseTask", "TASK_REGISTRY", "TRACKS", "TaskEvalResult", "get_nn_opponent", "register_task", "tasks_for_track"]

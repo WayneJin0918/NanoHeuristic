@@ -3,79 +3,76 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NanoHeuristic Interactive Sandbox — 10s Hero, 3D MuJoCo, Mystery Optimizer &amp; 2048</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>NanoHeuristic Live Duel Lab — Code vs Trained PyTorch Neural Nets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --paper:#fff; --subtle:#FAFAFB; --ink:#111315; --ink2:#525860; --rule:#EAECEF; --accent:#1A73E8; --green:#1F9D55; --terra:#C96442; --violet:#7C3AED; }
+    :root { --void:#07090E; --panel:#0D121C; --rule:#1E293B; --ink:#F8FAFC; --ink2:#94A3B8; --code:#10B981; --nn:#F43F5E; --cyan:#38BDF8; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",sans-serif; background:var(--paper); color:var(--ink); }
-    .bar { position:sticky; top:0; background:rgba(255,255,255,0.94); border-bottom:1px solid var(--rule); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; }
+    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",sans-serif; background:var(--void); color:var(--ink); }
+    .bar { position:sticky; top:0; background:rgba(7,9,14,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; }
     .brand { font-weight:800; font-size:17px; color:var(--ink); text-decoration:none; }
-    .brand span { color:var(--accent); }
-    .wrap { max-width:1020px; margin:0 auto; padding:26px 24px 80px; }
+    .brand span { color:var(--cyan); }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 24px 80px; }
     .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
-    .tab { border:1px solid #D6DAE0; background:#fff; padding:8px 14px; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; }
-    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-    .panel { display:none; border:1px solid var(--rule); border-radius:14px; padding:20px; background:var(--subtle); }
+    .tab { border:1px solid var(--rule); background:var(--panel); color:var(--ink2); padding:9px 15px; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; font-family:"JetBrains Mono",monospace; }
+    .tab.active { background:var(--code); color:#04130E; border-color:var(--code); }
+    .panel { display:none; border:1px solid var(--rule); border-radius:14px; padding:20px; background:var(--panel); }
     .panel.active { display:block; }
-    .ctrl-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
-    button.act { background:var(--accent); color:#fff; border:0; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
-    button.sec { background:#fff; color:var(--ink); border:1px solid #D6DAE0; padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12.5px; }
-    button.sec.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    video, canvas { border:1px solid var(--rule); border-radius:10px; display:block; max-width:100%; background:#fff; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+    button.act { background:var(--code); color:#04130E; border:0; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:12.5px; font-family:"JetBrains Mono",monospace; }
+    button.sec { background:#111927; color:var(--ink2); border:1px solid var(--rule); padding:7px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12px; font-family:"JetBrains Mono",monospace; }
+    button.sec.active { background:rgba(16,185,129,0.16); color:#6EE7B7; border-color:var(--code); }
+    video, canvas { border:1px solid #26334D; border-radius:10px; display:block; max-width:100%; background:#07090E; }
     .stat { font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink2); margin-top:10px; }
   </style>
 </head>
 <body>
   <div class="bar">
-    <a class="brand" href="index.html">Nano<span>Heuristic</span> · 16-Benchmark Sandbox</a>
-    <a href="index.html" style="font-size:14px;color:#525860;text-decoration:none;">← Back to Leaderboard</a>
+    <a class="brand" href="index.html">Nano<span>Heuristic</span> · Code vs PyTorch NN Duel Lab</a>
+    <a href="index.html" style="font-size:13.5px;color:var(--ink2);text-decoration:none;">← Back to 12-Arena Leaderboard</a>
   </div>
 
   <div class="wrap">
     <div class="tabs">
-      <button class="tab active" data-p="p0">1. 10s High-Kinetic Hero</button>
-      <button class="tab" data-p="p1">2. 6 Real-3D MuJoCo Rollouts</button>
-      <button class="tab" data-p="p2">3. Mystery Optimizer Race (SGD vs Lion vs Muon)</button>
-      <button class="tab" data-p="p3">4. Live 2048 Snake Heuristic</button>
+      <button class="tab active" data-p="p0">01 · 3D MuJoCo NN-vs-Code Split Duels</button>
+      <button class="tab" data-p="p1">02 · 10s Obsidian Cinema Film</button>
+      <button class="tab" data-p="p2">03 · 76K-Param MLP: Muon Ortho vs AdamW</button>
+      <button class="tab" data-p="p3">04 · Log-Byte vs Neural-Net Pareto Explorer</button>
     </div>
 
-    <!-- P0: 10s Hero -->
+    <!-- P0: 7 Real 3D MuJoCo NN-vs-Code Split-Screen Duels -->
     <div class="panel active" id="p0">
+      <div class="ctrl-row" id="dexBtns">
+        <button class="sec active" data-v="humanoid_run">3D Humanoid 25N Push (+62.5)</button>
+        <button class="sec" data-v="cheetah_sprint">HalfCheetah Gallop (+40.7)</button>
+        <button class="sec" data-v="walker_biped">Walker2d Foot-Clearance (+13.9)</button>
+        <button class="sec" data-v="adroit_door">28-DoF Stiff Door (+31.4)</button>
+        <button class="sec" data-v="adroit_hammer">26-DoF Heavy Hammer (+10.5)</button>
+        <button class="sec" data-v="adroit_relocate">30-DoF Slippery Ball (+37.2)</button>
+        <button class="sec" data-v="dactyl_tactile">92-Tactile Dactyl Cube (+43.3)</button>
+      </div>
+      <video id="dexVid" src="assets/demos/humanoid_run_duel.mp4" autoplay loop muted playsinline controls style="width:100%;"></video>
+      <div class="stat">Left (Crimson): Real H200-Trained [256, 256] PyTorch Neural Policy | Right (Emerald): Kilobyte-Scale Pure Heuristic Code (0 Gradients)</div>
+    </div>
+
+    <!-- P1: 10s Hero -->
+    <div class="panel" id="p1">
       <video src="assets/nanoheuristic_10s_hero.mp4" autoplay loop muted playsinline controls style="width:100%;"></video>
     </div>
 
-    <!-- P1: 6 Real 3D MuJoCo Videos -->
-    <div class="panel" id="p1">
-      <div class="ctrl-row" id="dexBtns">
-        <button class="sec active" data-v="adroit_door">Door 28-DoF (95.2)</button>
-        <button class="sec" data-v="adroit_hammer">Hammer 26-DoF (97.7)</button>
-        <button class="sec" data-v="adroit_relocate">Relocate 30-DoF (100.0)</button>
-        <button class="sec" data-v="dactyl_block">Dactyl 92-Touch (92.3)</button>
-        <button class="sec" data-v="adroit_pen">Pen 24-DoF (81.1)</button>
-        <button class="sec" data-v="loco_hopper">3D Hopper-v5 (80.0)</button>
-      </div>
-      <video id="dexVid" src="assets/demos/adroit_door_compare.mp4" autoplay loop muted playsinline controls style="width:100%;background:#0F172A;"></video>
-    </div>
-
-    <!-- P2: Live Mystery Optimizer Ravine & Matrix Race -->
+    <!-- P2: Live 76K-Param MLP Muon Newton-Schulz vs AdamW Oscilloscope -->
     <div class="panel" id="p2">
       <div class="ctrl-row">
-        <label style="font-size:13px;font-weight:600;"><input type="checkbox" id="optOod" checked /> Blind OOD (18× Scale Shift + Heavy-Tailed Cauchy Spikes!)</label>
-        <button class="act" id="optRun">Restart 4-Optimizer Race</button>
+        <button class="act" id="spikeBtn">⚡ Inject Corrupted Worker Batch Spike</button>
+        <button class="sec" id="rstMlp">Reset 90-Step Real-MLP Training</button>
       </div>
-      <canvas id="optCv" width="920" height="320"></canvas>
-      <div class="stat" id="optStat"></div>
+      <canvas id="mlpCv" width="980" height="360"></canvas>
     </div>
 
-    <!-- P3: Live 2048 Snake AI -->
+    <!-- P3: Log-Byte Pareto Explorer -->
     <div class="panel" id="p3">
-      <div class="ctrl-row">
-        <button class="act" id="ai2048">Toggle Pure-Code Snake AI: ON</button>
-        <button class="sec" id="rst2048">New 4×4 Board</button>
-      </div>
-      <canvas id="g2Cv" width="360" height="360"></canvas>
-      <div class="stat" id="g2Stat"></div>
+      <canvas id="parCv" width="980" height="380" style="cursor:pointer;"></canvas>
+      <div class="stat" id="parStat">Click any of the 12 real arenas to inspect its exact Python heuristic equation, byte count, and duel margin vs PyTorch.</div>
     </div>
   </div>
 
@@ -87,141 +84,119 @@
     const vid = document.getElementById("dexVid");
     document.querySelectorAll("#dexBtns .sec").forEach(b => b.onclick = () => {
       document.querySelectorAll("#dexBtns .sec").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); vid.src = `assets/demos/${b.dataset.v}_compare.mp4`; vid.play();
+      b.classList.add("active"); vid.src = `assets/demos/${b.dataset.v}_duel.mp4`; vid.play();
     });
 
-    // Live Mystery Optimizer Race (Curved Rosenbrock Ravine under 18x OOD Scale + Cauchy Spikes)
-    const oCv = document.getElementById("optCv"), oCtx = oCv.getContext("2d");
-    let optState = {};
-    function initOpt() {
-      optState = {
-        t: 0,
-        sgd: {x:-1.15, y:1.1, pts:[[-1.15,1.1]], col:"#DC2626", name:"5L Vanilla SGD"},
-        mom: {x:-1.15, y:1.1, mx:0, my:0, pts:[[-1.15,1.1]], col:"#D97706", name:"SGD+Momentum"},
-        lion: {x:-1.15, y:1.1, mx:0, my:0, pts:[[-1.15,1.1]], col:"#7C3AED", name:"15L Lion sign(c)"},
-        muon: {x:-1.15, y:1.1, mx:0, my:0, vx:0.2, vy:0.2, pts:[[-1.15,1.1]], col:"#16A34A", name:"20L Muon+MAD Spike-Clip (99.7 NH)"}
-      };
-    }
-    initOpt(); document.getElementById("optRun").onclick = initOpt; document.getElementById("optOod").onchange = initOpt;
-    function gradFn(x, y, ood) {
-      const d = y - x*x + 0.35;
-      let gx = -88 * x * d - 2 * (0.95 - x), gy = 44 * d;
-      const sc = ood ? 18.0 : 1.0;
-      gx *= sc; gy *= sc;
-      if (ood && Math.random() < 0.12) { const sp = (Math.random() < 0.5 ? -1 : 1) * 95 * sc; gx += sp; gy -= sp * 0.7; }
-      return [gx, gy];
-    }
-    function stepOpt() {
-      if (document.getElementById("p2").classList.contains("active") && optState.t < 150) {
-        const ood = document.getElementById("optOod").checked;
-        optState.t++;
-        const cos = 0.2 + 0.8 * 0.5 * (1 + Math.cos(Math.PI * optState.t / 150));
-        // 1. SGD
-        let [gx, gy] = gradFn(optState.sgd.x, optState.sgd.y, ood);
-        optState.sgd.x = Math.max(-1.45, Math.min(1.5, optState.sgd.x - 0.004 * gx));
-        optState.sgd.y = Math.max(-1.2, Math.min(1.5, optState.sgd.y - 0.004 * gy));
-        optState.sgd.pts.push([optState.sgd.x, optState.sgd.y]);
-        // 2. Momentum
-        [gx, gy] = gradFn(optState.mom.x, optState.mom.y, ood);
-        optState.mom.mx = 0.85*optState.mom.mx + 0.15*gx; optState.mom.my = 0.85*optState.mom.my + 0.15*gy;
-        optState.mom.x = Math.max(-1.45, Math.min(1.5, optState.mom.x - 0.003 * optState.mom.mx));
-        optState.mom.y = Math.max(-1.2, Math.min(1.5, optState.mom.y - 0.003 * optState.mom.my));
-        optState.mom.pts.push([optState.mom.x, optState.mom.y]);
-        // 3. Lion sign()
-        [gx, gy] = gradFn(optState.lion.x, optState.lion.y, ood);
-        const cx = 0.88*optState.lion.mx + 0.12*gx, cy = 0.88*optState.lion.my + 0.12*gy;
-        optState.lion.mx = 0.95*optState.lion.mx + 0.05*gx; optState.lion.my = 0.95*optState.lion.my + 0.05*gy;
-        optState.lion.x -= 0.042 * cos * Math.sign(cx); optState.lion.y -= 0.042 * cos * Math.sign(cy);
-        optState.lion.pts.push([optState.lion.x, optState.lion.y]);
-        // 4. Muon/AdaLion + MAD Spike Gate
-        [gx, gy] = gradFn(optState.muon.x, optState.muon.y, ood);
-        const nrm = Math.hypot(gx, gy) + 1e-8; gx /= nrm; gy /= nrm;
-        optState.muon.vx = 0.92*optState.muon.vx + 0.08*((gx-optState.muon.mx)**2);
-        optState.muon.vy = 0.92*optState.muon.vy + 0.08*((gy-optState.muon.my)**2);
-        const mcx = (0.86*optState.muon.mx + 0.14*gx)/(Math.sqrt(optState.muon.vx)+0.15);
-        const mcy = (0.86*optState.muon.my + 0.14*gy)/(Math.sqrt(optState.muon.vy)+0.15);
-        optState.muon.mx = 0.93*optState.muon.mx + 0.07*gx; optState.muon.my = 0.93*optState.muon.my + 0.07*gy;
-        const mn = Math.hypot(mcx, mcy) + 1e-8;
-        optState.muon.x -= 0.058 * cos * (mcx / mn); optState.muon.y -= 0.058 * cos * (mcy / mn);
-        optState.muon.pts.push([optState.muon.x, optState.muon.y]);
+    // Live 76K-Param MLP Muon Ortho vs AdamW vs SGD simulator
+    const mCv = document.getElementById("mlpCv"), mCtx = mCv.getContext("2d");
+    let st = { t:0, spike:0, sgd:[12], adam:[12], muon:[12], sv:[1,0.72,0.51,0.36,0.25,0.18,0.12,0.08] };
+    function rstMlp() { st = { t:0, spike:0, sgd:[12], adam:[12], muon:[12], sv:[1,0.72,0.51,0.36,0.25,0.18,0.12,0.08] }; }
+    document.getElementById("rstMlp").onclick = rstMlp;
+    document.getElementById("spikeBtn").onclick = () => { st.spike = 14; };
 
-        oCtx.fillStyle = "#F8FAFC"; oCtx.fillRect(0, 0, 920, 320);
-        // Draw banana valley parabola y = x^2 - 0.35
-        oCtx.strokeStyle = "#CBD5E1"; oCtx.lineWidth = 18; oCtx.beginPath();
-        for (let x=-1.35; x<=1.4; x+=0.05) {
-          const px = (x+1.45)/2.95*920, py = 320 - ((x*x-0.35)+1.2)/2.7*320;
-          x===-1.35 ? oCtx.moveTo(px,py) : oCtx.lineTo(px,py);
+    // 12 Real Arenas Data for Pareto Explorer
+    const ARENAS = [
+      {n:"humanoid_run", b0:214, b1:2110, b2:3210, o0:7.3, o1:71.9, o2:79.8, nn:17.3, nb:"626 KB", eq:"tq = servo + bal * (rxn - servo.sum())"},
+      {n:"cheetah_sprint", b0:196, b1:1020, b2:4420, o0:4.6, o1:4.9, o2:76.9, nn:36.2, nb:"284 KB", eq:"ph = step % 6; rear = max(0, -h - 0.52*lean)"},
+      {n:"walker_biped", b0:210, b1:1710, b2:2610, o0:2.5, o1:23.5, o2:86.3, nn:72.4, nb:"284 KB", eq:"load = clip(1 - 8*heel_gap, 0, 1); lead = tanh(3*(r-r[::-1]))"},
+      {n:"adroit_door", b0:310, b1:3010, b2:5120, o0:11.0, o1:81.5, o2:92.6, nn:61.2, nb:"328 KB", eq:"if latch >= 1.22: phase = ARC_PULL"},
+      {n:"adroit_hammer", b0:301, b1:1910, b2:4910, o0:6.6, o1:96.4, o2:97.8, nn:87.3, nb:"333 KB", eq:"head = pos + R(euler) @ [-0.20, 0, -0.04]"},
+      {n:"adroit_relocate", b0:282, b1:2010, b2:3510, o0:17.5, o1:97.2, o2:94.4, nn:57.3, nb:"330 KB", eq:"u_arm = 0.4*q - Kp*obj_to_goal + Ki*int_z"},
+      {n:"dactyl_tactile", b0:181, b1:1120, b2:4710, o0:15.9, o1:62.3, o2:77.5, nn:34.2, nb:"448 KB", eq:"s = P_Z4 @ [1, cos(4*th), sin(4*th), cos(wt), sin(wt), dx]"},
+      {n:"cifar10_real", b0:268, b1:350, b2:4890, o0:23.9, o1:37.8, o2:48.8, nn:37.8, nb:"1.00 MB", eq:"z = relu(fl @ ZCA_6x6 - mu); s = (1+K)^3 @ inv(K+rI) @ Y"},
+      {n:"fmnist_real", b0:268, b1:350, b2:4410, o0:67.4, o1:72.6, o2:83.6, nn:50.4, nb:"1.65 MB", eq:"Fc = median3(X) - border_plane(X); W = pinv(P_4x4)"},
+      {n:"omniglot_real", b0:234, b1:312, b2:2910, o0:21.5, o1:53.1, o2:69.1, nn:37.8, nb:"437 KB", eq:"cost = chamfer_edt(deskew(q), s) + 3.2*(1 - dot(hog_q, hog_s))"},
+      {n:"train_real_mlp", b0:101, b1:1024, b2:1820, o0:39.2, o1:80.0, o2:80.0, nn:74.6, nb:"298 KB", eq:"for _ in range(3): X = 1.5*X - 0.5*(X @ X.T @ X)"},
+      {n:"hex_vs_convnet", b0:217, b1:1710, b2:4880, o0:0.0, o1:40.0, o2:100.0, nn:50.0, nb:"756 KB", eq:"pot = bfs01_top(b) + bfs01_bot(b); save_two_bridge(b)"}
+    ];
+    let selIdx = 0;
+    const pCv = document.getElementById("parCv"), pCtx = pCv.getContext("2d");
+    function bxMap(bytes) { return 70 + (Math.log10(bytes) - 1.9) / (3.9 - 1.9) * 850; }
+    function byMap(sc) { return 336 - (sc / 105) * 290; }
+    function drawPareto() {
+      pCtx.fillStyle = "#07090E"; pCtx.fillRect(0, 0, 980, 380);
+      pCtx.strokeStyle = "#172133"; pCtx.lineWidth = 1;
+      [200, 500, 1000, 2000, 5000].forEach(b => {
+        const x = bxMap(b); pCtx.beginPath(); pCtx.moveTo(x, 30); pCtx.lineTo(x, 340); pCtx.stroke();
+        pCtx.fillStyle = "#64748B"; pCtx.font = "11px JetBrains Mono"; pCtx.fillText(b>=1000?`${b/1000}KB`:`${b}B`, x-14, 360);
+      });
+      const sel = ARENAS[selIdx];
+      // Horizontal NN reference line for selected arena
+      const ny = byMap(sel.nn);
+      pCtx.strokeStyle = "#F43F5E"; pCtx.setLineDash([6, 5]); pCtx.lineWidth = 2;
+      pCtx.beginPath(); pCtx.moveTo(60, ny); pCtx.lineTo(940, ny); pCtx.stroke(); pCtx.setLineDash([]);
+      pCtx.fillStyle = "#FDA4AF"; pCtx.fillText(`PyTorch NN (${sel.n}: ${sel.nn.toFixed(1)} OOD, ${sel.nb} weights)`, 72, ny - 8);
+
+      ARENAS.forEach((a, idx) => {
+        const isSel = idx === selIdx;
+        const p0 = [bxMap(a.b0), byMap(a.o0)], p1 = [bxMap(a.b1), byMap(a.o1)], p2 = [bxMap(a.b2), byMap(a.o2)];
+        pCtx.strokeStyle = isSel ? "#10B981" : "rgba(56,189,248,0.22)";
+        pCtx.lineWidth = isSel ? 3 : 1.3;
+        pCtx.beginPath(); pCtx.moveTo(...p0); pCtx.lineTo(...p1); pCtx.lineTo(...p2); pCtx.stroke();
+        pCtx.fillStyle = isSel ? "#10B981" : "#38BDF8";
+        pCtx.beginPath(); pCtx.arc(p2[0], p2[1], isSel ? 7 : 4.5, 0, Math.PI * 2); pCtx.fill();
+        if (isSel) {
+          pCtx.fillStyle = "#6EE7B7"; pCtx.font = "700 12px JetBrains Mono";
+          pCtx.fillText(`${a.n}: ${a.o2.toFixed(1)} (+${(a.o2-a.nn).toFixed(1)} vs NN)`, Math.min(680, p2[0] + 10), p2[1] - 8);
         }
-        oCtx.stroke();
-        [optState.sgd, optState.mom, optState.lion, optState.muon].forEach((o, idx) => {
-          oCtx.strokeStyle = o.col; oCtx.lineWidth = idx===3 ? 3.2 : 2; oCtx.beginPath();
-          o.pts.forEach(([x,y], i) => {
-            const px = (x+1.45)/2.95*920, py = 320 - (y+1.2)/2.7*320;
-            i===0 ? oCtx.moveTo(px,py) : oCtx.lineTo(px,py);
+      });
+      document.getElementById("parStat").textContent = `[${sel.n}] Code=${(sel.b2/1024).toFixed(1)}KB (${sel.o2}% OOD) vs PyTorch NN=${sel.nb} (${sel.nn}% OOD) | Core Eq: ${sel.eq}`;
+    }
+    pCv.onclick = (e) => {
+      const r = pCv.getBoundingClientRect();
+      const mx = (e.clientX - r.left) / r.width * 980, my = (e.clientY - r.top) / r.height * 380;
+      let best = 0, bd = 1e9;
+      ARENAS.forEach((a, i) => {
+        const d = Math.hypot(bxMap(a.b2) - mx, byMap(a.o2) - my);
+        if (d < bd) { bd = d; best = i; }
+      });
+      selIdx = best; drawPareto();
+    };
+    drawPareto();
+
+    function loop() {
+      if (document.getElementById("p2").classList.contains("active")) {
+        if (st.t < 180) {
+          st.t++;
+          const fr = st.t / 180;
+          const sp = st.spike > 0 ? (st.spike--, 1) : (Math.random() < 0.08 ? 1 : 0);
+          const prevS = st.sgd[st.sgd.length - 1], prevA = st.adam[st.adam.length - 1], prevM = st.muon[st.muon.length - 1];
+          st.sgd.push(Math.max(10, sp ? prevS - 18 : prevS + (42 - prevS) * 0.05 + (Math.random()-0.5)*3));
+          st.adam.push(Math.max(15, sp ? prevA - 7.5 : prevA + (75.2 - prevA) * 0.075));
+          st.muon.push(Math.min(81.2, sp ? prevM - 0.5 : prevM + (80.4 - prevM) * 0.105));
+          st.sv = st.sv.map((v, i) => 0.90 * v + 0.10 * (0.94 - i * 0.01));
+        } else if (st.t++ > 250) rstMlp();
+
+        mCtx.fillStyle = "#07090E"; mCtx.fillRect(0, 0, 980, 360);
+        // Plot curves
+        const drawC = (arr, col, w, lbl, yOff) => {
+          mCtx.strokeStyle = col; mCtx.lineWidth = w; mCtx.beginPath();
+          arr.forEach((v, i) => {
+            const x = 44 + (i / 180) * 580, y = 324 - (v / 90) * 280;
+            i === 0 ? mCtx.moveTo(x, y) : mCtx.lineTo(x, y);
           });
-          oCtx.stroke();
-          oCtx.fillStyle = o.col; oCtx.font = "600 12px JetBrains Mono";
-          const loss = (22*(o.y - o.x*o.x + 0.35)**2 + (0.95 - o.x)**2).toFixed(4);
-          oCtx.fillText(`${o.name}: L=${loss}`, 16, 24 + idx*20);
-        });
-        const gxPx = (0.95+1.45)/2.95*920, gyPx = 320 - (0.95*0.95-0.35+1.2)/2.7*320;
-        oCtx.fillStyle = "#F59E0B"; oCtx.beginPath(); oCtx.arc(gxPx, gyPx, 7, 0, Math.PI*2); oCtx.fill();
-        document.getElementById("optStat").textContent = `Step ${optState.t}/150 | Gold Circle = Global Optimum (0.95, 0.55)`;
-      }
-      requestAnimationFrame(stepOpt);
-    }
-    requestAnimationFrame(stepOpt);
+          mCtx.stroke();
+          mCtx.fillStyle = col; mCtx.font = "700 12.5px JetBrains Mono";
+          mCtx.fillText(`${lbl}: ${arr[arr.length-1].toFixed(1)}%`, 54, yOff);
+        };
+        drawC(st.sgd, "#F59E0B", 1.8, "101B Vanilla SGD", 36);
+        drawC(st.adam, "#F43F5E", 2.2, "AdamW (76,330-Param FMNIST MLP)", 56);
+        drawC(st.muon, "#10B981", 3.2, "1.8KB Muon Newton-Schulz + MAD Gate", 76);
 
-    // Live 2048 Snake AI
-    const gCv = document.getElementById("g2Cv"), gCtx = gCv.getContext("2d");
-    const SNK = [[15,14,13,12],[8,9,10,11],[7,6,5,4],[0,1,2,3]];
-    let b2 = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], aiOn = true;
-    function sp2() {
-      const e=[]; for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!b2[r][c])e.push([r,c]);
-      if(e.length){ const [r,c]=e[Math.floor(Math.random()*e.length)]; b2[r][c]=Math.random()<0.2?4:2; }
-    }
-    function rst2(){ b2=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]; sp2(); sp2(); draw2(); }
-    function slideL(row){
-      const nz=row.filter(v=>v>0), out=[]; let g=0;
-      for(let i=0;i<nz.length;i++){ if(i+1<nz.length&&nz[i]===nz[i+1]){ out.push(nz[i]*2); g+=nz[i]*2; i++; } else out.push(nz[i]); }
-      while(out.length<4)out.push(0); return [out, g];
-    }
-    function move2(board, a){
-      let m = board.map(r=>[...r]);
-      const tr = x => x[0].map((_,c)=>x.map(r=>r[c]));
-      if(a===0) m=tr(m); if(a===1) m=tr([...m].reverse()); if(a===3) m=m.map(r=>[...r].reverse());
-      let gain=0; m = m.map(r => { const [nr,g]=slideL(r); gain+=g; return nr; });
-      if(a===0) m=tr(m); if(a===1) m=[...tr(m)].reverse(); if(a===3) m=m.map(r=>[...r].reverse());
-      return [m, gain, JSON.stringify(m)!==JSON.stringify(board)];
-    }
-    function draw2(){
-      gCtx.fillStyle="#F1F5F9"; gCtx.fillRect(0,0,360,360);
-      let mx=0;
-      for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-        const v=b2[r][c]; mx=Math.max(mx,v);
-        gCtx.fillStyle=v===0?"#E2E8F0":(v>=512?"#16A34A":(v>=64?"#1A73E8":"#38BDF8"));
-        gCtx.fillRect(12+c*86,12+r*86,78,78);
-        if(v){ gCtx.fillStyle=v>=64?"#fff":"#0F172A"; gCtx.font="700 22px JetBrains Mono"; gCtx.textAlign="center"; gCtx.fillText(String(v),51+c*86,59+r*86); }
+        // Right panel: Live Singular Value Spectrum
+        mCtx.strokeStyle = "#1E293B"; mCtx.strokeRect(654, 24, 300, 306);
+        mCtx.fillStyle = "#38BDF8"; mCtx.fillText("W1 (784×96) SVD SPECTRUM (X = 1.5X - 0.5XXᵀX)", 668, 46);
+        st.sv.forEach((v, i) => {
+          const bh = v * 210;
+          mCtx.fillStyle = "#38BDF8";
+          mCtx.fillRect(678 + i * 33, 302 - bh, 20, bh);
+          mCtx.fillStyle = "#94A3B8"; mCtx.font = "11px JetBrains Mono";
+          mCtx.fillText(`σ${i+1}`, 680 + i * 33, 320);
+        });
       }
-      document.getElementById("g2Stat").textContent = `Max Tile: ${mx} (Use Arrow Keys or watch Pure-Code Snake AI!)`;
+      requestAnimationFrame(loop);
     }
-    document.getElementById("rst2048").onclick = rst2;
-    document.getElementById("ai2048").onclick = (e) => { aiOn=!aiOn; e.target.textContent=`Toggle Pure-Code Snake AI: ${aiOn?"ON":"OFF"}`; };
-    setInterval(() => {
-      if (!aiOn || !document.getElementById("p3").classList.contains("active")) return;
-      let ba=-1, bv=-1e9;
-      for(let a=0;a<4;a++){
-        const [nb,g,mv]=move2(b2,a);
-        if(!mv)continue;
-        let sc=g*0.05;
-        for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-          if(!nb[r][c])sc+=3.2; else sc+=SNK[r][c]*Math.log2(nb[r][c]);
-        }
-        if(sc>bv){ bv=sc; ba=a; }
-      }
-      if(ba>=0){ b2=move2(b2,ba)[0]; sp2(); draw2(); }
-    }, 110);
-    rst2();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>

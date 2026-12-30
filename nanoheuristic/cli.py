@@ -1,4 +1,4 @@
-"""Thin CLI dispatcher for NanoHeuristic."""
+"""CLI for NanoHeuristic 2.0: Code-vs-Neural-Net Duels, Diagnostics, AutoTuning & 3D Rendering."""
 
 from __future__ import annotations
 
@@ -12,18 +12,22 @@ from nanoheuristic.opt import autotune_params, format_failure_slice
 from nanoheuristic.tasks import TASK_REGISTRY, TRACKS
 
 
+def _fmt_bytes(b: int) -> str:
+    return f"{b} B" if b < 1024 else (f"{b/1024:.1f} KB" if b < 1048576 else f"{b/1048576:.2f} MB")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="nanoheuristic", description="NanoHeuristic CLI")
+    parser = argparse.ArgumentParser(prog="nanoheuristic", description="NanoHeuristic 2.0: Beating Neural Nets with Code")
     sub = parser.add_subparsers(dest="cmd", required=True)
     tasks = list(TASK_REGISTRY)
 
-    p_ev = sub.add_parser("eval", help="Evaluate a single heuristic solution")
+    p_ev = sub.add_parser("eval", help="Duel a single pure-code heuristic against its Trained PyTorch Neural Network")
     p_ev.add_argument("--task", required=True, choices=tasks)
     p_ev.add_argument("--solution", required=True)
     p_ev.add_argument("--id-only", action="store_true")
     p_ev.add_argument("--json", action="store_true")
 
-    p_dg = sub.add_parser("diagnose", help="Run FailureSlicer diagnostic on ID split")
+    p_dg = sub.add_parser("diagnose", help="Run FailureSlicer diagnostic on ID split (zero OOD leakage)")
     p_dg.add_argument("--task", required=True, choices=tasks)
     p_dg.add_argument("--solution", required=True)
     p_dg.add_argument("--with-kit", action="store_true")
@@ -34,7 +38,7 @@ def main() -> None:
     p_tu.add_argument("--rounds", type=int, default=2)
     p_tu.add_argument("--dry-run", action="store_true")
 
-    p_su = sub.add_parser("suite", help="Evaluate tasks in a solution directory")
+    p_su = sub.add_parser("suite", help="Duel a directory of pure-code solutions against all 12 PyTorch Neural Nets")
     p_su.add_argument("--dir", required=True)
     p_su.add_argument("--tier", default="")
     p_su.add_argument("--track", default="all", choices=["all", *TRACKS])
@@ -44,11 +48,11 @@ def main() -> None:
     p_vr = sub.add_parser("verify-submission", help="Verify a benchmark JSON submission")
     p_vr.add_argument("json_path")
 
-    p_rd = sub.add_parser("render", help="Render 3D MuJoCo ShadowHand MP4/GIF rollout")
-    p_rd.add_argument("--task", required=True, choices=[k for k, t in TASK_REGISTRY.items() if t.track == "dex"])
+    p_rd = sub.add_parser("render", help="Render 3D MuJoCo GPU rollout or Split-Screen Neural-Net vs Pure-Code Duel")
+    p_rd.add_argument("--task", required=True, choices=[k for k, t in TASK_REGISTRY.items() if t.track == "robotics"])
     p_rd.add_argument("--solution", required=True)
-    p_rd.add_argument("--compare", default="", help="Optional second solution for side-by-side MP4")
-    p_rd.add_argument("--seed", type=int, default=100)
+    p_rd.add_argument("--vs-nn", action="store_true", help="Render split-screen against the real trained PyTorch Neural Policy!")
+    p_rd.add_argument("--seed", type=int, default=1003)
     p_rd.add_argument("--ood", action="store_true")
     p_rd.add_argument("--out", required=True)
 
@@ -60,12 +64,15 @@ def main() -> None:
             print(json.dumps(d, indent=2, ensure_ascii=False))
         else:
             ok = d["integrity"]["passed"]
-            print(f"[{d['task_name']} · {d['track']}] {d['solution_path']} | Integrity={'PASS' if ok else 'FAIL'} (SLOC={d['integrity']['sloc']}, Parsimony={d['parsimony_score']})")
+            cb = _fmt_bytes(d["integrity"]["code_bytes"])
+            nn = d["nn_opponent"]
+            print(f"[{d['task_name']} · {d['track']}] Code={cb} ({d['integrity']['sloc']}L) vs NN={_fmt_bytes(nn['weight_bytes'])} ({nn['params']:,} params, {d['compression_x']}x smaller)")
             if not ok or d["error"]:
                 print(f"  Failure: {d['integrity']['violations'] or d['error']}")
                 sys.exit(1)
-            ood_str = "" if args.id_only else f" | OOD={d['ood_score']:.2f} ({d['ood_latency_ms']:.3f} ms, Gap={d['gen_gap']:+.2f})"
-            print(f"  ID={d['id_score']:.2f} ({d['id_latency_ms']:.3f} ms){ood_str} | Speed={d['speed_score']:.1f} | NH={d['nh_score']:.2f}")
+            ood_str = "" if args.id_only else f" | OOD={d['ood_score']:.2f} vs NN {nn['ood_score']:.2f} ({d['ood_vs_nn']:+.2f})"
+            verdict = "BEATS NN" if d["beats_nn_ood"] else "TRAILS NN"
+            print(f"  ID={d['id_score']:.2f} vs NN {nn['id_score']:.2f} ({d['id_vs_nn']:+.2f}){ood_str} | [{verdict}]")
         sys.exit(0 if d["integrity"]["passed"] and not d["error"] else 1)
 
     if args.cmd == "diagnose":
@@ -76,15 +83,26 @@ def main() -> None:
         print(json.dumps(res, indent=2, ensure_ascii=False))
     elif args.cmd == "suite":
         res = evaluate_suite(args.dir, tier=args.tier, track=args.track, include_ood=not args.id_only)
+        print(f"{'TRACK':9s} | {'ARENA':16s} | {'CODE BYTES':>10s} | {'CODE ID/OOD':>15s} | {'PYTORCH NN ID/OOD':>17s} | {'OOD vs NN':>9s} | {'SIZE':>7s}")
+        print("-" * 98)
         for name, d in res["tasks"].items():
-            print(f"{d['track']:9s} | {name:18s} | ID={d['id_score']:6.2f} | OOD={d['ood_score']:6.2f} | Gap={d['gen_gap']:+6.2f} | SLOC={d['integrity']['sloc']:3d} | NH={d['nh_score']:6.2f}")
-        print("-" * 92)
-        for trk in TRACKS:
-            ts = res["track_summaries"][trk]
-            if ts["mean_sloc"] > 0:
-                print(f"TRACK   [{trk:9s}]          | ID={ts['mean_id']:6.2f} | OOD={ts['mean_ood']:6.2f} | Gap={ts['mean_gen_gap']:+6.2f} | SLOC={ts['mean_sloc']:4.1f} | NH={ts['mean_nh']:6.2f}")
+            nn = d["nn_opponent"]
+            cb = _fmt_bytes(d["integrity"]["code_bytes"])
+            win = "WIN" if d["beats_nn_ood"] else "---"
+            print(
+                f"{d['track']:9s} | {name:16s} | {cb:>10s} | "
+                f"{d['id_score']:6.2f} / {d['ood_score']:6.2f} | "
+                f"{nn['id_score']:7.2f} / {nn['ood_score']:7.2f} | "
+                f"{d['ood_vs_nn']:+6.2f} {win} | {d['compression_x']:5.0f}x"
+            )
+        print("-" * 98)
         s = res["summary"]
-        print(f"OVERALL [{res['tier']:21s}] | ID={s['mean_id']:6.2f} | OOD={s['mean_ood']:6.2f} | Gap={s['mean_gen_gap']:+6.2f} | SLOC={s['mean_sloc']:4.1f} | NH={s['mean_nh']:6.2f}")
+        print(
+            f"OVERALL [{res['tier']:14s}] | {_fmt_bytes(s['mean_bytes']):>10s} | "
+            f"{s['mean_id']:6.2f} / {s['mean_ood']:6.2f} | "
+            f"{s['nn_mean_id']:7.2f} / {s['nn_mean_ood']:7.2f} | "
+            f"{s['ood_margin_vs_nn']:+6.2f} ({s['nn_ood_wins']}/{s['total_tasks']} OOD WINS, {s['compression_x']}x smaller!)"
+        )
         if args.out:
             out_p = Path(args.out)
             out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -96,21 +114,18 @@ def main() -> None:
         sys.exit(0 if ok else 1)
     elif args.cmd == "render":
         from nanoheuristic.render3d import (
-            render_side_by_side,
+            render_nn_vs_code_duel,
             rollout_3d_frames,
             save_gif,
             save_mp4,
         )
 
-        if args.compare:
-            p = render_side_by_side(args.task, args.compare, args.solution, args.out, seed=args.seed, ood=args.ood)
-            print(f"Saved side-by-side 3D MP4 -> {p}")
+        if args.vs_nn:
+            p = render_nn_vs_code_duel(args.task, args.solution, args.out, seed=args.seed, ood=args.ood)
+            print(f"Saved 3D Neural-Net vs Pure-Code Duel -> {p}")
         else:
-            frames = rollout_3d_frames(args.task, args.solution, seed=args.seed, ood=args.ood)
-            if args.out.endswith(".gif"):
-                save_gif(frames, args.out)
-            else:
-                save_mp4(frames, args.out)
+            frames = rollout_3d_frames(args.task, solution_path=args.solution, seed=args.seed, ood=args.ood)
+            (save_gif if args.out.endswith(".gif") else save_mp4)(frames, args.out)
             print(f"Saved 3D render ({len(frames)} frames) -> {args.out}")
 
 

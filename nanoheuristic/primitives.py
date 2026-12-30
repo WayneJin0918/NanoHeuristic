@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from typing import Any
 
 import numpy as np
 
@@ -609,3 +610,82 @@ def raibert_hopper_step(
     u_leg = 3.2 * (-0.22 + 0.18 * s_ph - leg) - 0.22 * vleg + (0.65 if (s_ph > 0.15 and z < 1.24) else 0.0)
     u_ft = 18.8 * (ft_amp * s_ph - 0.5 * (pitch + th + leg) - foot) - 0.18 * vfoot + 3.87 * p_err
     return np.clip(np.array([u_th, u_leg, u_ft], dtype=np.float64), -1.0, 1.0)
+
+
+# ---------------------------------------------------------------------------
+# 7. Real-Image ZCA Patch Pyramid & Whole-Body Locomotion Primitives
+# ---------------------------------------------------------------------------
+
+
+def support_reaction_torque(
+    servo: np.ndarray, balance: np.ndarray, reaction: float | np.ndarray, sign: np.ndarray | int = 1,
+) -> np.ndarray:
+    """Distribute missing 3D torso reaction torque across weight-bearing stance hips (Newton's 3rd Law)."""
+    return servo + balance * sign * (reaction - (sign * servo).sum(axis=0))
+
+
+def zca_patch_krr_fit(
+    X_tr: np.ndarray, y_tr: np.ndarray, n_filters: int = 384, k: int = 5, reg: float = 0.25, power: int = 3,
+) -> dict[str, Any]:
+    """Zero-backprop ZCA-whitened natural patch dictionary + closed-form Polynomial Kernel Ridge."""
+    from scipy.ndimage import median_filter
+
+    X = X_tr[..., None] if X_tr.ndim == 3 else X_tr
+    Xm = median_filter(X, size=(1, 3, 3, 1)).astype(np.float32)
+    Xm = (Xm - Xm.mean((1, 2, 3), keepdims=True)) / (Xm.std((1, 2, 3), keepdims=True) + np.float32(0.06))
+    c = Xm.shape[3]
+    d = k * k * c
+    rng = np.random.default_rng(2026)
+    win = np.lib.stride_tricks.sliding_window_view(Xm, (k, k), axis=(1, 2))[:, ::3, ::3].reshape(-1, d)
+    sub = win[rng.choice(len(win), size=min(8000, len(win)), replace=False)].copy()
+    sub = (sub - sub.mean(1, keepdims=True)) / np.sqrt(sub.var(1, keepdims=True) + np.float32(0.08))
+    mu_p = sub.mean(0, keepdims=True)
+    sc = sub - mu_p
+    ev, U = np.linalg.eigh((sc.T @ sc) / np.float32(len(sc)) + np.float32(0.01) * np.eye(d, dtype=np.float32))
+    zca = (U * (np.float32(1.0) / np.sqrt(np.maximum(ev, np.float32(1e-5))))) @ U.T
+    D = (sc[:n_filters] @ zca).astype(np.float32)
+    D /= np.linalg.norm(D, axis=1, keepdims=True) + np.float32(1e-6)
+    W = (zca @ D.T).astype(np.float32)
+
+    F_tr = _zca_extract(Xm, mu_p, W, k)
+    mu_f = F_tr.mean(0, keepdims=True)
+    F_tr = F_tr - mu_f
+    F_tr /= np.linalg.norm(F_tr, axis=1, keepdims=True) + np.float32(1e-6)
+    K = (F_tr @ F_tr.T).astype(np.float32)
+    K = K * ((np.float32(1.0) + K) ** power)
+    Y = np.eye(int(y_tr.max()) + 1, dtype=np.float32)[y_tr] - np.float32(0.1)
+    alpha = np.linalg.solve(K + np.float32(reg) * np.eye(len(F_tr), dtype=np.float32), Y)
+    return {"mu_p": mu_p, "W": W, "k": k, "mu_f": mu_f, "F_tr": F_tr, "alpha": alpha, "power": power}
+
+
+def _zca_extract(Xm: np.ndarray, mu_p: np.ndarray, W: np.ndarray, k: int) -> np.ndarray:
+    chunks = []
+    d = mu_p.shape[1]
+    for i in range(0, len(Xm), 500):
+        w = np.lib.stride_tricks.sliding_window_view(Xm[i : i + 500], (k, k), axis=(1, 2))[:, ::2, ::2]
+        gh, gw = w.shape[1], w.shape[2]
+        fl = w.reshape(len(w), gh, gw, d).astype(np.float32)
+        fl = (fl - fl.mean(-1, keepdims=True)) / np.sqrt(fl.var(-1, keepdims=True) + np.float32(0.08))
+        z = (fl - mu_p) @ W
+        pos = np.maximum(np.float32(0.0), z - z.mean(-1, keepdims=True))
+        neg = np.maximum(np.float32(0.0), -z - (-z).mean(-1, keepdims=True))
+        act = np.concatenate([pos, neg], axis=-1)
+        mh, mw = gh // 2, gw // 2
+        q = np.concatenate([act[:, :mh, :mw].mean((1, 2)), act[:, :mh, mw:].mean((1, 2)), act[:, mh:, :mw].mean((1, 2)), act[:, mh:, mw:].mean((1, 2))], axis=1)
+        q = np.power(q + np.float32(1e-8), np.float32(0.45))
+        q /= np.linalg.norm(q, axis=1, keepdims=True) + np.float32(1e-6)
+        chunks.append(q)
+    return np.concatenate(chunks, axis=0)
+
+
+def zca_patch_krr_predict(X: np.ndarray, model: dict[str, Any]) -> np.ndarray:
+    from scipy.ndimage import median_filter
+
+    X4 = X[..., None] if X.ndim == 3 else X
+    Xm = median_filter(X4, size=(1, 3, 3, 1)).astype(np.float32)
+    Xm = (Xm - Xm.mean((1, 2, 3), keepdims=True)) / (Xm.std((1, 2, 3), keepdims=True) + np.float32(0.06))
+    F = _zca_extract(Xm, model["mu_p"], model["W"], int(model["k"])) - model["mu_f"]
+    F /= np.linalg.norm(F, axis=1, keepdims=True) + np.float32(1e-6)
+    K = (F @ model["F_tr"].T).astype(np.float32)
+    K = K * ((np.float32(1.0) + K) ** int(model["power"]))
+    return (K @ model["alpha"]).argmax(1)

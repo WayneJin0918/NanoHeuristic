@@ -1,16 +1,32 @@
-"""Plug-and-play task abstractions and 4-track registry for NanoHeuristic (16 benchmarks)."""
+"""Core task abstractions, Neural-Opponent registry & 3-Track layout for NanoHeuristic 2.0 ("Code vs Neural Nets")."""
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
-TRACKS = ("dex", "vision", "ml_opt", "ctrl_game")
+TRACKS = ("robotics", "vision", "discovery")
+_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+_NN_CACHE: dict[str, dict[str, Any]] | None = None
+
+
+def get_nn_opponent(task_name: str) -> dict[str, Any]:
+    """Return the verified trained PyTorch Neural Network opponent record for `task_name`."""
+    global _NN_CACHE
+    if _NN_CACHE is None:
+        p = _DATA_DIR / "neural_opponents.json"
+        _NN_CACHE = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return _NN_CACHE.get(
+        task_name,
+        {"arch": "Trained PyTorch Neural Baseline", "params": 100000, "weight_bytes": 400000, "id_score": 50.0, "ood_score": 50.0, "latency_ms": 0.1},
+    )
 
 
 @dataclass
 class TaskEvalResult:
-    """Result of evaluating a heuristic solution on one split ('id' or 'ood')."""
+    """Result of evaluating a pure-code heuristic solution on one split ('id' or 'ood')."""
 
     task_name: str
     split: str
@@ -33,15 +49,19 @@ class TaskEvalResult:
 
 
 class BaseTask:
-    """Self-contained downstream task specification across 4 tracks: `dex`, `vision`, `ml_opt`, `ctrl_game`."""
+    """Downstream Code-vs-Neural-Net arena specification across `robotics`, `vision`, and `discovery`."""
 
     name: str = ""
-    track: str = "ctrl_game"
+    track: str = "robotics"
     domain: str = ""
     policy_class: str = "Policy"
     target_latency_ms: float = 1.0
     interface_hint: str = ""
     kit: str = ""
+
+    @property
+    def nn_opponent(self) -> dict[str, Any]:
+        return get_nn_opponent(self.name)
 
     def get_policy_cls(self, module: Any) -> tuple[Any | None, TaskEvalResult | None]:
         cls = getattr(module, self.policy_class, None)

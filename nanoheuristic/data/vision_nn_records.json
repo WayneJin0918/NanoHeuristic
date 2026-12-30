@@ -1,0 +1,26 @@
+{
+  "cifar10_real": {
+    "arch": "4-Layer ConvNet-BN (AdamW, 35 ep)",
+    "params": 256362,
+    "weight_bytes": 1025448,
+    "id_score": 73.5,
+    "ood_score": 37.8,
+    "latency_ms": 0.0155
+  },
+  "fmnist_real": {
+    "arch": "LeNet-BN ConvNet (AdamW, 30 ep)",
+    "params": 421834,
+    "weight_bytes": 1687336,
+    "id_score": 85.9,
+    "ood_score": 50.4,
+    "latency_ms": 0.0045
+  },
+  "omniglot_real": {
+    "arch": "4-Block Prototypical ConvNet (Episodic AdamW)",
+    "params": 111936,
+    "weight_bytes": 447744,
+    "id_score": 80.75,
+    "ood_score": 37.75,
+    "latency_ms": 0.0331
+  }
+}

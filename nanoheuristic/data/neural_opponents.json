@@ -1,0 +1,98 @@
+{
+  "cifar10_real": {
+    "arch": "4-Layer ConvNet-BN (AdamW, 35 ep)",
+    "params": 256362,
+    "weight_bytes": 1025448,
+    "id_score": 73.5,
+    "ood_score": 37.8,
+    "latency_ms": 0.0155
+  },
+  "fmnist_real": {
+    "arch": "LeNet-BN ConvNet (AdamW, 30 ep)",
+    "params": 421834,
+    "weight_bytes": 1687336,
+    "id_score": 85.9,
+    "ood_score": 50.4,
+    "latency_ms": 0.0045
+  },
+  "omniglot_real": {
+    "arch": "4-Block Prototypical ConvNet (Episodic AdamW)",
+    "params": 111936,
+    "weight_bytes": 447744,
+    "id_score": 80.75,
+    "ood_score": 37.75,
+    "latency_ms": 0.0331
+  },
+  "humanoid_run": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 160273,
+    "weight_bytes": 641092,
+    "id_score": 38.45,
+    "ood_score": 17.27,
+    "latency_ms": 0.0337
+  },
+  "cheetah_sprint": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 72710,
+    "weight_bytes": 290840,
+    "id_score": 68.8,
+    "ood_score": 36.19,
+    "latency_ms": 0.0235
+  },
+  "walker_biped": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 72710,
+    "weight_bytes": 290840,
+    "id_score": 88.89,
+    "ood_score": 72.39,
+    "latency_ms": 0.023
+  },
+  "adroit_door": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 83996,
+    "weight_bytes": 335984,
+    "id_score": 79.26,
+    "ood_score": 61.21,
+    "latency_ms": 0.0284
+  },
+  "adroit_hammer": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 85274,
+    "weight_bytes": 341096,
+    "id_score": 95.46,
+    "ood_score": 87.32,
+    "latency_ms": 0.0332
+  },
+  "adroit_relocate": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 84510,
+    "weight_bytes": 338040,
+    "id_score": 74.32,
+    "ood_score": 57.26,
+    "latency_ms": 0.0264
+  },
+  "dactyl_tactile": {
+    "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+    "params": 114708,
+    "weight_bytes": 458832,
+    "id_score": 64.1,
+    "ood_score": 34.21,
+    "latency_ms": 0.0373
+  },
+  "train_real_mlp": {
+    "arch": "AdamW Optimizer on Real 76,330-Param ReLU MLP (Fashion-MNIST)",
+    "params": 76330,
+    "weight_bytes": 305320,
+    "id_score": 78.83,
+    "ood_score": 74.57,
+    "latency_ms": 0.3394
+  },
+  "hex_vs_convnet": {
+    "arch": "4-Layer Residual HexConvNet (Policy + 1-Ply Value Search)",
+    "params": 193618,
+    "weight_bytes": 774472,
+    "id_score": 50.0,
+    "ood_score": 50.0,
+    "latency_ms": 0.42
+  }
+}

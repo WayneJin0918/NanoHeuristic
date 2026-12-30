@@ -1,0 +1,933 @@
+{
+  "benchmark": "NanoHeuristic-2.0-CodeVsNN",
+  "tier": "v0_seed",
+  "track": "all",
+  "tasks": {
+    "train_real_mlp": {
+      "task_name": "train_real_mlp",
+      "track": "discovery",
+      "solution_path": "nanoheuristic/solutions/baseline/train_real_mlp.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 4,
+        "code_bytes": 101,
+        "ast_nodes": 24,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 76.283,
+      "ood_score": 39.15,
+      "nn_opponent": {
+        "arch": "AdamW Optimizer on Real 76,330-Param ReLU MLP (Fashion-MNIST)",
+        "params": 76330,
+        "weight_bytes": 305320,
+        "id_score": 78.83,
+        "ood_score": 74.57,
+        "latency_ms": 0.3394
+      },
+      "id_vs_nn": -2.55,
+      "ood_vs_nn": -35.42,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 3023.0,
+      "gen_gap": 37.133,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 64.317,
+      "id_latency_ms": 0.0625,
+      "ood_latency_ms": 0.0846,
+      "id_diagnostics": {
+        "val_accuracy": 76.28,
+        "diverge_rate": 0.0
+      },
+      "ood_diagnostics": {
+        "val_accuracy": 39.15,
+        "diverge_rate": 0.0
+      },
+      "id_per_seed": [
+        75.9,
+        76.5,
+        72.3,
+        78.60000000000001,
+        77.10000000000001,
+        77.3
+      ],
+      "ood_per_seed": [
+        46.7,
+        31.1,
+        56.99999999999999,
+        54.7,
+        39.6,
+        44.1,
+        17.1,
+        22.900000000000002
+      ],
+      "error": null
+    },
+    "hex_vs_convnet": {
+      "task_name": "hex_vs_convnet",
+      "track": "discovery",
+      "solution_path": "nanoheuristic/solutions/baseline/hex_vs_convnet.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "code_bytes": 217,
+        "ast_nodes": 82,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 0.0,
+      "ood_score": 0.0,
+      "nn_opponent": {
+        "arch": "4-Layer Residual HexConvNet (Policy + 1-Ply Value Search)",
+        "params": 193618,
+        "weight_bytes": 774472,
+        "id_score": 50.0,
+        "ood_score": 50.0,
+        "latency_ms": 0.42
+      },
+      "id_vs_nn": -50.0,
+      "ood_vs_nn": -50.0,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 3569.0,
+      "gen_gap": 0.0,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 20.0,
+      "id_latency_ms": 0.0135,
+      "ood_latency_ms": 0.015,
+      "id_diagnostics": {
+        "win_rate_vs_convnet": 0.0,
+        "illegal_moves": 0
+      },
+      "ood_diagnostics": {
+        "win_rate_vs_convnet": 0.0,
+        "illegal_moves": 0
+      },
+      "id_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ood_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    "humanoid_run": {
+      "task_name": "humanoid_run",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/humanoid_run.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 9,
+        "code_bytes": 214,
+        "ast_nodes": 77,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 7.443,
+      "ood_score": 7.326,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 160273,
+        "weight_bytes": 641092,
+        "id_score": 38.45,
+        "ood_score": 17.27,
+        "latency_ms": 0.0337
+      },
+      "id_vs_nn": -31.01,
+      "ood_vs_nn": -9.94,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 2995.8,
+      "gen_gap": 0.116,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 25.902,
+      "id_latency_ms": 0.0063,
+      "ood_latency_ms": 0.0062,
+      "id_diagnostics": {
+        "mean_raw_return": 260.5,
+        "mean_survival_steps": 52.2
+      },
+      "ood_diagnostics": {
+        "mean_raw_return": 256.4,
+        "mean_survival_steps": 51.3
+      },
+      "id_per_seed": [
+        7.2524508994505545,
+        8.40793491866703,
+        7.328279811627233,
+        7.249810118729397,
+        7.428330142607593,
+        7.409132067952067,
+        7.278848221608945,
+        7.187342128036893
+      ],
+      "ood_per_seed": [
+        7.249775847992608,
+        7.316544427887675,
+        7.266212060302489,
+        7.127552547993436,
+        7.419057977113155,
+        7.171124102031818,
+        7.311369515759354,
+        7.536375573595137,
+        7.283983213303784,
+        7.407243767191369,
+        7.218835246088844,
+        7.609428441229163
+      ],
+      "error": null
+    },
+    "cheetah_sprint": {
+      "task_name": "cheetah_sprint",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/cheetah_sprint.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "code_bytes": 196,
+        "ast_nodes": 73,
+        "max_literal_container": 6,
+        "parsimony_score": 100.0
+      },
+      "id_score": 11.216,
+      "ood_score": 4.645,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 72710,
+        "weight_bytes": 290840,
+        "id_score": 68.8,
+        "ood_score": 36.19,
+        "latency_ms": 0.0235
+      },
+      "id_vs_nn": -57.58,
+      "ood_vs_nn": -31.54,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1483.9,
+      "gen_gap": 6.571,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 26.016,
+      "id_latency_ms": 0.0055,
+      "ood_latency_ms": 0.0055,
+      "id_diagnostics": {
+        "mean_raw_return": 129.0,
+        "mean_survival_steps": 400.0
+      },
+      "ood_diagnostics": {
+        "mean_raw_return": 53.4,
+        "mean_survival_steps": 400.0
+      },
+      "id_per_seed": [
+        11.54573346574864,
+        11.008505879151109,
+        11.373473427187196,
+        11.34505968477684,
+        11.424827732435851,
+        11.217121648501632,
+        11.042152490101884,
+        10.77165272930073
+      ],
+      "ood_per_seed": [
+        3.1100690115993395,
+        2.199287580811383,
+        4.93539430448253,
+        9.936016747235637,
+        0.7584432494045263,
+        10.776005883613479,
+        3.5256489724544244,
+        5.842778642550836,
+        1.8342738321778118,
+        4.429123956054013,
+        3.8525800486360757,
+        4.544206688366562
+      ],
+      "error": null
+    },
+    "walker_biped": {
+      "task_name": "walker_biped",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/walker_biped.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "code_bytes": 210,
+        "ast_nodes": 72,
+        "max_literal_container": 6,
+        "parsimony_score": 100.0
+      },
+      "id_score": 2.349,
+      "ood_score": 2.507,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 72710,
+        "weight_bytes": 290840,
+        "id_score": 88.89,
+        "ood_score": 72.39,
+        "latency_ms": 0.023
+      },
+      "id_vs_nn": -86.54,
+      "ood_vs_nn": -69.88,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1385.0,
+      "gen_gap": -0.159,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 21.95,
+      "id_latency_ms": 0.0057,
+      "ood_latency_ms": 0.0056,
+      "id_diagnostics": {
+        "mean_raw_return": 56.4,
+        "mean_survival_steps": 116.5
+      },
+      "ood_diagnostics": {
+        "mean_raw_return": 60.2,
+        "mean_survival_steps": 114.1
+      },
+      "id_per_seed": [
+        2.379049018323697,
+        2.31861285935795,
+        2.4254841998884014,
+        2.0867347086079615,
+        2.8292504511825087,
+        2.3698122297412754,
+        2.1025560022067045,
+        2.278553513837467
+      ],
+      "ood_per_seed": [
+        2.6789131258566528,
+        2.3799932293938757,
+        2.594725094918654,
+        2.3809084428001075,
+        2.4398846436043673,
+        2.4501148895907363,
+        2.528358989057094,
+        2.6513282935705327,
+        2.4852308280400814,
+        2.4957321993253445,
+        2.5240405616290587,
+        2.4798482656618255
+      ],
+      "error": null
+    },
+    "adroit_door": {
+      "task_name": "adroit_door",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_door.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "code_bytes": 310,
+        "ast_nodes": 93,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 10.316,
+      "ood_score": 11.042,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 83996,
+        "weight_bytes": 335984,
+        "id_score": 79.26,
+        "ood_score": 61.21,
+        "latency_ms": 0.0284
+      },
+      "id_vs_nn": -68.94,
+      "ood_vs_nn": -50.17,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1083.8,
+      "gen_gap": -0.726,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 28.579,
+      "id_latency_ms": 0.0068,
+      "ood_latency_ms": 0.0068,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "mean_door_rad": 0.012,
+        "max_latch_rad": 0.0
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "mean_door_rad": 0.012,
+        "max_latch_rad": 0.0
+      },
+      "id_per_seed": [
+        10.343720052124612,
+        8.679735226205281,
+        9.561647284434093,
+        11.612620567283953,
+        10.530631056750682,
+        11.369538983587512,
+        10.357262927946936,
+        10.070681103758648
+      ],
+      "ood_per_seed": [
+        10.417579398880003,
+        11.09383165847934,
+        9.648428296174181,
+        10.77711323416573,
+        12.267360782326174,
+        11.567668261488691,
+        11.1899063944502,
+        10.344706298529406,
+        11.751576099935328,
+        12.63578549008071,
+        9.259163897310867,
+        11.548185566684525
+      ],
+      "error": null
+    },
+    "adroit_hammer": {
+      "task_name": "adroit_hammer",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_hammer.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 9,
+        "code_bytes": 301,
+        "ast_nodes": 95,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 5.582,
+      "ood_score": 6.563,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 85274,
+        "weight_bytes": 341096,
+        "id_score": 95.46,
+        "ood_score": 87.32,
+        "latency_ms": 0.0332
+      },
+      "id_vs_nn": -89.88,
+      "ood_vs_nn": -80.76,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1133.2,
+      "gen_gap": -0.981,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 24.907,
+      "id_latency_ms": 0.0057,
+      "ood_latency_ms": 0.0058,
+      "id_diagnostics": {
+        "success_rate": 0.0
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0
+      },
+      "id_per_seed": [
+        5.1986632290931,
+        4.9362017679695365,
+        6.733261991688827,
+        6.426697612125413,
+        5.189959979598434,
+        5.6766277614869916,
+        4.843050286826453,
+        5.65165727798472
+      ],
+      "ood_per_seed": [
+        5.955479594310893,
+        5.7382827152932325,
+        6.27809941809347,
+        6.680687719704728,
+        7.0007891935755975,
+        6.871663454268068,
+        6.374541198919584,
+        6.8900980792144715,
+        6.719659633909396,
+        6.914320859059485,
+        6.849879438603966,
+        6.487040371490347
+      ],
+      "error": null
+    },
+    "adroit_relocate": {
+      "task_name": "adroit_relocate",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/adroit_relocate.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "code_bytes": 282,
+        "ast_nodes": 97,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 13.965,
+      "ood_score": 17.496,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 84510,
+        "weight_bytes": 338040,
+        "id_score": 74.32,
+        "ood_score": 57.26,
+        "latency_ms": 0.0264
+      },
+      "id_vs_nn": -60.35,
+      "ood_vs_nn": -39.76,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1198.7,
+      "gen_gap": -3.531,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 32.761,
+      "id_latency_ms": 0.0076,
+      "ood_latency_ms": 0.0074,
+      "id_diagnostics": {
+        "success_rate": 0.0
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0
+      },
+      "id_per_seed": [
+        3.130097615381743,
+        43.01904435535119,
+        4.382383627253251,
+        15.091758633269055,
+        2.5684953585317274,
+        1.4244735959753527,
+        6.786793858695456,
+        35.320695231137705
+      ],
+      "ood_per_seed": [
+        15.9381839793862,
+        17.94750122053193,
+        34.13878138797517,
+        23.772181289857038,
+        33.3114053104904,
+        9.188549466581522,
+        10.774355551472038,
+        1.9371580303648464,
+        17.092912983213314,
+        22.84321548970537,
+        3.4638184632587725,
+        19.549095404302516
+      ],
+      "error": null
+    },
+    "dactyl_tactile": {
+      "task_name": "dactyl_tactile",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/baseline/dactyl_tactile.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 7,
+        "code_bytes": 181,
+        "ast_nodes": 47,
+        "max_literal_container": 0,
+        "parsimony_score": 100.0
+      },
+      "id_score": 8.583,
+      "ood_score": 15.918,
+      "nn_opponent": {
+        "arch": "[256, 256] SiLU MLP Policy (DAgger-BC, AdamW)",
+        "params": 114708,
+        "weight_bytes": 458832,
+        "id_score": 64.1,
+        "ood_score": 34.21,
+        "latency_ms": 0.0373
+      },
+      "id_vs_nn": -55.52,
+      "ood_vs_nn": -18.29,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 2535.0,
+      "gen_gap": -7.336,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 30.167,
+      "id_latency_ms": 0.0029,
+      "ood_latency_ms": 0.0029,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "mean_final_deg": 118.9
+      },
+      "ood_diagnostics": {
+        "success_rate": 8.3,
+        "mean_final_deg": 107.37
+      },
+      "id_per_seed": [
+        40.274830296796985,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        28.38518629011389
+      ],
+      "ood_per_seed": [
+        98.66212099381463,
+        0.0,
+        61.82101957710525,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.144096855221136,
+        0.8712640447706788,
+        0.0,
+        19.52077201686949
+      ],
+      "error": null
+    },
+    "cifar10_real": {
+      "task_name": "cifar10_real",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/cifar10_real.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "code_bytes": 268,
+        "ast_nodes": 97,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 29.5,
+      "ood_score": 23.9,
+      "nn_opponent": {
+        "arch": "4-Layer ConvNet-BN (AdamW, 35 ep)",
+        "params": 256362,
+        "weight_bytes": 1025448,
+        "id_score": 73.5,
+        "ood_score": 37.8,
+        "latency_ms": 0.0155
+      },
+      "id_vs_nn": -44.0,
+      "ood_vs_nn": -13.9,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 3826.3,
+      "gen_gap": 5.6,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 41.08,
+      "id_latency_ms": 0.0472,
+      "ood_latency_ms": 0.043,
+      "id_diagnostics": {
+        "accuracy": 29.5,
+        "worst_class": "cat",
+        "worst_class_acc": 6.0,
+        "per_class": {
+          "airplane": 54.0,
+          "automobile": 18.0,
+          "bird": 11.0,
+          "cat": 6.0,
+          "deer": 10.0,
+          "dog": 28.0,
+          "frog": 62.0,
+          "horse": 22.0,
+          "ship": 41.0,
+          "truck": 43.0
+        }
+      },
+      "ood_diagnostics": {
+        "accuracy": 23.9,
+        "worst_class": "bird",
+        "worst_class_acc": 5.0,
+        "per_class": {
+          "airplane": 52.0,
+          "automobile": 14.0,
+          "bird": 5.0,
+          "cat": 5.0,
+          "deer": 13.0,
+          "dog": 24.0,
+          "frog": 44.0,
+          "horse": 15.0,
+          "ship": 29.0,
+          "truck": 38.0
+        }
+      },
+      "id_per_seed": [
+        31.0,
+        30.5,
+        28.000000000000004,
+        28.999999999999996,
+        28.999999999999996
+      ],
+      "ood_per_seed": [
+        17.0,
+        22.5,
+        28.499999999999996,
+        25.5,
+        26.0
+      ],
+      "error": null
+    },
+    "fmnist_real": {
+      "task_name": "fmnist_real",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/fmnist_real.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 8,
+        "code_bytes": 268,
+        "ast_nodes": 97,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 66.9,
+      "ood_score": 67.4,
+      "nn_opponent": {
+        "arch": "LeNet-BN ConvNet (AdamW, 30 ep)",
+        "params": 421834,
+        "weight_bytes": 1687336,
+        "id_score": 85.9,
+        "ood_score": 50.4,
+        "latency_ms": 0.0045
+      },
+      "id_vs_nn": -19.0,
+      "ood_vs_nn": 17.0,
+      "beats_nn_ood": true,
+      "beats_nn_mean": false,
+      "compression_x": 6296.0,
+      "gen_gap": -0.5,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 73.745,
+      "id_latency_ms": 0.0091,
+      "ood_latency_ms": 0.0074,
+      "id_diagnostics": {
+        "accuracy": 66.9,
+        "worst_class": "shirt",
+        "worst_class_acc": 16.0
+      },
+      "ood_diagnostics": {
+        "accuracy": 67.4,
+        "worst_class": "shirt",
+        "worst_class_acc": 29.0
+      },
+      "id_per_seed": [
+        62.5,
+        71.5,
+        67.5,
+        64.0,
+        69.0
+      ],
+      "ood_per_seed": [
+        70.5,
+        68.5,
+        67.0,
+        68.0,
+        63.0
+      ],
+      "error": null
+    },
+    "omniglot_real": {
+      "task_name": "omniglot_real",
+      "track": "vision",
+      "solution_path": "nanoheuristic/solutions/baseline/omniglot_real.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 6,
+        "code_bytes": 234,
+        "ast_nodes": 71,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 26.625,
+      "ood_score": 21.5,
+      "nn_opponent": {
+        "arch": "4-Block Prototypical ConvNet (Episodic AdamW)",
+        "params": 111936,
+        "weight_bytes": 447744,
+        "id_score": 80.75,
+        "ood_score": 37.75,
+        "latency_ms": 0.0331
+      },
+      "id_vs_nn": -54.12,
+      "ood_vs_nn": -16.25,
+      "beats_nn_ood": false,
+      "beats_nn_mean": false,
+      "compression_x": 1913.4,
+      "gen_gap": 5.125,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 38.994,
+      "id_latency_ms": 0.014,
+      "ood_latency_ms": 0.014,
+      "id_diagnostics": {
+        "episode_mean_acc": 26.62,
+        "worst_3_episodes": [
+          10.0,
+          17.5,
+          17.5
+        ]
+      },
+      "ood_diagnostics": {
+        "episode_mean_acc": 21.5,
+        "worst_3_episodes": [
+          10.0,
+          12.5,
+          12.5
+        ]
+      },
+      "id_per_seed": [
+        27.500000000000004,
+        30.0,
+        17.5,
+        27.500000000000004,
+        27.500000000000004,
+        32.5,
+        20.0,
+        17.5,
+        25.0,
+        32.5,
+        10.0,
+        25.0,
+        22.5,
+        25.0,
+        35.0,
+        25.0,
+        37.5,
+        25.0,
+        37.5,
+        32.5
+      ],
+      "ood_per_seed": [
+        22.5,
+        17.5,
+        12.5,
+        20.0,
+        20.0,
+        22.5,
+        20.0,
+        20.0,
+        25.0,
+        20.0,
+        35.0,
+        12.5,
+        10.0,
+        27.500000000000004,
+        27.500000000000004,
+        22.5,
+        27.500000000000004,
+        30.0,
+        17.5,
+        20.0
+      ],
+      "error": null
+    }
+  },
+  "track_summaries": {
+    "robotics": {
+      "mean_id": 8.49,
+      "mean_ood": 9.36,
+      "nn_mean_id": 72.75,
+      "nn_mean_ood": 52.26,
+      "ood_margin_vs_nn": -42.91,
+      "mean_nh": 27.18,
+      "mean_gen_gap": -0.86,
+      "mean_sloc": 7.9,
+      "mean_bytes": 242,
+      "mean_nn_bytes": 385246,
+      "compression_x": 1591.9,
+      "nn_ood_wins": 0,
+      "nn_mean_wins": 0,
+      "total_tasks": 7
+    },
+    "vision": {
+      "mean_id": 41.01,
+      "mean_ood": 37.6,
+      "nn_mean_id": 80.05,
+      "nn_mean_ood": 41.98,
+      "ood_margin_vs_nn": -4.38,
+      "mean_nh": 51.27,
+      "mean_gen_gap": 3.41,
+      "mean_sloc": 7.3,
+      "mean_bytes": 257,
+      "mean_nn_bytes": 1053509,
+      "compression_x": 4104.6,
+      "nn_ood_wins": 1,
+      "nn_mean_wins": 0,
+      "total_tasks": 3
+    },
+    "discovery": {
+      "mean_id": 38.14,
+      "mean_ood": 19.57,
+      "nn_mean_id": 64.41,
+      "nn_mean_ood": 62.28,
+      "ood_margin_vs_nn": -42.71,
+      "mean_nh": 42.16,
+      "mean_gen_gap": 18.57,
+      "mean_sloc": 5.5,
+      "mean_bytes": 159,
+      "mean_nn_bytes": 539896,
+      "compression_x": 3395.6,
+      "nn_ood_wins": 0,
+      "nn_mean_wins": 0,
+      "total_tasks": 2
+    }
+  },
+  "summary": {
+    "mean_id": 21.56,
+    "mean_ood": 18.12,
+    "nn_mean_id": 73.19,
+    "nn_mean_ood": 51.36,
+    "ood_margin_vs_nn": -33.24,
+    "mean_nh": 35.7,
+    "mean_gen_gap": 3.44,
+    "mean_sloc": 7.3,
+    "mean_bytes": 232,
+    "mean_nn_bytes": 578087,
+    "compression_x": 2493.5,
+    "nn_ood_wins": 1,
+    "nn_mean_wins": 0,
+    "total_tasks": 12
+  }
+}
