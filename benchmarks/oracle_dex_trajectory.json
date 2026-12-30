@@ -1,0 +1,255 @@
+{
+  "benchmark": "NanoHeuristic",
+  "track": "dex",
+  "tier": "oracle",
+  "evaluation_protocol": "id_only",
+  "tasks": {
+    "dex_inhand_rotate": {
+      "solution_path": "nanoheuristic/solutions/oracle/dex_inhand_rotate.py",
+      "baseline_id_score": 12.048,
+      "final_id_score": 99.95,
+      "final_sloc": 112,
+      "final_parsimony_score": 100.0,
+      "final_latency_ms": 0.0165,
+      "final_diagnostics": {
+        "success_rate": 100.0,
+        "drop_rate": 0.0,
+        "mean_final_err_rad": 0.001,
+        "worst_3_scores": [99.59, 99.61, 100.0]
+      },
+      "iterations": [
+        {
+          "iter": 0,
+          "label": "nano_baseline",
+          "id_score": 12.048,
+          "sloc": 6,
+          "latency_ms": 0.0055,
+          "notes": "Synchronous 3-finger pinch without gaiting; stalls at +-0.45 rad joint stops."
+        },
+        {
+          "iter": 1,
+          "label": "v1_state_driven_gait",
+          "id_score": 77.242,
+          "sloc": 95,
+          "latency_ms": 0.0212,
+          "notes": "State-driven 3-finger gait with re-grip fn check & CoM integral hold; 100% success, 0.003 rad err, but exponential reset tail slowed arrival to ~160 steps."
+        },
+        {
+          "iter": 2,
+          "label": "v2_bang_bang_reset_and_sprint",
+          "id_score": 98.939,
+          "sloc": 110,
+          "latency_ms": 0.0174,
+          "notes": "Full-speed -3.2 rad/s lifted swing, final 3-finger sprint, and adaptive slip settle; 7/16 seeds at 100.0, 0.001 rad err."
+        },
+        {
+          "iter": 3,
+          "label": "v3_zero_idle_ema_slip",
+          "id_score": 99.48,
+          "sloc": 115,
+          "latency_ms": 0.0176,
+          "notes": "EMA-filtered slip detection (rejects Gaussian sensor noise) + zero-idle argmax finger scheduling; 11/16 seeds at 100.0."
+        },
+        {
+          "iter": 4,
+          "label": "v4_autotune_and_ood_audit",
+          "id_score": 99.95,
+          "sloc": 112,
+          "latency_ms": 0.0165,
+          "notes": "Autotuned agile reset stroke (q_reset=0.27) + audited physical q_limit stop check + fixed emergency freeze to active vz_slip only (never stalls on cumulative z_slip under low-mu OOD); 14/16 seeds at 100.0."
+        }
+      ]
+    },
+    "dex_tactile_grasp": {
+      "solution_path": "nanoheuristic/solutions/oracle/dex_tactile_grasp.py",
+      "baseline_id_score": 62.163,
+      "final_id_score": 100.0,
+      "final_sloc": 108,
+      "final_parsimony_score": 100.0,
+      "final_latency_ms": 0.0271,
+      "final_diagnostics": {
+        "success_rate": 100.0,
+        "crush_rate": 0.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [100.0, 100.0, 100.0]
+      },
+      "iterations": [
+        {
+          "iter": 0,
+          "label": "nano_baseline",
+          "id_score": 62.163,
+          "sloc": 6,
+          "latency_ms": 0.0046,
+          "notes": "Constant 13.6 N grip force; crushes 100% of soft fragile objects (37.5% crush rate)."
+        },
+        {
+          "iter": 1,
+          "label": "v1_rls_compliance_and_slip_surf",
+          "id_score": 54.319,
+          "sloc": 88,
+          "latency_ms": 0.0518,
+          "notes": "RLS compliance ID saved all 6 soft seeds (94-100), but unclamped vslip_ema memory tail wound up f_hold after macro-slip stopped."
+        },
+        {
+          "iter": 2,
+          "label": "v2_secant_zero_crossing",
+          "id_score": 64.3,
+          "sloc": 99,
+          "latency_ms": 0.0415,
+          "notes": "2-point secant F_slip zero-crossing estimator nailed initial holding force across all classes, but 2-sigma Gaussian v_slip noise (~0.008) caused monotonic margin-compounding ratchet over 150 steps."
+        },
+        {
+          "iter": 3,
+          "label": "v3_confirmed_microslip_and_klat_adapt",
+          "id_score": 99.54,
+          "sloc": 105,
+          "latency_ms": 0.0256,
+          "notes": "Eliminated noise ratchet via 2-step confirmed micro-slip + f_floor relaxation + online lateral shake gain k_lat_est adaptation; 100% success, 0% crush, 0% drop, 14/16 at 100.0."
+        },
+        {
+          "iter": 4,
+          "label": "v4_lead_compensation_and_autotune",
+          "id_score": 100.0,
+          "sloc": 108,
+          "latency_ms": 0.0271,
+          "notes": "Added discrete lead compensation for actuator lag (capped for overshoot safety) + audited autotune f_probe=4.0 N; 16/16 seeds at literal 100.000."
+        }
+      ]
+    },
+    "dex_pusht": {
+      "solution_path": "nanoheuristic/solutions/oracle/dex_pusht.py",
+      "baseline_id_score": 10.24,
+      "final_id_score": 90.653,
+      "final_sloc": 112,
+      "final_parsimony_score": 100.0,
+      "final_latency_ms": 0.0845,
+      "final_diagnostics": {
+        "success_rate": 100.0,
+        "mean_pos_err": 0.005,
+        "mean_ang_err_rad": 0.014,
+        "worst_3_scores": [85.55, 88.22, 88.32]
+      },
+      "iterations": [
+        {
+          "iter": 0,
+          "label": "nano_baseline",
+          "id_score": 10.24,
+          "sloc": 10,
+          "latency_ms": 0.0052,
+          "notes": "Straight behind-CoM push; 0% success (pos_err=0.60, ang_err=1.62 rad)."
+        },
+        {
+          "iter": 1,
+          "label": "v1_4disk_lyapunov_bank",
+          "id_score": 62.611,
+          "sloc": 142,
+          "latency_ms": 0.1052,
+          "notes": "Exact 4-disk exterior feasible contact bank + quadratic Lyapunov-rate selection + online alpha=m/I ID; 4x gain (ang_err=0.049 rad), blocked by clearance mismatch and coasting overshoot."
+        },
+        {
+          "iter": 2,
+          "label": "v2_consistent_bank_clearances",
+          "id_score": 54.083,
+          "sloc": 130,
+          "latency_ms": 0.1014,
+          "notes": "Consistent 4-disk clearances resolved deadlock, exposing coasting overshoot (gamma=0.883 -> tau=0.19s) and contact-replanning chatter."
+        },
+        {
+          "iter": 3,
+          "label": "v3_online_gamma_coasting_mpc",
+          "id_score": 51.649,
+          "sloc": 143,
+          "latency_ms": 0.1266,
+          "notes": "Online friction-damping gamma ID + stopping-pose MPC hit 91.86 on seed 14, but orbit chord clipped T-block wings when r_now < r_orb."
+        },
+        {
+          "iter": 4,
+          "label": "v4_radial_escape_safe_orbit",
+          "id_score": 81.082,
+          "sloc": 129,
+          "latency_ms": 0.1065,
+          "notes": "Strict radial escape to R_orb=0.305 before angular orbiting eliminated transit collisions; jumped to 87.5% success (pos_err=0.026, ang_err=0.035)."
+        },
+        {
+          "iter": 5,
+          "label": "v6_v7_physical_switch_cost",
+          "id_score": 79.817,
+          "sloc": 127,
+          "latency_ms": 0.1185,
+          "notes": "Added physical peel-off/re-stage time cost t_switch and inertia-checked segment clearance; cut arrival steps in half on hard seeds, revealed glancing-blow normal errors at loose entry s_lat=0.042."
+        },
+        {
+          "iter": 6,
+          "label": "v8_tight_lateral_centering",
+          "id_score": 89.472,
+          "sloc": 131,
+          "latency_ms": 0.0872,
+          "notes": "Tight lateral entry alignment (s_lat < 0.022) + anisotropic normal/lateral centering PD (k_lat=28) + 180-deg spin direction lock; 100% ID success (pos_err=0.007, ang_err=0.014) and 16/16 (100%) on synthetic 180-deg inverted goal stress test."
+        },
+        {
+          "iter": 7,
+          "label": "v10_autotune_and_parsimony",
+          "id_score": 90.653,
+          "sloc": 112,
+          "latency_ms": 0.0845,
+          "notes": "Derivative-free autotune (rounds=2) + compacted to 112 SLOC (100% parsimony); 100% ID success (pos_err=0.005 m, ang_err=0.014 rad) and verified 16/16 (100%) on synthetic 180-deg inverted poses."
+        }
+      ]
+    },
+    "dex_bimanual_handover": {
+      "solution_path": "nanoheuristic/solutions/oracle/dex_bimanual_handover.py",
+      "baseline_id_score": 88.878,
+      "final_id_score": 95.76,
+      "final_sloc": 113,
+      "final_parsimony_score": 100.0,
+      "final_latency_ms": 0.0159,
+      "final_diagnostics": {
+        "handover_rate": 100.0,
+        "insert_success_rate": 100.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [95.5, 95.5, 95.5]
+      },
+      "iterations": [
+        {
+          "iter": 0,
+          "label": "nano_baseline",
+          "id_score": 88.878,
+          "sloc": 14,
+          "latency_ms": 0.0067,
+          "notes": "Slow dead-reckoning handover at z=0.30 with no force compliance or offset search (~170 steps)."
+        },
+        {
+          "iter": 1,
+          "label": "v1_low_moving_handover_and_cowpath",
+          "id_score": 95.636,
+          "sloc": 109,
+          "latency_ms": 0.0189,
+          "notes": "Kinematic lead intercept, low flying handover (z=0.062), chamfer-force admittance + zero-crossing bisection, and expanding 1D cow-path search for large OOD calibration offsets (100% insert even under synthetic +-0.25 m offsets)."
+        },
+        {
+          "iter": 2,
+          "label": "v2_linf_intercept_and_surface_skim",
+          "id_score": 95.683,
+          "sloc": 113,
+          "latency_ms": 0.0157,
+          "notes": "Exact L-inf kinematic intercept, Right-arm direct catch fallback, z_transit=0.048 surface-skim auto-catching positive offsets en route, and flat-surface noise reset."
+        },
+        {
+          "iter": 3,
+          "label": "v3_autotuned_early_grasp",
+          "id_score": 95.76,
+          "sloc": 113,
+          "latency_ms": 0.0159,
+          "notes": "Autotuned pre-close trigger (grasp_trig=0.095) saves pickup & handover steps (100% handover, 100% insert, 0% drop; 94.92 even on synthetic -0.04..-0.25 m offsets)."
+        }
+      ]
+    }
+  },
+  "summary": {
+    "mean_baseline_id": 43.332,
+    "mean_final_id": 96.591,
+    "mean_sloc": 111.25,
+    "mean_parsimony_score": 100.0,
+    "mean_latency_ms": 0.036
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "benchmark": "NanoHeuristic",
+  "tier": "nano_baseline",
+  "track": "all",
+  "tasks": {
+    "dex_inhand_rotate": {
+      "task_name": "dex_inhand_rotate",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/dex_inhand_rotate.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 6,
+        "ast_nodes": 76,
+        "max_literal_container": 6,
+        "parsimony_score": 100.0
+      },
+      "id_score": 12.048,
+      "ood_score": 5.275,
+      "gen_gap": 6.774,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 26.59,
+      "id_latency_ms": 0.0052,
+      "ood_latency_ms": 0.0052,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "drop_rate": 0.0,
+        "mean_final_err_rad": 1.792,
+        "worst_3_scores": [
+          9.26,
+          9.41,
+          9.92
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "drop_rate": 0.0,
+        "mean_final_err_rad": 2.739,
+        "worst_3_scores": [
+          3.83,
+          4.1,
+          4.14
+        ]
+      },
+      "id_per_seed": [
+        12.612181418418182,
+        9.916417973950324,
+        10.998509077726109,
+        11.121832191489407,
+        14.462250398494911,
+        11.228060287380341,
+        14.772578083757022,
+        12.855727747800287,
+        14.24356550333145,
+        11.739442508900924,
+        15.813827217854225,
+        10.18269063817087,
+        12.28126484858341,
+        9.409687502302818,
+        11.8750814071147,
+        9.25872560875312
+      ],
+      "ood_per_seed": [
+        7.505653329365652,
+        4.546022654902637,
+        6.586514194692975,
+        6.184564890655544,
+        5.107636400476929,
+        6.190164094432415,
+        5.123982199435175,
+        5.067013606671523,
+        4.141363489715605,
+        5.91068188170849,
+        4.917878348693442,
+        4.714184527482186,
+        6.953251826264475,
+        6.2605799151587105,
+        5.215518221600072,
+        4.822130526091723,
+        4.5801033365537265,
+        5.896385061533251,
+        5.517841536201148,
+        4.908812685606558,
+        4.101731028287835,
+        4.360417890462917,
+        3.8279876335147307,
+        4.149267005553094
+      ],
+      "error": null
+    },
+    "dex_tactile_grasp": {
+      "task_name": "dex_tactile_grasp",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/dex_tactile_grasp.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 6,
+        "ast_nodes": 72,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 62.163,
+      "ood_score": 33.287,
+      "gen_gap": 28.877,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 56.736,
+      "id_latency_ms": 0.004,
+      "ood_latency_ms": 0.0039,
+      "id_diagnostics": {
+        "success_rate": 62.5,
+        "crush_rate": 37.5,
+        "drop_rate": 37.5,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 33.3,
+        "crush_rate": 33.3,
+        "drop_rate": 45.8,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "id_per_seed": [
+        0.0,
+        98.37348579285133,
+        100.0,
+        0.0,
+        98.83700130014392,
+        100.0,
+        0.0,
+        100.0,
+        97.40510179121654,
+        0.0,
+        100.0,
+        100.0,
+        0.0,
+        100.0,
+        100.0,
+        0.0
+      ],
+      "ood_per_seed": [
+        0.0,
+        98.88275717648727,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      "error": null
+    },
+    "dex_pusht": {
+      "task_name": "dex_pusht",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/dex_pusht.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 10,
+        "ast_nodes": 158,
+        "max_literal_container": 12,
+        "parsimony_score": 100.0
+      },
+      "id_score": 10.24,
+      "ood_score": 8.662,
+      "gen_gap": 1.578,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 27.482,
+      "id_latency_ms": 0.005,
+      "ood_latency_ms": 0.0051,
+      "id_diagnostics": {
+        "success_rate": 0.0,
+        "mean_pos_err": 0.6,
+        "mean_ang_err_rad": 1.623,
+        "worst_3_scores": [
+          2.01,
+          2.63,
+          3.25
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "mean_pos_err": 0.841,
+        "mean_ang_err_rad": 1.427,
+        "worst_3_scores": [
+          1.1,
+          1.13,
+          1.28
+        ]
+      },
+      "id_per_seed": [
+        4.408096255457387,
+        3.2710646739423397,
+        9.215622074591018,
+        4.7956407982580584,
+        24.618133597307448,
+        8.790261183170042,
+        2.0063311980519374,
+        40.15713219501529,
+        2.6273332493851664,
+        3.251699443490028,
+        4.311661692728102,
+        9.914487748319079,
+        8.323182355957373,
+        15.58305346402095,
+        12.855935283265051,
+        9.707792823677785
+      ],
+      "ood_per_seed": [
+        2.2348771779793934,
+        1.4235262051792446,
+        15.420724378276407,
+        6.315303454471241,
+        1.1321135717048012,
+        2.987763008859733,
+        1.1048715350877438,
+        4.968879041996561,
+        15.874507204184493,
+        9.23032283280564,
+        20.5569623546245,
+        13.841245587073612,
+        8.789744793239297,
+        2.815677819012123,
+        6.516204100253792,
+        3.6060238388310584,
+        6.548333643822268,
+        1.2792454278738912,
+        57.41822336665502,
+        1.8261003630521189,
+        2.797605525535156,
+        13.192315394661046,
+        5.4765729006197725,
+        2.5341824419386345
+      ],
+      "error": null
+    },
+    "dex_bimanual_handover": {
+      "task_name": "dex_bimanual_handover",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/baseline/dex_bimanual_handover.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 14,
+        "ast_nodes": 315,
+        "max_literal_container": 16,
+        "parsimony_score": 100.0
+      },
+      "id_score": 88.878,
+      "ood_score": 45.0,
+      "gen_gap": 43.878,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 71.357,
+      "id_latency_ms": 0.0061,
+      "ood_latency_ms": 0.0061,
+      "id_diagnostics": {
+        "handover_rate": 100.0,
+        "insert_success_rate": 100.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [
+          87.93,
+          88.14,
+          88.41
+        ]
+      },
+      "ood_diagnostics": {
+        "handover_rate": 100.0,
+        "insert_success_rate": 0.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [
+          45.0,
+          45.0,
+          45.0
+        ]
+      },
+      "id_per_seed": [
+        88.95454545454545,
+        88.95454545454545,
+        89.1590909090909,
+        89.1590909090909,
+        88.13636363636364,
+        88.95454545454545,
+        88.95454545454545,
+        88.61363636363636,
+        88.88636363636364,
+        89.1590909090909,
+        88.4090909090909,
+        89.5,
+        89.02272727272727,
+        89.22727272727273,
+        89.02272727272727,
+        87.93181818181819
+      ],
+      "ood_per_seed": [
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        45.0
+      ],
+      "error": null
+    },
+    "control_pendulum": {
+      "task_name": "control_pendulum",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/baseline/control_pendulum.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 13,
+        "ast_nodes": 108,
+        "max_literal_container": 7,
+        "parsimony_score": 100.0
+      },
+      "id_score": 1.327,
+      "ood_score": 1.019,
+      "gen_gap": 0.309,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 20.923,
+      "id_latency_ms": 0.0047,
+      "ood_latency_ms": 0.0046,
+      "id_diagnostics": {
+        "oob_rate": 1.0,
+        "swingup_fail_rate": 1.0,
+        "mean_upright_frac": 0.0,
+        "mean_upright_pos_err": null,
+        "worst_3_scores": [
+          0.88,
+          1.02,
+          1.03
+        ],
+        "score_std": 0.23
+      },
+      "ood_diagnostics": {
+        "oob_rate": 1.0,
+        "swingup_fail_rate": 1.0,
+        "mean_upright_frac": 0.0,
+        "mean_upright_pos_err": null,
+        "worst_3_scores": [
+          0.7,
+          0.71,
+          0.74
+        ],
+        "score_std": 0.23
+      },
+      "id_per_seed": [
+        1.0311847249435704,
+        1.2773325784035845,
+        1.5116610537129487,
+        1.511446772413001,
+        1.7022840106733832,
+        1.0308199454420768,
+        1.3115558720777984,
+        1.4083591471967383,
+        0.8822060833348818,
+        1.4863545359495471,
+        1.3063490743839021,
+        1.5559779648517746,
+        1.4736119975914053,
+        1.5627953133798551,
+        1.168787598917128,
+        1.016711459332702
+      ],
+      "ood_per_seed": [
+        0.696269989072027,
+        1.0195601440584563,
+        1.0947253144347806,
+        1.0616698918762513,
+        0.8988072468657925,
+        0.8859099320084912,
+        1.027645089972675,
+        0.9346896007515583,
+        1.0514119402502349,
+        0.8124070770570239,
+        0.7840994773221844,
+        1.1664698371277835,
+        1.158986212311728,
+        0.8931891813297352,
+        0.9583363738976995,
+        0.9988195760672005,
+        1.360466515322,
+        0.741277864897302,
+        1.047021517056541,
+        1.4750883375716994,
+        0.7406418919527558,
+        0.7056510504813145,
+        1.5182275327416452,
+        1.4156093698670207
+      ],
+      "error": null
+    },
+    "vision_shapetex": {
+      "task_name": "vision_shapetex",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/baseline/vision_shapetex.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 14,
+        "ast_nodes": 169,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 56.944,
+      "ood_score": 28.542,
+      "gen_gap": 28.403,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 52.774,
+      "id_latency_ms": 0.0308,
+      "ood_latency_ms": 0.0249,
+      "id_diagnostics": {
+        "fit_time_sec": 0.003,
+        "shape_acc": 65.56,
+        "texture_acc": 81.94,
+        "top_confusions": [
+          [
+            "9->3",
+            15
+          ],
+          [
+            "11->5",
+            11
+          ],
+          [
+            "10->4",
+            8
+          ],
+          [
+            "6->0",
+            8
+          ],
+          [
+            "7->1",
+            7
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c9",
+            23.3
+          ],
+          [
+            "c11",
+            36.7
+          ],
+          [
+            "c7",
+            46.7
+          ]
+        ]
+      },
+      "ood_diagnostics": {
+        "fit_time_sec": 0.001,
+        "shape_acc": 40.21,
+        "texture_acc": 56.46,
+        "top_confusions": [
+          [
+            "11->5",
+            11
+          ],
+          [
+            "9->3",
+            11
+          ],
+          [
+            "0->3",
+            9
+          ],
+          [
+            "11->7",
+            9
+          ],
+          [
+            "8->6",
+            8
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c9",
+            17.5
+          ],
+          [
+            "c11",
+            17.5
+          ],
+          [
+            "c4",
+            22.5
+          ]
+        ]
+      },
+      "id_per_seed": [
+        56.666666666666664,
+        56.666666666666664,
+        52.22222222222223,
+        62.22222222222222
+      ],
+      "ood_per_seed": [
+        25.833333333333336,
+        25.833333333333336,
+        35.0,
+        27.500000000000004
+      ],
+      "error": null
+    },
+    "game_hexgrid": {
+      "task_name": "game_hexgrid",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/baseline/game_hexgrid.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 18,
+        "ast_nodes": 141,
+        "max_literal_container": 2,
+        "parsimony_score": 100.0
+      },
+      "id_score": 0.0,
+      "ood_score": 0.0,
+      "gen_gap": 0.0,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 20.0,
+      "id_latency_ms": 0.0121,
+      "ood_latency_ms": 0.0124,
+      "id_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0,
+        "illegal_moves": 0,
+        "opponent": "greedy",
+        "total_games": 16
+      },
+      "ood_diagnostics": {
+        "win_rate_as_P1_TB": 0.0,
+        "win_rate_as_P2_LR": 0.0,
+        "illegal_moves": 0,
+        "opponent": "tactical_strong",
+        "total_games": 20
+      },
+      "id_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ood_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    "plan_logistics": {
+      "task_name": "plan_logistics",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/baseline/plan_logistics.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 34,
+        "ast_nodes": 337,
+        "max_literal_container": 4,
+        "parsimony_score": 100.0
+      },
+      "id_score": 16.022,
+      "ood_score": 5.731,
+      "gen_gap": 10.291,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 28.187,
+      "id_latency_ms": 0.0029,
+      "ood_latency_ms": 0.0031,
+      "id_diagnostics": {
+        "on_time_rate": 20.0,
+        "late_rate": 1.2,
+        "undelivered_rate": 78.8,
+        "battery_death_rate": 31.2,
+        "mean_wall_bumps": 0.0
+      },
+      "ood_diagnostics": {
+        "on_time_rate": 7.9,
+        "late_rate": 1.4,
+        "undelivered_rate": 90.7,
+        "battery_death_rate": 30.0,
+        "mean_wall_bumps": 0.0
+      },
+      "id_per_seed": [
+        0.0,
+        0.0,
+        84.44545454545454,
+        0.0,
+        18.0,
+        0.0,
+        18.0,
+        11.700000000000001,
+        11.700000000000001,
+        0.0,
+        0.0,
+        36.0,
+        0.0,
+        46.800000000000004,
+        11.700000000000001,
+        18.0
+      ],
+      "ood_per_seed": [
+        38.57142857142857,
+        0.0,
+        8.357142857142856,
+        0.0,
+        42.621428571428574,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        16.71428571428571,
+        0.0,
+        8.357142857142856,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    }
+  },
+  "track_summaries": {
+    "dex": {
+      "mean_id": 43.332,
+      "mean_ood": 23.056,
+      "mean_nh": 45.541,
+      "mean_gen_gap": 20.276,
+      "mean_sloc": 9.0
+    },
+    "classic": {
+      "mean_id": 18.573,
+      "mean_ood": 8.823,
+      "mean_nh": 30.471,
+      "mean_gen_gap": 9.75,
+      "mean_sloc": 19.8
+    }
+  },
+  "summary": {
+    "mean_id": 30.953,
+    "mean_ood": 15.939,
+    "mean_nh": 38.006,
+    "mean_gen_gap": 15.013,
+    "mean_sloc": 14.4
+  }
+}

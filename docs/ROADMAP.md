@@ -1,21 +1,23 @@
-# MiniHeuristic Community Roadmap & Open Challenges
+# NanoHeuristic Community Roadmap & Open Bounties
 
-We welcome community PRs across three open research tracks:
+> Built in tribute to **Jiayi Weng (`@trinkle23897`)** — [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) · [`Trinkle23897/beating-neural-nets`](https://github.com/Trinkle23897/beating-neural-nets).
 
-## Track A: Beat the Oracle (Pure-Code Policies)
-- [ ] **`control_pendulum`**: Reach `>92.0` OOD under 2× sensor noise + wind gusts + `+25%` pole mass/length shift with `<0.15 ms/step` and `<= 90 SLOC`.
-- [ ] **`vision_shapetex`**: Reach `>90.0%` OOD accuracy under unseen rotations and broken color shortcuts (zero NN, zero GD) in `<0.5 ms/sample`.
-- [ ] **`game_hexgrid`**: Reach `>=95.0%` OOD win rate against `tactical_strong` with perturbed openings in `<3.0 ms/move` using electrical-resistance / two-distance + virtual connections.
-- [ ] **`plan_logistics`**: Reach `>92.0` OOD on 18×18 fog-of-war tight-battery maps via dynamic regret-insertion / rollout planning.
+Start from our **~14-SLOC average `nano_baseline`** (`nanoheuristic/solutions/baseline/`) and climb any of the three community tracks!
 
-## Track B: Close the Small-Model Gap (HL Optimizers)
-- [ ] **Local Open-Weight Small Models (`7B / 14B / 32B`)**: Benchmark `Qwen2.5-Coder-7B`, `DeepSeek-Coder-V2-Lite`, `Gemma-3-12B` under Raw vs MiniHeuristic Harness.
-- [ ] **MAP-Elites + AST Crossover**: Combine the best perception module from Candidate A with the best classifier/search module from Candidate B automatically.
-- [ ] **Distilled Trace-to-Rule Compilers**: Automatically mine Oracle failure-resolution traces into compact `HeuristicKit` cards for small models.
-- [ ] **Anti-Overfitting Regularizers for HL**: Bootstrap/sub-seed cross-validation inside `AutoTuner` so derivative-free tuning never overfits dev seeds.
+## Track A: Beat the Baseline & Challenge the Oracle (`--track dex` & `--track classic`)
+- [ ] **`dex_inhand_rotate`**: Reach `>96.0` OOD under slippery friction ($\mu \approx 0.52$), eccentric CoM gravity torque, and wrist shake in `<= 40 SLOC`.
+- [ ] **`dex_tactile_grasp`**: Reach `>95.0` OOD with **0% crush rate & 0% drop rate** across unseen ultra-fragile + heavy-oily objects.
+- [ ] **`dex_pusht`**: Beat our non-prehensile Push-T ceiling (`>85.0` OOD on `±165°` inverted initial T-block poses with shifted CoM) in `<0.2 ms/step`.
+- [ ] **`dex_bimanual_handover`**: Reach `>96.0` OOD under `±40mm` socket calibration offsets via active chamfer/spiral compliance.
+- [ ] **Classic 4-Task Suite (`control_pendulum`, `vision_shapetex`, `game_hexgrid`, `plan_logistics`)**: Push Overall `classic` OOD past `88.0+` with `<= 80` avg SLOC.
 
-## Track C: New "HL-Breaker" Downstream Tasks
-- [ ] **`Audio-MorseNoise`**: Non-neural signal decoding under non-stationary burst noise & pitch drift.
-- [ ] **`Control-QuadRotor2D`**: Underactuated 2D quadrotor obstacle slalom with wind shear.
-- [ ] **`Game-Othello6x6` / `MiniGo-5x5`**: Self-play pattern-table + MCTS without neural nets.
-- [ ] **`Code-SQLOpt`**: Heuristic query-plan optimizer evaluated on unseen schema distributions.
+## Track B: Small-Model HL Optimizers (`7B–14B` Empowerment)
+- [ ] **Domain-Randomized ID `AutoTuner`**: Perturb physics/thresholds inside ID tuning so derivative-free coordinate search stops shrinking safety margins (fixing the AutoTuner Overfitting Trap!).
+- [ ] **Open-Weight Small-Model Leaderboard**: Benchmark `Qwen2.5-Coder-7B`, `DeepSeek-Coder-Lite`, `Gemma-3-12B` on all 8 tasks under Raw vs `NanoHeuristic` Primitives.
+- [ ] **Automated Oracle-to-Primitive Distillation**: Extract reusable pure-NumPy operators automatically from frontier agent trajectories.
+
+## Track C: New 1-File Embodied & Dexterous Tasks (`@register_task`)
+- [ ] **`dex_pen_spin`**: 4-finger dynamic pen spinning with momentum conservation & finger-gait catch.
+- [ ] **`dex_cable_route`**: Deformable 1D elastic cable routing through 3 clips without snagging.
+- [ ] **`dex_bimanual_fold`**: Quasi-static 2D mesh cloth corner alignment & folding.
+- [ ] **`dex_nut_thread`**: Cross-thread-safe bolt alignment & multi-turn threading with torque spike reflex.

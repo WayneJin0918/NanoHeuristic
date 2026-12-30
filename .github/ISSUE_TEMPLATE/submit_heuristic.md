@@ -1,22 +1,17 @@
 ---
-name: Submit a Heuristic Solution / Small-Model Optimizer
-about: Submit a verified MiniHeuristic policy or optimization scaffold to the community leaderboard
+name: Submit a NanoHeuristic Solution / Optimizer
+about: Submit a verified pure-code heuristic or small-model optimizer to the NanoHeuristic leaderboard
 labels: submission, leaderboard
 ---
 
 ### Submission Metadata
 - **Handle / Team**:
-- **Track**: `[ ] Track A (Policy)` / `[ ] Track B (Small-Model Optimizer)`
+- **Track**: `[ ] dex (Embodied & Dexterous)` / `[ ] classic` / `[ ] all (8 Tasks)`
 - **Generator Model**: (e.g. `Qwen2.5-Coder-7B`, `Flash-Lite`, `Oracle`, `Human`)
-- **Optimization Scaffold**: (e.g. `Raw`, `MiniHeuristic Harness`, `Custom`)
-- **Iterations per Task (ID-Only)**:
+- **Scaffold**: (e.g. `From 14-SLOC Nano Baseline`, `NanoHeuristic Primitives + AutoTuner`, `Custom`)
+- **Iterations per Task (`--id-only`)**:
 
 ### Verification Checklist
 - [ ] Strictly optimized on `--id-only` (zero OOD peeking)
-- [ ] `miniheuristic verify-submission benchmarks/<file>.json` passed
+- [ ] `nanoheuristic verify-submission benchmarks/<file>.json` passed
 - [ ] `pytest -v tests/` passed
-- [ ] Attached trajectory JSON + H-Eval JSON
-
-### Key Insights & Failure Modes
-- What algorithmic structure mattered most?
-- Where did ID vs OOD generalization gap appear?

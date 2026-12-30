@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "miniheuristic"
-version = "0.1.0"
-description = "MiniHeuristic: Principled Evaluation, Optimization, and Small-Model Empowerment for Heuristic Learning"
+name = "nanoheuristic"
+version = "0.2.0"
+description = "NanoHeuristic: Ultra-Minimalist Benchmark, Evaluation & Optimization Harness for Heuristic Learning (Embodied Dexterous Manipulation + Classic AI)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
@@ -22,19 +22,19 @@ dev = [
 ]
 
 [project.scripts]
-miniheuristic = "miniheuristic.cli:main"
+nanoheuristic = "nanoheuristic.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["miniheuristic*"]
+include = ["nanoheuristic*"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-exclude = ["miniheuristic/solutions"]
+exclude = ["nanoheuristic/solutions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"miniheuristic/tasks/__init__.py" = ["F401", "I001"]
+"nanoheuristic/tasks/__init__.py" = ["F401", "I001"]

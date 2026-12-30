@@ -1,6 +1,0 @@
-[
-  {"task": "control_pendulum", "iter": 1, "id_score": 1.58, "sloc": 31, "note": "Energy-shaping swingup + LQR balance + PARAMS exposed"},
-  {"task": "vision_shapetex", "iter": 1, "id_score": 60.56, "sloc": 66, "note": "Ridge classifier + foreground mask + radial/HOG shape features + autotuned"},
-  {"task": "game_hexgrid", "iter": 1, "id_score": 12.50, "sloc": 76, "note": "0-1 Dijkstra shortest-path distance delta heuristic + opening center move"},
-  {"task": "plan_logistics", "iter": 1, "id_score": 14.85, "sloc": 82, "note": "Battery safety invariant + BFS shortest path + slack scheduling + autotuned"}
-]

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MiniHeuristic Interactive Playground</title>
+  <title>NanoHeuristic Interactive Playground — Dexterous Hand, Push-T, Control &amp; Hex</title>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root { --paper:#fff; --subtle:#FAFAFB; --ink:#111315; --ink2:#525860; --rule:#EAECEF; --accent:#1A73E8; --green:#1F9D55; --terra:#C96442; }
@@ -13,16 +13,18 @@
     .bar { position:sticky; top:0; background:rgba(255,255,255,0.94); border-bottom:1px solid var(--rule); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; }
     .brand { font-weight:800; font-size:17px; color:var(--ink); text-decoration:none; }
     .brand span { color:var(--accent); }
-    .wrap { max-width:980px; margin:0 auto; padding:32px 24px 80px; }
-    .tabs { display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
-    .tab { border:1px solid #D6DAE0; background:#fff; padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; }
+    .wrap { max-width:1000px; margin:0 auto; padding:28px 24px 80px; }
+    .credit-strip { background:#F4F8FF; border:1px solid #D8E6FF; border-radius:10px; padding:10px 16px; font-size:13px; color:#2C3E50; margin-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+    .credit-strip a { color:var(--accent); font-weight:700; text-decoration:none; }
+    .tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+    .tab { border:1px solid #D6DAE0; background:#fff; padding:9px 15px; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; }
     .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-    .panel { display:none; border:1px solid var(--rule); border-radius:14px; padding:24px; background:var(--subtle); }
+    .panel { display:none; border:1px solid var(--rule); border-radius:14px; padding:22px; background:var(--subtle); }
     .panel.active { display:block; }
-    .ctrl-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
     button.act { background:var(--accent); color:#fff; border:0; padding:8px 16px; border-radius:8px; font-weight:600; cursor:pointer; }
     button.sec { background:#fff; color:var(--ink); border:1px solid #D6DAE0; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; }
-    select, textarea { font-family:"JetBrains Mono",monospace; font-size:13px; border:1px solid #D6DAE0; border-radius:8px; padding:8px; background:#fff; }
+    select, textarea { font-family:"JetBrains Mono",monospace; font-size:13px; border:1px solid #D6DAE0; border-radius:8px; padding:7px 10px; background:#fff; }
     canvas { background:#fff; border:1px solid var(--rule); border-radius:10px; display:block; max-width:100%; }
     .stat { font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink2); margin-top:10px; }
     .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; }
@@ -32,71 +34,117 @@
 </head>
 <body>
   <div class="bar">
-    <a class="brand" href="index.html">Mini<span>Heuristic</span> · Playground</a>
+    <a class="brand" href="index.html">Nano<span>Heuristic</span> · Playground</a>
     <div style="display:flex;gap:16px;align-items:center;font-size:14px;">
-      <a href="posts/miniheuristic-blog.html" style="color:#525860;text-decoration:none;"><span data-zh>← 返回博客</span><span data-en>← Back to Essay</span></a>
+      <a href="posts/nanoheuristic-blog.html" style="color:#525860;text-decoration:none;"><span data-zh>← 返回研究博客</span><span data-en>← Back to Essay</span></a>
       <button class="sec" id="langBtn" style="padding:4px 10px;font-size:12px;">EN / 中</button>
     </div>
   </div>
 
   <div class="wrap">
-    <h1 style="margin:0 0 8px;font-size:30px;"><span data-zh>MiniHeuristic 交互式实验室</span><span data-en>MiniHeuristic Interactive Playground</span></h1>
-    <p style="color:#525860;margin:0 0 22px;"><span data-zh>纯前端实时物理与博弈仿真（零后端、零神经网络），直观体验 Naive / Small+Harness v2 / Oracle 的差距与 IntegrityGuard 门控。</span><span data-en>Pure client-side RK4 physics, 7×7 Hex, and AST IntegrityGuard inspector (zero backend, zero neural nets).</span></p>
-
-    <div class="tabs">
-      <button class="tab active" data-p="p1">1. Cart-Pole Swing-Up (ID vs OOD)</button>
-      <button class="tab" data-p="p2">2. Play 7×7 Hex vs Heuristic</button>
-      <button class="tab" data-p="p3">3. IntegrityGuard &amp; MH-Score</button>
+    <div class="credit-strip">
+      <span>
+        <span data-zh>致敬与灵感来源：<strong>Jiayi Weng (@trinkle23897)</strong> —</span>
+        <span data-en>Tribute &amp; Inspiration: <strong>Jiayi Weng (@trinkle23897)</strong> —</span>
+        <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code (Blog)</a> ·
+        <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets (GitHub)</a>
+      </span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;">0 Neural Nets · 0 Gradient Descent · 100% Pure Code</span>
     </div>
 
-    <!-- PANEL 1: Cart-Pole RK4 Live Comparison -->
-    <div class="panel active" id="p1">
+    <h1 style="margin:0 0 8px;font-size:28px;"><span data-zh>NanoHeuristic 交互式实验室（具身灵巧手 + 经典控制博弈）</span><span data-en>NanoHeuristic Interactive Lab (Dexterous Hand + Push-T + Control + Hex)</span></h1>
+    <p style="color:#525860;margin:0 0 20px;font-size:14.5px;"><span data-zh>纯浏览器实时刚体接触与摩擦仿真：直观对比 ~14 行极简 Nano Baseline 与纯代码启发式策略（支持鼠标亲自推 T 块与下 7×7 Hex！）。</span><span data-en>Real-time browser rigid-body contact &amp; friction simulation: compare our ~14-SLOC Nano Baseline against multi-finger gaiting, orbiting Push-T, adaptive control, and 7×7 Hex.</span></p>
+
+    <div class="tabs">
+      <button class="tab active" data-p="p0">1. 3-Finger Dexterous In-Hand Gaiting</button>
+      <button class="tab" data-p="p1">2. Contact-Rich Push-T (Auto / Mouse!)</button>
+      <button class="tab" data-p="p2">3. Cart-Pole Swing-Up (ID vs OOD)</button>
+      <button class="tab" data-p="p3">4. Play 7×7 Hex vs Heuristic</button>
+      <button class="tab" data-p="p4">5. AST IntegrityGuard</button>
+    </div>
+
+    <!-- PANEL 0: 3-Finger Dexterous In-Hand Rotation -->
+    <div class="panel active" id="p0">
       <div class="ctrl-row">
-        <label style="font-size:14px;font-weight:600;">Policy:
-          <select id="cpPolicy">
-            <option value="oracle">Oracle Adaptive (Energy + LQR + Wind Comp)</option>
-            <option value="v2">Small+Harness v2 (Primitives + AutoTuner)</option>
-            <option value="naive">Baseline Naive (PD Only)</option>
+        <label style="font-size:13.5px;font-weight:600;">Policy:
+          <select id="dexPol">
+            <option value="gait">3-Phase Cyclic Finger Gaiting + Slip Reflex (27 SLOC)</option>
+            <option value="base">Nano Baseline: Synchronous Twist (6 SLOC — stalls at ±0.45 rad!)</option>
           </select>
         </label>
-        <label style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;">
+        <label style="font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="dexOod" /> OOD Slippery Surface (μ=0.55) + Eccentric CoM + Target 175°
+        </label>
+        <button class="act" id="dexReset">Reset Hand</button>
+      </div>
+      <canvas id="dexCanvas" width="880" height="290"></canvas>
+      <div class="stat" id="dexStat">Step: 0/220 | Angle: 0.00 / 2.20 rad | Slip: 0.0 mm</div>
+    </div>
+
+    <!-- PANEL 1: Interactive Push-T -->
+    <div class="panel" id="p1">
+      <div class="ctrl-row">
+        <label style="font-size:13.5px;font-weight:600;">Controller:
+          <select id="ptMode">
+            <option value="orbit">Heuristic: Orbiting + Lever-Arm Torque Push</option>
+            <option value="base">Nano Baseline: Straight Behind-CoM Push (10 SLOC)</option>
+            <option value="mouse">Interactive: Move Mouse on Canvas to Push T-Block!</option>
+          </select>
+        </label>
+        <button class="act" id="ptReset">New Random Pose (OOD Inverted)</button>
+      </div>
+      <canvas id="ptCanvas" width="640" height="360"></canvas>
+      <div class="stat" id="ptStat">Pos Err: 0.000 | Angle Err: 0.00 rad</div>
+    </div>
+
+    <!-- PANEL 2: Cart-Pole -->
+    <div class="panel" id="p2">
+      <div class="ctrl-row">
+        <label style="font-size:13.5px;font-weight:600;">Policy:
+          <select id="cpPolicy">
+            <option value="oracle">Oracle Adaptive (Energy + LQR + Wind Integral)</option>
+            <option value="v2">Small+Harness (Primitives + AutoTuner)</option>
+            <option value="naive">Nano Baseline (13 SLOC — PD Only)</option>
+          </select>
+        </label>
+        <label style="font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;">
           <input type="checkbox" id="cpOod" /> OOD Shift (+25% Mass/Length &amp; Wind Gusts)
         </label>
         <button class="act" id="cpReset">Reset Episode</button>
       </div>
-      <canvas id="cpCanvas" width="880" height="280"></canvas>
-      <div class="stat" id="cpStat">Step: 0 / 300 | Return: 0.0 | Upright: 0% | Mode: ID</div>
+      <canvas id="cpCanvas" width="880" height="260"></canvas>
+      <div class="stat" id="cpStat">Step: 0 / 300</div>
     </div>
 
-    <!-- PANEL 2: Playable 7x7 Hex -->
-    <div class="panel" id="p2">
+    <!-- PANEL 3: 7x7 Hex -->
+    <div class="panel" id="p3">
       <div class="ctrl-row">
-        <span style="font-size:14px;color:#525860;"><strong style="color:#1A73E8;">You (Blue)</strong> connect Top↔Bottom · <strong style="color:#C96442;">Heuristic AI (Terracotta)</strong> connects Left↔Right</span>
+        <span style="font-size:14px;color:#525860;"><strong style="color:#1A73E8;">You (Blue)</strong> Top↔Bottom · <strong style="color:#C96442;">Heuristic AI (Terracotta)</strong> Left↔Right</span>
         <button class="act" id="hexReset">New 7×7 Game</button>
       </div>
-      <canvas id="hexCanvas" width="520" height="360"></canvas>
+      <canvas id="hexCanvas" width="520" height="350"></canvas>
       <div class="stat" id="hexStat">Your turn — click any empty hexagon!</div>
     </div>
 
-    <!-- PANEL 3: IntegrityGuard Inspector -->
-    <div class="panel" id="p3">
+    <!-- PANEL 4: IntegrityGuard -->
+    <div class="panel" id="p4">
       <div class="ctrl-row">
-        <button class="sec" onclick="loadPreset('oracle')">Preset: Clean Oracle (PASS)</button>
+        <button class="sec" onclick="loadPreset('nano')">Preset: 6-SLOC Nano Baseline (PASS)</button>
         <button class="sec" onclick="loadPreset('nn')">Preset: Sneaky PyTorch NN (FAIL)</button>
         <button class="sec" onclick="loadPreset('lut')">Preset: Giant Lookup Table (FAIL)</button>
         <button class="act" onclick="runGuard()">Run IntegrityGuard</button>
       </div>
-      <textarea id="guardCode" rows="9" style="width:100%;"></textarea>
+      <textarea id="guardCode" rows="8" style="width:100%;"></textarea>
       <div id="guardOut" style="margin-top:14px;"></div>
     </div>
   </div>
 
   <script>
     const html = document.documentElement;
-    html.dataset.lang = localStorage.getItem("mh_lang") || "zh";
+    html.dataset.lang = localStorage.getItem("nh_lang") || "zh";
     document.getElementById("langBtn").onclick = () => {
       html.dataset.lang = html.dataset.lang === "zh" ? "en" : "zh";
-      localStorage.setItem("mh_lang", html.dataset.lang);
+      localStorage.setItem("nh_lang", html.dataset.lang);
     };
     document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
       document.querySelectorAll(".tab,.panel").forEach(el => el.classList.remove("active"));
@@ -104,102 +152,275 @@
       document.getElementById(t.dataset.p).classList.add("active");
     });
 
-    // --- PANEL 1: Cart-Pole RK4 ---
+    // --- PANEL 0: 3-Finger Dexterous In-Hand Gaiting ---
+    const dCv = document.getElementById("dexCanvas"), dCtx = dCv.getContext("2d");
+    let dx = {};
+    function resetDex() {
+      const ood = document.getElementById("dexOod").checked;
+      dx = { th:0, omg:0, q:[0.03,-0.04,0.02], fn:[8,8,8], zSlip:0, vzSlip:0, step:0, target: ood ? 3.05 : 2.20, mu: ood ? 0.55 : 0.85, ecc: ood ? 0.014 : 0.002, mass: ood ? 0.46 : 0.32, done:false };
+    }
+    resetDex();
+    document.getElementById("dexReset").onclick = resetDex;
+    document.getElementById("dexPol").onchange = resetDex;
+    document.getElementById("dexOod").onchange = resetDex;
+
+    function stepDex() {
+      if (document.getElementById("p0").classList.contains("active") && !dx.done) {
+        const dt = 0.02, err = dx.target - dx.th, pol = document.getElementById("dexPol").value;
+        let act = [0,0,0,0,0,0];
+        if (pol === "base") {
+          const v = Math.max(-1, Math.min(1, 1.5*err - 0.2*dx.omg));
+          act = [v, 0.35, v, 0.35, v, 0.35];
+        } else {
+          if (Math.abs(err) < 0.12) {
+            const vh = Math.max(-0.8, Math.min(0.8, 2.2*err - 0.22*dx.omg));
+            act = [vh, 0.55, vh, 0.55, vh, 0.55];
+          } else {
+            const dir = err >= 0 ? 1 : -1;
+            const rst = Math.floor((dx.step % 15) / 5);
+            const vd = dir * Math.min(0.68, Math.max(0.2, 0.6*Math.abs(err)));
+            const gp = Math.min(1.0, 0.50 + 3.0 * dx.vzSlip);
+            for (let i=0; i<3; i++) {
+              if (i === rst) { act[2*i] = Math.max(-1, Math.min(1, 3.5*(-0.34*dir - dx.q[i]))); act[2*i+1] = -1.0; }
+              else { act[2*i] = (dir*dx.q[i] >= 0.42) ? 0 : vd; act[2*i+1] = Math.min(1, gp + 0.25); }
+            }
+          }
+        }
+        let torque = -dx.mass * 9.81 * dx.ecc * Math.sin(dx.th) - 0.0012 * dx.omg;
+        for (let i=0; i<3; i++) {
+          const fnt = 0.5 * (act[2*i+1] + 1) * 18.0;
+          dx.fn[i] = fnt < 0.8 ? 0 : (0.55*dx.fn[i] + 0.45*fnt);
+          const oldQ = dx.q[i];
+          dx.q[i] = Math.max(-0.45, Math.min(0.45, dx.q[i] + dt * act[2*i] * 3.2));
+          const dq = (dx.q[i] - oldQ) / dt;
+          if (dx.fn[i] > 0.6) {
+            const ft = Math.max(-dx.mu*dx.fn[i], Math.min(dx.mu*dx.fn[i], 28.0*(dq - dx.omg)*0.045));
+            torque += ft * 0.045;
+          }
+        }
+        dx.omg = Math.max(-12, Math.min(12, dx.omg + dt * (torque / 0.0049)));
+        dx.th += dt * dx.omg;
+        const active = dx.fn.filter(f=>f>1.8).length;
+        const sup = dx.mu * (dx.fn[0]+dx.fn[1]+dx.fn[2]) * (active<2 ? 0.55 : 1.0);
+        const load = dx.mass * 9.81;
+        dx.vzSlip = sup < load ? dx.vzSlip + dt*(load-sup)/dx.mass : Math.max(0, dx.vzSlip*0.6);
+        dx.zSlip += dt * dx.vzSlip;
+        dx.step++;
+        if (dx.zSlip > 0.045 || dx.step >= 220) dx.done = true;
+
+        // Render 3-finger hand & rotating valve
+        dCtx.clearRect(0, 0, 880, 290);
+        const cx = 300, cy = 145, R = 74;
+        // Target angle indicator
+        dCtx.save(); dCtx.translate(cx, cy);
+        dCtx.strokeStyle = "#1F9D55"; dCtx.setLineDash([5,4]); dCtx.lineWidth = 3;
+        dCtx.beginPath(); dCtx.moveTo(0,0); dCtx.lineTo(Math.cos(dx.target-Math.PI/2)*(R+24), Math.sin(dx.target-Math.PI/2)*(R+24)); dCtx.stroke();
+        dCtx.setLineDash([]);
+        // Object body
+        dCtx.rotate(dx.th);
+        dCtx.fillStyle = "#F1F5F9"; dCtx.strokeStyle = "#111315"; dCtx.lineWidth = 3;
+        dCtx.beginPath(); dCtx.arc(0, 0, R, 0, 2*Math.PI); dCtx.fill(); dCtx.stroke();
+        // Spokes + key arrow
+        dCtx.strokeStyle = "#1A73E8"; dCtx.lineWidth = 5;
+        dCtx.beginPath(); dCtx.moveTo(0, 0); dCtx.lineTo(0, -R+8); dCtx.stroke();
+        dCtx.restore();
+
+        // 3 Fingers at base angles -90, +30, +150 deg
+        const bases = [-Math.PI/2, Math.PI/6, 5*Math.PI/6];
+        const names = ["Thumb (F0)", "Index (F1)", "Middle (F2)"];
+        for (let i=0; i<3; i++) {
+          const ang = bases[i] + dx.q[i];
+          const lifted = dx.fn[i] < 0.6;
+          const dist = R + (lifted ? 24 : 11);
+          const fx = cx + Math.cos(ang)*dist, fy = cy + Math.sin(ang)*dist;
+          // Limit arc
+          dCtx.strokeStyle = "#E2E8F0"; dCtx.lineWidth = 4;
+          dCtx.beginPath(); dCtx.arc(cx, cy, R+34, bases[i]-0.45, bases[i]+0.45); dCtx.stroke();
+          // Fingertip
+          dCtx.fillStyle = lifted ? "#94A3B8" : "#C96442";
+          dCtx.beginPath(); dCtx.arc(fx, fy, 11, 0, 2*Math.PI); dCtx.fill();
+          // Telemetry bars on right
+          const bx = 560, by = 62 + i * 70;
+          dCtx.fillStyle = "#111315"; dCtx.font = "600 13px JetBrains Mono";
+          dCtx.fillText(`${names[i]} | q=${dx.q[i].toFixed(2)}/±0.45 | Fn=${dx.fn[i].toFixed(1)}N ${lifted?'[LIFT & RESET]':'[PINCH & DRIVE]'}`, bx, by);
+          dCtx.fillStyle = "#E5E7EB"; dCtx.fillRect(bx, by+10, 260, 12);
+          dCtx.fillStyle = lifted ? "#94A3B8" : "#1A73E8";
+          dCtx.fillRect(bx + 130 + (dx.q[i]/0.45)*120 - 5, by+8, 10, 16);
+        }
+        const pct = Math.max(0, Math.min(100, (dx.th / dx.target) * 100));
+        document.getElementById("dexStat").textContent =
+          `Step: ${dx.step}/220 | Object Angle: ${(dx.th*180/Math.PI).toFixed(1)}° / ${(dx.target*180/Math.PI).toFixed(1)}° (${pct.toFixed(0)}%) | Vertical Slip: ${(dx.zSlip*1000).toFixed(1)} mm`;
+      }
+      requestAnimationFrame(stepDex);
+    }
+    requestAnimationFrame(stepDex);
+
+    // --- PANEL 1: Push-T ---
+    const ptCv = document.getElementById("ptCanvas"), ptCtx = ptCv.getContext("2d");
+    const T_LOC = [[0,-0.14],[0,0],[-0.12,0.11],[0.12,0.11]];
+    let pt = {}, mousePT = {x:0, y:-0.35};
+    function wrap(a){ return ((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI; }
+    function resetPT() {
+      pt = { bx: (Math.random()-0.5)*0.45, by: -0.18+(Math.random()-0.5)*0.2, bth: (Math.random()-0.5)*4.6,
+             gx: (Math.random()-0.5)*0.2, gy: 0.16, gth: (Math.random()-0.5)*0.9,
+             px: 0.0, py: -0.45, pvx:0, pvy:0, bvx:0, bvy:0, bomg:0 };
+    }
+    resetPT();
+    document.getElementById("ptReset").onclick = resetPT;
+    ptCv.onmousemove = (e) => {
+      const r = ptCv.getBoundingClientRect();
+      mousePT.x = ((e.clientX - r.left)/r.width * 640 - 320) / 260;
+      mousePT.y = -((e.clientY - r.top)/r.height * 360 - 180) / 200;
+    };
+
+    function drawT(x, y, th, stroke, fill) {
+      ptCtx.save();
+      ptCtx.translate(320 + x*260, 180 - y*200);
+      ptCtx.rotate(-th);
+      ptCtx.fillStyle = fill; ptCtx.strokeStyle = stroke; ptCtx.lineWidth = 2.5;
+      for (const [lx, ly] of T_LOC) {
+        ptCtx.beginPath(); ptCtx.arc(lx*230, -ly*230, 0.065*230, 0, 2*Math.PI); ptCtx.fill(); ptCtx.stroke();
+      }
+      ptCtx.restore();
+    }
+
+    function stepPT() {
+      if (document.getElementById("p1").classList.contains("active")) {
+        const mode = document.getElementById("ptMode").value;
+        let ax = 0, ay = 0;
+        const dxg = pt.gx - pt.bx, dyg = pt.gy - pt.by, dg = Math.hypot(dxg, dyg)+1e-6;
+        const ux = dxg/dg, uy = dyg/dg, aerr = wrap(pt.gth - pt.bth);
+        if (mode === "mouse") {
+          ax = Math.max(-1, Math.min(1, 5.0*(mousePT.x - pt.px)));
+          ay = Math.max(-1, Math.min(1, 5.0*(mousePT.y - pt.py)));
+        } else if (mode === "base") {
+          ax = Math.max(-1, Math.min(1, 3.0*(pt.bx - 0.14*ux - pt.px)));
+          ay = Math.max(-1, Math.min(1, 3.0*(pt.by - 0.14*uy - pt.py)));
+        } else {
+          const lat = Math.max(-0.13, Math.min(0.13, 0.16 * aerr));
+          const sx = pt.bx - 0.22*ux + uy*lat, sy = pt.by - 0.22*uy - ux*lat;
+          const rpx = pt.px - pt.bx, rpy = pt.py - pt.by, rn = Math.hypot(rpx, rpy)+1e-6;
+          const dotB = (rpx*(-ux) + rpy*(-uy))/rn;
+          if (dotB < 0.45) {
+            const sgn = (rpx*(sy-pt.by) - rpy*(sx-pt.bx)) >= 0 ? 1 : -1;
+            ax = -sgn*rpy/rn*0.92 + (rpx/rn)*2.5*(0.26 - rn);
+            ay = sgn*rpx/rn*0.92 + (rpy/rn)*2.5*(0.26 - rn);
+          } else {
+            const cx = pt.bx - 0.03*ux + uy*lat, cy = pt.by - 0.03*uy - ux*lat;
+            ax = 3.2*(cx - pt.px + 0.16*ux); ay = 3.2*(cy - pt.py + 0.16*uy);
+          }
+          ax = Math.max(-1, Math.min(1, ax)); ay = Math.max(-1, Math.min(1, ay));
+        }
+        const sdt = 0.0125;
+        for (let k=0; k<2; k++) {
+          pt.pvx = 0.5*pt.pvx + 0.5*ax*0.85; pt.pvy = 0.5*pt.pvy + 0.5*ay*0.85;
+          pt.px = Math.max(-0.85, Math.min(0.85, pt.px + sdt*pt.pvx));
+          pt.py = Math.max(-0.85, Math.min(0.85, pt.py + sdt*pt.pvy));
+          const ct = Math.cos(pt.bth), st = Math.sin(pt.bth);
+          let fx=0, fy=0, tau=0;
+          for (const [lx, ly] of T_LOC) {
+            const rx = lx*ct - ly*st, ry = lx*st + ly*ct;
+            const dx = pt.bx+rx - pt.px, dy = pt.by+ry - pt.py, d = Math.hypot(dx, dy);
+            if (d < 0.11 && d > 1e-6) {
+              const nx = dx/d, ny = dy/d, pen = 0.11 - d, fn = 820*pen;
+              const vt = (pt.pvx - (pt.bvx - pt.bomg*ry))*(-ny) + (pt.pvy - (pt.bvy + pt.bomg*rx))*nx;
+              const ft = Math.max(-0.6*fn, Math.min(0.6*fn, 35*vt));
+              const cfx = fn*nx - ft*ny, cfy = fn*ny + ft*nx;
+              fx += cfx; fy += cfy; tau += rx*cfy - ry*cfx;
+              pt.px -= 0.35*pen*nx; pt.py -= 0.35*pen*ny;
+            }
+          }
+          pt.bvx = (pt.bvx + sdt*fx)/(1 + sdt*5.2); pt.bvy = (pt.bvy + sdt*fy)/(1 + sdt*5.2);
+          pt.bomg = (pt.bomg + sdt*(tau/0.035))/(1 + sdt*(0.18/0.035));
+          pt.bx = Math.max(-0.8, Math.min(0.8, pt.bx + sdt*pt.bvx));
+          pt.by = Math.max(-0.8, Math.min(0.8, pt.by + sdt*pt.bvy));
+          pt.bth = wrap(pt.bth + sdt*pt.bomg);
+        }
+        ptCtx.clearRect(0, 0, 640, 360);
+        drawT(pt.gx, pt.gy, pt.gth, "#1F9D55", "rgba(31,157,85,0.16)");
+        drawT(pt.bx, pt.by, pt.bth, "#1A73E8", "rgba(26,115,232,0.28)");
+        ptCtx.fillStyle = "#C96442"; ptCtx.beginPath();
+        ptCtx.arc(320 + pt.px*260, 180 - pt.py*200, 0.045*230, 0, 2*Math.PI); ptCtx.fill();
+        document.getElementById("ptStat").textContent =
+          `Pos Err: ${Math.hypot(pt.gx-pt.bx, pt.gy-pt.by).toFixed(3)} m | Angle Err: ${(Math.abs(wrap(pt.gth-pt.bth))*180/Math.PI).toFixed(1)}°`;
+      }
+      requestAnimationFrame(stepPT);
+    }
+    requestAnimationFrame(stepPT);
+
+    // --- PANEL 2: Cart-Pole ---
     const cpCanvas = document.getElementById("cpCanvas"), cpCtx = cpCanvas.getContext("2d");
-    let cp = { x:0, xd:0, th:Math.PI-0.15, thd:0, step:0, ret:0, up:0, done:false, windEst:0 };
+    let cp = {};
     function resetCP() { cp = { x:0.15, xd:0, th:Math.PI-0.18, thd:0.1, step:0, ret:0, up:0, done:false, windEst:0 }; }
+    resetCP();
     document.getElementById("cpReset").onclick = resetCP;
     document.getElementById("cpPolicy").onchange = resetCP;
     document.getElementById("cpOod").onchange = resetCP;
 
     function stepCP() {
-      if (!cp.done) {
-        const ood = document.getElementById("cpOod").checked;
-        const pol = document.getElementById("cpPolicy").value;
-        const dt = 0.02, g = 9.81, m_c = ood ? 1.1 : 1.0, m_p = ood ? 0.19 : 0.15, L = ood ? 0.62 : 0.5, fmag = 14.0;
+      if (document.getElementById("p2").classList.contains("active") && !cp.done) {
+        const ood = document.getElementById("cpOod").checked, pol = document.getElementById("cpPolicy").value;
+        const dt = 0.02, g = 9.81, m_c = ood ? 1.1 : 1.0, m_p = ood ? 0.19 : 0.15, L = ood ? 0.62 : 0.5;
         const t = cp.step * dt, tx = (ood ? 0.95 : 0.75) * Math.sin((ood ? 0.85 : 0.55) * t);
         const tv = (ood ? 0.95 : 0.75) * (ood ? 0.85 : 0.55) * Math.cos((ood ? 0.85 : 0.55) * t);
         const wind = ood ? 1.35 * Math.sin(1.7 * t) : 0.0;
         const ct = Math.cos(cp.th), st = Math.sin(cp.th);
         let u = 0;
-        if (pol === "naive") {
-          u = ct > 0.7 ? (2.0*st + 0.4*cp.thd + 0.3*(cp.x - tx)) : (cp.thd >= 0 ? 0.7 : -0.7);
-        } else if (pol === "v2") {
-          const E = 0.5 * cp.thd * cp.thd / 14.7 + (ct - 1.0);
-          let u_sw = 2.07 * E * Math.sign(cp.thd * ct + 1e-6) - 0.85 * cp.x - 0.61 * cp.xd;
-          let u_bal = 3.4 * st + 0.80 * cp.thd + 0.47 * (cp.x - tx) + 0.56 * (cp.xd - tv);
-          const a = Math.max(0, Math.min(1, (ct - 0.42) / 0.46));
-          const s = a*a*(3-2*a);
-          u = (1-s)*u_sw + s*u_bal;
-          if (Math.abs(cp.x) > 1.65) u -= Math.sign(cp.x) * 3.0 * (Math.abs(cp.x) - 1.65);
+        if (pol === "naive") u = ct > 0.7 ? (2.0*st + 0.4*cp.thd + 0.3*(cp.x - tx)) : (cp.thd >= 0 ? 0.7 : -0.7);
+        else if (pol === "v2") {
+          const E = 0.5*cp.thd*cp.thd/14.7 + (ct - 1);
+          const usw = 2.07*E*Math.sign(cp.thd*ct+1e-6) - 0.85*cp.x - 0.61*cp.xd;
+          const ubal = 3.4*st + 0.80*cp.thd + 0.47*(cp.x-tx) + 0.56*(cp.xd-tv);
+          const a = Math.max(0, Math.min(1, (ct-0.42)/0.46)), s = a*a*(3-2*a);
+          u = (1-s)*usw + s*ubal;
         } else {
-          // Oracle-inspired adaptive energy + Ackermann LQR + integral wind comp
-          const w2 = ood ? 12.2 : 14.7;
-          const E = 0.5 * cp.thd * cp.thd / w2 + (ct - 1.0);
-          let u_sw = 2.3 * E * Math.sign(cp.thd * ct + 1e-6) - 0.9 * (cp.x - 0.2*tx) - 0.65 * cp.xd;
-          if (ct > 0.75) cp.windEst = 0.96 * cp.windEst + 0.04 * (cp.x - tx);
-          let u_bal = 4.2 * st + 1.05 * cp.thd + 0.65 * (cp.x - tx) + 0.85 * (cp.xd - tv) + 0.9 * cp.windEst;
-          const a = Math.max(0, Math.min(1, (ct - 0.55) / 0.30));
-          const s = a*a*(3-2*a);
-          u = (1-s)*u_sw + s*u_bal;
-          if (Math.abs(cp.x) > 1.75) u -= Math.sign(cp.x) * 4.0 * (Math.abs(cp.x) - 1.75);
+          const E = 0.5*cp.thd*cp.thd/(ood?12.2:14.7) + (ct - 1);
+          const usw = 2.3*E*Math.sign(cp.thd*ct+1e-6) - 0.9*(cp.x-0.2*tx) - 0.65*cp.xd;
+          if (ct > 0.75) cp.windEst = 0.96*cp.windEst + 0.04*(cp.x - tx);
+          const ubal = 4.2*st + 1.05*cp.thd + 0.65*(cp.x-tx) + 0.85*(cp.xd-tv) + 0.9*cp.windEst;
+          const a = Math.max(0, Math.min(1, (ct-0.55)/0.30)), s = a*a*(3-2*a);
+          u = (1-s)*usw + s*ubal;
         }
         u = Math.max(-1, Math.min(1, u));
-        const F = u * fmag;
-        const tot = m_c + m_p, ml = m_p * L;
-        const tmp = (F - 0.05*cp.xd + wind + ml*cp.thd*cp.thd*st) / tot;
-        const thAcc = (g*st - ct*tmp - 0.005*cp.thd/ml) / (L*(4/3 - m_p*ct*ct/tot));
+        const tot = m_c + m_p, ml = m_p * L, tmp = (u*14 - 0.05*cp.xd + wind + ml*cp.thd*cp.thd*st)/tot;
+        const thAcc = (g*st - ct*tmp - 0.005*cp.thd/ml)/(L*(4/3 - m_p*ct*ct/tot));
         const xAcc = tmp - ml*thAcc*ct/tot;
-        cp.x += dt * cp.xd; cp.xd += dt * xAcc; cp.th += dt * cp.thd; cp.thd += dt * thAcc;
-        cp.step++;
+        cp.x += dt*cp.xd; cp.xd += dt*xAcc; cp.th += dt*cp.thd; cp.thd += dt*thAcc; cp.step++;
         const cos2 = Math.cos(cp.th);
-        const rew = 0.65 * 0.5*(cos2+1) + (cos2>0.7 ? 0.35*Math.exp(-1.2*(cp.x-tx)**2) : 0) - 0.02*u*u;
-        cp.ret += rew;
+        cp.ret += 0.65*0.5*(cos2+1) + (cos2>0.7 ? 0.35*Math.exp(-1.2*(cp.x-tx)**2) : 0) - 0.02*u*u;
         if (cos2 > 0.85) cp.up++;
         if (Math.abs(cp.x) > 2.4 || cp.step >= 300) cp.done = true;
 
-        // Draw
-        cpCtx.clearRect(0, 0, 880, 280);
-        const cx = 440 + cp.x * 150, cy = 175, tcx = 440 + tx * 150;
-        cpCtx.strokeStyle = "#E5E7EB"; cpCtx.lineWidth = 3;
-        cpCtx.beginPath(); cpCtx.moveTo(80, cy); cpCtx.lineTo(800, cy); cpCtx.stroke();
-        // Target marker
-        cpCtx.fillStyle = "#1F9D55"; cpCtx.beginPath(); cpCtx.arc(tcx, cy+26, 6, 0, 2*Math.PI); cpCtx.fill();
-        cpCtx.font = "11px JetBrains Mono"; cpCtx.fillText("TARGET", tcx-22, cy+44);
-        // Cart
-        cpCtx.fillStyle = "#111315"; cpCtx.fillRect(cx-26, cy-14, 52, 24);
-        // Pole
-        const px = cx + Math.sin(cp.th) * (L * 180), py = cy - Math.cos(cp.th) * (L * 180);
-        cpCtx.strokeStyle = cos2 > 0.85 ? "#1A73E8" : "#C96442"; cpCtx.lineWidth = 6; cpCtx.lineCap = "round";
-        cpCtx.beginPath(); cpCtx.moveTo(cx, cy-4); cpCtx.lineTo(px, py); cpCtx.stroke();
-        cpCtx.fillStyle = "#111315"; cpCtx.beginPath(); cpCtx.arc(px, py, 7, 0, 2*Math.PI); cpCtx.fill();
-        document.getElementById("cpStat").textContent =
-          `Step: ${cp.step}/300 | Norm Score: ${(Math.min(100, Math.max(0, cp.ret/260*100))).toFixed(1)} | Upright: ${(cp.up/Math.max(1,cp.step)*100).toFixed(0)}% | Mode: ${ood?'OOD (+25% Mass + Wind)':'ID Nominal'}`;
+        cpCtx.clearRect(0, 0, 880, 260);
+        const cx = 440 + cp.x*150, cy = 165, tcx = 440 + tx*150;
+        cpCtx.strokeStyle = "#E5E7EB"; cpCtx.lineWidth = 3; cpCtx.beginPath(); cpCtx.moveTo(80,cy); cpCtx.lineTo(800,cy); cpCtx.stroke();
+        cpCtx.fillStyle = "#1F9D55"; cpCtx.beginPath(); cpCtx.arc(tcx, cy+24, 6, 0, 2*Math.PI); cpCtx.fill();
+        cpCtx.fillStyle = "#111315"; cpCtx.fillRect(cx-24, cy-12, 48, 22);
+        const px = cx + Math.sin(cp.th)*(L*175), py = cy - Math.cos(cp.th)*(L*175);
+        cpCtx.strokeStyle = cos2>0.85 ? "#1A73E8" : "#C96442"; cpCtx.lineWidth = 6; cpCtx.beginPath(); cpCtx.moveTo(cx,cy-4); cpCtx.lineTo(px,py); cpCtx.stroke();
+        document.getElementById("cpStat").textContent = `Step: ${cp.step}/300 | Score: ${Math.min(100,Math.max(0,cp.ret/260*100)).toFixed(1)} | Upright: ${(cp.up/cp.step*100).toFixed(0)}%`;
       }
       requestAnimationFrame(stepCP);
     }
     requestAnimationFrame(stepCP);
 
-    // --- PANEL 2: Playable 7x7 Hex ---
+    // --- PANEL 3: 7x7 Hex ---
     const hCanvas = document.getElementById("hexCanvas"), hCtx = hCanvas.getContext("2d");
-    const N = 7, R = 22, DIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
+    const N = 7, R = 21, DIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
     let board = Array.from({length:N}, ()=>Array(N).fill(0)), hexWinner = 0;
-
-    function hexCenter(r, c) { return [75 + c * R * 1.82 + r * R * 0.91, 55 + r * R * 1.58]; }
+    function hexCenter(r, c) { return [75 + c*R*1.82 + r*R*0.91, 52 + r*R*1.58]; }
     function drawHex() {
-      hCtx.clearRect(0, 0, 520, 360);
+      hCtx.clearRect(0, 0, 520, 350);
       for (let r=0; r<N; r++) for (let c=0; c<N; c++) {
         const [x, y] = hexCenter(r, c);
         hCtx.beginPath();
         for (let k=0; k<6; k++) {
           const a = Math.PI/6 + k*Math.PI/3;
-          const vx = x + (R-1)*Math.cos(a), vy = y + (R-1)*Math.sin(a);
-          k===0 ? hCtx.moveTo(vx, vy) : hCtx.lineTo(vx, vy);
+          k===0 ? hCtx.moveTo(x+(R-1)*Math.cos(a), y+(R-1)*Math.sin(a)) : hCtx.lineTo(x+(R-1)*Math.cos(a), y+(R-1)*Math.sin(a));
         }
         hCtx.closePath();
         hCtx.fillStyle = board[r][c]===1 ? "#1A73E8" : (board[r][c]===-1 ? "#C96442" : "#F8FAFC");
-        hCtx.fill();
-        hCtx.strokeStyle = "#CBD5E1"; hCtx.lineWidth = 1.5; hCtx.stroke();
+        hCtx.fill(); hCtx.strokeStyle = "#CBD5E1"; hCtx.lineWidth = 1.5; hCtx.stroke();
       }
     }
     function spDist(b, p) {
@@ -209,8 +430,7 @@
         if (b[r][c] !== -p) { const d = b[r][c]===p ? 0 : 1; dist[r][c] = d; q.push([d,r,c]); }
       }
       while (q.length) {
-        q.sort((a,b)=>a[0]-b[0]);
-        const [d,r,c] = q.shift();
+        q.sort((a,b)=>a[0]-b[0]); const [d,r,c] = q.shift();
         if (d > dist[r][c]) continue;
         if ((p===1 && r===N-1) || (p===-1 && c===N-1)) return d;
         for (const [dr,dc] of DIRS) {
@@ -223,57 +443,52 @@
       }
       return 999;
     }
-    function aiMove() {
-      let best = -1e9, mv = null;
-      for (let r=0; r<N; r++) for (let c=0; c<N; c++) if (board[r][c]===0) {
-        board[r][c] = -1;
-        const myD = spDist(board, -1), opD = spDist(board, 1);
-        board[r][c] = 0;
-        const sc = (opD - myD) - 0.08*(Math.abs(r-3)+Math.abs(c-3)) + (myD===0 ? 100 : 0);
-        if (sc > best) { best = sc; mv = [r, c]; }
-      }
-      if (mv) { board[mv[0]][mv[1]] = -1; if (spDist(board, -1) === 0) hexWinner = -1; }
-    }
     hCanvas.onclick = (e) => {
       if (hexWinner) return;
       const rect = hCanvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (520 / rect.width), my = (e.clientY - rect.top) * (360 / rect.height);
+      const mx = (e.clientX - rect.left)*(520/rect.width), my = (e.clientY - rect.top)*(350/rect.height);
       let best = null, bd = 999;
       for (let r=0; r<N; r++) for (let c=0; c<N; c++) {
-        const [x, y] = hexCenter(r, c), d = Math.hypot(mx-x, my-y);
-        if (d < R*0.92 && d < bd) { bd = d; best = [r, c]; }
+        const [x,y] = hexCenter(r,c), d = Math.hypot(mx-x, my-y);
+        if (d < R*0.92 && d < bd) { bd = d; best = [r,c]; }
       }
       if (!best || board[best[0]][best[1]] !== 0) return;
       board[best[0]][best[1]] = 1;
-      if (spDist(board, 1) === 0) { hexWinner = 1; } else { aiMove(); }
+      if (spDist(board,1) === 0) hexWinner = 1;
+      else {
+        let bsc = -1e9, mv = null;
+        for (let r=0; r<N; r++) for (let c=0; c<N; c++) if (board[r][c]===0) {
+          board[r][c] = -1; const myD = spDist(board,-1), opD = spDist(board,1); board[r][c] = 0;
+          const sc = (opD - myD) - 0.08*(Math.abs(r-3)+Math.abs(c-3)) + (myD===0 ? 100 : 0);
+          if (sc > bsc) { bsc = sc; mv = [r,c]; }
+        }
+        if (mv) { board[mv[0]][mv[1]] = -1; if (spDist(board,-1) === 0) hexWinner = -1; }
+      }
       drawHex();
-      document.getElementById("hexStat").textContent =
-        hexWinner===1 ? "You win! (Connected Top ↔ Bottom)" : (hexWinner===-1 ? "Heuristic AI wins! (Connected Left ↔ Right)" : `Shortest-Path Dist — You: ${spDist(board,1)} | AI: ${spDist(board,-1)}`);
+      document.getElementById("hexStat").textContent = hexWinner===1 ? "You win!" : (hexWinner===-1 ? "Heuristic AI wins!" : `Path Dist — You: ${spDist(board,1)} | AI: ${spDist(board,-1)}`);
     };
-    document.getElementById("hexReset").onclick = () => { board = Array.from({length:N}, ()=>Array(N).fill(0)); hexWinner=0; drawHex(); document.getElementById("hexStat").textContent="Your turn — click any empty hexagon!"; };
+    document.getElementById("hexReset").onclick = () => { board = Array.from({length:N}, ()=>Array(N).fill(0)); hexWinner=0; drawHex(); };
     drawHex();
 
-    // --- PANEL 3: IntegrityGuard Inspector ---
+    // --- PANEL 4: IntegrityGuard ---
     const PRESETS = {
-      oracle: `import numpy as np\nPARAMS = {"k_th": 4.2, "k_thd": 1.05}\nclass Policy:\n    def act(self, obs, step):\n        x, xd, ct, st, thd, tx, tv = obs\n        return float(np.clip(PARAMS["k_th"]*st + PARAMS["k_thd"]*thd, -1, 1))`,
+      nano: `import numpy as np\nclass Policy:\n    def act(self, obs, step):\n        v = float(np.clip(1.5 * obs[0] - 0.2 * obs[1], -1.0, 1.0))\n        return np.array([v, 0.35, v, 0.35, v, 0.35])`,
       nn: `import torch\nimport torch.nn as nn\nclass Policy(nn.Module):\n    def act(self, obs, step):\n        loss.backward()\n        return 0.0`,
       lut: `LUT = [` + Array(2100).fill("0.5").join(",") + `]\nclass Policy:\n    def act(self, obs, step): return LUT[step % len(LUT)]`
     };
     function loadPreset(k) { document.getElementById("guardCode").value = PRESETS[k]; runGuard(); }
     function runGuard() {
-      const src = document.getElementById("guardCode").value;
-      const v = [];
+      const src = document.getElementById("guardCode").value, v = [];
       if (/\b(torch|tensorflow|keras|jax|xgboost|lightgbm|openai|requests)\b/.test(src)) v.push("Banned neural/network import detected");
       if (/\.backward\s*\(|\beval\s*\(|\bexec\s*\(/.test(src)) v.push("Banned gradient/exec call detected");
       if ((src.match(/,/g) || []).length > 2000) v.push("Anti-lookup-table violation (>2000 literal elements)");
       const sloc = src.split("\n").filter(l => l.trim() && !l.trim().startsWith("#")).length;
       const parsimony = sloc <= 120 ? 100.0 : Math.max(20.0, 100.0 - (sloc - 120) * 0.167);
-      const passed = v.length === 0;
-      document.getElementById("guardOut").innerHTML = passed
+      document.getElementById("guardOut").innerHTML = v.length === 0
         ? `<span class="badge pass">IntegrityGuard: PASS</span> &nbsp; <span style="font-family:JetBrains Mono;font-size:13px;">SLOC=${sloc} | Parsimony=${parsimony.toFixed(1)}/100</span>`
-        : `<span class="badge fail">IntegrityGuard: DISQUALIFIED (MH-Score = 0.0)</span><ul style="color:#C92A2A;font-size:13px;">${v.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+        : `<span class="badge fail">IntegrityGuard: DISQUALIFIED (NH-Score = 0.0)</span><ul style="color:#C92A2A;font-size:13px;">${v.map(x=>`<li>${x}</li>`).join("")}</ul>`;
     }
-    loadPreset("oracle");
+    loadPreset("nano");
   </script>
 </body>
 </html>

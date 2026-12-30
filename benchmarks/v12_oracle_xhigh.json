@@ -1,0 +1,732 @@
+{
+  "benchmark": "NanoHeuristic",
+  "tier": "oracle_xhigh",
+  "track": "all",
+  "tasks": {
+    "dex_inhand_rotate": {
+      "task_name": "dex_inhand_rotate",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/dex_inhand_rotate.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 112,
+        "ast_nodes": 1588,
+        "max_literal_container": 14,
+        "parsimony_score": 100.0
+      },
+      "id_score": 99.95,
+      "ood_score": 83.131,
+      "gen_gap": 16.819,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 92.391,
+      "id_latency_ms": 0.0169,
+      "ood_latency_ms": 0.0157,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "drop_rate": 0.0,
+        "mean_final_err_rad": 0.001,
+        "worst_3_scores": [
+          99.59,
+          99.61,
+          100.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 100.0,
+        "drop_rate": 0.0,
+        "mean_final_err_rad": 0.003,
+        "worst_3_scores": [
+          75.84,
+          76.0,
+          76.48
+        ]
+      },
+      "id_per_seed": [
+        100.0,
+        99.61067793779964,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        99.58524676621995,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ood_per_seed": [
+        92.60017170037351,
+        82.20079942239256,
+        92.0674725964379,
+        81.42335208634638,
+        89.64481604192041,
+        81.03537736028758,
+        79.50163040786435,
+        78.5215146658971,
+        83.56294289999465,
+        87.23540283171882,
+        76.48229038440888,
+        76.00062559047564,
+        85.93294618011335,
+        88.75982440680282,
+        80.09190450746523,
+        83.92475044518368,
+        82.0954283716433,
+        82.94512398307063,
+        89.85196670902779,
+        84.651850820135,
+        75.83610840672058,
+        82.80131768679055,
+        79.19795238235926,
+        78.77819215672938
+      ],
+      "error": null
+    },
+    "dex_tactile_grasp": {
+      "task_name": "dex_tactile_grasp",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/dex_tactile_grasp.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 108,
+        "ast_nodes": 1360,
+        "max_literal_container": 16,
+        "parsimony_score": 100.0
+      },
+      "id_score": 100.0,
+      "ood_score": 2.009,
+      "gen_gap": 97.991,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 55.904,
+      "id_latency_ms": 0.0275,
+      "ood_latency_ms": 0.0203,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "crush_rate": 0.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 0.0,
+        "crush_rate": 100.0,
+        "drop_rate": 75.0,
+        "worst_3_scores": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "id_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ood_per_seed": [
+        6.999882550906649,
+        0.0,
+        0.0,
+        4.4762083629699685,
+        1.4329701442653202,
+        0.0,
+        4.7165848423517795,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.5804802333146578,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    "dex_pusht": {
+      "task_name": "dex_pusht",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/dex_pusht.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 112,
+        "ast_nodes": 2706,
+        "max_literal_container": 12,
+        "parsimony_score": 100.0
+      },
+      "id_score": 90.653,
+      "ood_score": 80.769,
+      "gen_gap": 9.884,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 88.074,
+      "id_latency_ms": 0.0862,
+      "ood_latency_ms": 0.1166,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "mean_pos_err": 0.005,
+        "mean_ang_err_rad": 0.014,
+        "worst_3_scores": [
+          85.55,
+          88.22,
+          88.32
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 95.8,
+        "mean_pos_err": 0.022,
+        "mean_ang_err_rad": 0.042,
+        "worst_3_scores": [
+          57.2,
+          70.4,
+          72.47
+        ]
+      },
+      "id_per_seed": [
+        90.83162109420297,
+        89.15475066597834,
+        88.75090553877709,
+        94.06165329759632,
+        92.6912172829923,
+        88.66665093440261,
+        88.32155103735212,
+        95.57994896429571,
+        88.22125045375583,
+        91.70058273015533,
+        85.54749085187436,
+        92.06281116309286,
+        90.93327173669354,
+        89.99092091699978,
+        92.24349552359666,
+        91.6842460362752
+      ],
+      "ood_per_seed": [
+        78.91876620371688,
+        57.20414974408092,
+        70.39569364051023,
+        82.65960559099028,
+        78.19865457868087,
+        88.79994728068769,
+        83.45902253258143,
+        83.60814604208034,
+        85.88256966971544,
+        91.69312513659762,
+        84.70303541951303,
+        83.85270953121315,
+        79.96830078036754,
+        72.4746213475011,
+        82.3445567623244,
+        86.69131490968462,
+        76.23608635116808,
+        81.36658631513085,
+        94.19271834652395,
+        78.41266931017987,
+        84.25729571275002,
+        73.1935684277187,
+        77.01218030661826,
+        82.92676667090811
+      ],
+      "error": null
+    },
+    "dex_bimanual_handover": {
+      "task_name": "dex_bimanual_handover",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/dex_bimanual_handover.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 113,
+        "ast_nodes": 1795,
+        "max_literal_container": 16,
+        "parsimony_score": 100.0
+      },
+      "id_score": 95.76,
+      "ood_score": 95.151,
+      "gen_gap": 0.609,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 96.334,
+      "id_latency_ms": 0.016,
+      "ood_latency_ms": 0.016,
+      "id_diagnostics": {
+        "handover_rate": 100.0,
+        "insert_success_rate": 100.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [
+          95.5,
+          95.5,
+          95.5
+        ]
+      },
+      "ood_diagnostics": {
+        "handover_rate": 100.0,
+        "insert_success_rate": 100.0,
+        "drop_rate": 0.0,
+        "worst_3_scores": [
+          93.86,
+          94.0,
+          94.14
+        ]
+      },
+      "id_per_seed": [
+        95.56818181818181,
+        95.5,
+        96.52272727272728,
+        95.77272727272728,
+        95.63636363636364,
+        95.5,
+        95.63636363636364,
+        95.9090909090909,
+        95.5,
+        96.18181818181819,
+        95.56818181818181,
+        96.18181818181819,
+        95.63636363636364,
+        95.77272727272728,
+        95.63636363636364,
+        95.63636363636364
+      ],
+      "ood_per_seed": [
+        95.02272727272728,
+        95.0909090909091,
+        95.0909090909091,
+        95.29545454545455,
+        94.81818181818181,
+        96.18181818181819,
+        94.0,
+        94.81818181818181,
+        94.68181818181819,
+        95.63636363636364,
+        95.8409090909091,
+        95.56818181818181,
+        94.13636363636364,
+        95.63636363636364,
+        95.8409090909091,
+        93.86363636363636,
+        95.97727272727272,
+        95.97727272727272,
+        94.20454545454545,
+        94.54545454545455,
+        96.04545454545455,
+        95.22727272727273,
+        94.75,
+        95.36363636363636
+      ],
+      "error": null
+    },
+    "control_pendulum": {
+      "task_name": "control_pendulum",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/oracle/control_pendulum.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 100,
+        "ast_nodes": 1370,
+        "max_literal_container": 11,
+        "parsimony_score": 100.0
+      },
+      "id_score": 93.901,
+      "ood_score": 85.067,
+      "gen_gap": 8.834,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 91.146,
+      "id_latency_ms": 0.0058,
+      "ood_latency_ms": 0.0059,
+      "id_diagnostics": {
+        "oob_rate": 0.0,
+        "swingup_fail_rate": 0.0,
+        "mean_upright_frac": 0.785,
+        "mean_upright_pos_err": 0.081,
+        "worst_3_scores": [
+          92.02,
+          92.06,
+          92.09
+        ],
+        "score_std": 1.36
+      },
+      "ood_diagnostics": {
+        "oob_rate": 0.0,
+        "swingup_fail_rate": 0.0,
+        "mean_upright_frac": 0.712,
+        "mean_upright_pos_err": 0.276,
+        "worst_3_scores": [
+          66.97,
+          71.85,
+          72.48
+        ],
+        "score_std": 6.72
+      },
+      "id_per_seed": [
+        95.54647443806897,
+        94.59747246073368,
+        93.38167268323096,
+        95.55720295102725,
+        92.43158617503668,
+        93.39547708817813,
+        94.02625670297424,
+        94.07502456816405,
+        92.09084084408317,
+        92.02167453611843,
+        94.91404424889576,
+        94.1949499761224,
+        96.50489320822643,
+        92.61742047404084,
+        95.00471676127489,
+        92.05921675109933
+      ],
+      "ood_per_seed": [
+        77.88558086325625,
+        93.24323753571022,
+        85.4915015870101,
+        89.70123296169643,
+        89.224383877257,
+        88.30496153788181,
+        86.73947557492737,
+        66.97154521095591,
+        91.17219850209999,
+        90.87244071859271,
+        71.85315301525821,
+        86.27795930356747,
+        88.36790766881066,
+        90.96154381649731,
+        86.28671726619228,
+        88.90381957606994,
+        87.98017731837234,
+        72.47505997879819,
+        85.16528847854588,
+        90.51535946987588,
+        82.94905077782096,
+        76.72461100920181,
+        87.3418824652421,
+        86.1963747805097
+      ],
+      "error": null
+    },
+    "vision_shapetex": {
+      "task_name": "vision_shapetex",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/oracle/vision_shapetex.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 118,
+        "ast_nodes": 3488,
+        "max_literal_container": 10,
+        "parsimony_score": 100.0
+      },
+      "id_score": 98.611,
+      "ood_score": 77.708,
+      "gen_gap": 20.903,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 89.483,
+      "id_latency_ms": 0.617,
+      "ood_latency_ms": 0.5474,
+      "id_diagnostics": {
+        "fit_time_sec": 0.411,
+        "shape_acc": 99.44,
+        "texture_acc": 98.89,
+        "top_confusions": [
+          [
+            "4->1",
+            1
+          ],
+          [
+            "6->7",
+            1
+          ],
+          [
+            "7->6",
+            1
+          ],
+          [
+            "8->7",
+            1
+          ],
+          [
+            "9->7",
+            1
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c4",
+            96.7
+          ],
+          [
+            "c6",
+            96.7
+          ],
+          [
+            "c7",
+            96.7
+          ]
+        ]
+      },
+      "ood_diagnostics": {
+        "fit_time_sec": 0.369,
+        "shape_acc": 85.21,
+        "texture_acc": 89.17,
+        "top_confusions": [
+          [
+            "3->9",
+            11
+          ],
+          [
+            "8->7",
+            9
+          ],
+          [
+            "7->6",
+            8
+          ],
+          [
+            "4->10",
+            7
+          ],
+          [
+            "6->7",
+            7
+          ]
+        ],
+        "worst_3_classes": [
+          [
+            "c3",
+            52.5
+          ],
+          [
+            "c5",
+            65.0
+          ],
+          [
+            "c6",
+            70.0
+          ]
+        ]
+      },
+      "id_per_seed": [
+        100.0,
+        98.88888888888889,
+        96.66666666666667,
+        98.88888888888889
+      ],
+      "ood_per_seed": [
+        79.16666666666666,
+        79.16666666666666,
+        79.16666666666666,
+        73.33333333333333
+      ],
+      "error": null
+    },
+    "game_hexgrid": {
+      "task_name": "game_hexgrid",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/oracle/game_hexgrid.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 120,
+        "ast_nodes": 2654,
+        "max_literal_container": 8,
+        "parsimony_score": 100.0
+      },
+      "id_score": 100.0,
+      "ood_score": 95.0,
+      "gen_gap": 5.0,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 97.75,
+      "id_latency_ms": 4.1945,
+      "ood_latency_ms": 4.0207,
+      "id_diagnostics": {
+        "win_rate_as_P1_TB": 100.0,
+        "win_rate_as_P2_LR": 100.0,
+        "illegal_moves": 0,
+        "opponent": "greedy",
+        "total_games": 16
+      },
+      "ood_diagnostics": {
+        "win_rate_as_P1_TB": 90.0,
+        "win_rate_as_P2_LR": 100.0,
+        "illegal_moves": 0,
+        "opponent": "tactical_strong",
+        "total_games": 20
+      },
+      "id_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ood_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        0.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "error": null
+    },
+    "plan_logistics": {
+      "task_name": "plan_logistics",
+      "track": "classic",
+      "solution_path": "nanoheuristic/solutions/oracle/plan_logistics.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 120,
+        "ast_nodes": 3886,
+        "max_literal_container": 10,
+        "parsimony_score": 100.0
+      },
+      "id_score": 89.775,
+      "ood_score": 76.78,
+      "gen_gap": 12.995,
+      "speed_score": 70.75,
+      "parsimony_score": 100.0,
+      "nh_score": 83.047,
+      "id_latency_ms": 1.1282,
+      "ood_latency_ms": 2.7401,
+      "id_diagnostics": {
+        "on_time_rate": 92.5,
+        "late_rate": 7.5,
+        "undelivered_rate": 0.0,
+        "battery_death_rate": 0.0,
+        "mean_wall_bumps": 0.0
+      },
+      "ood_diagnostics": {
+        "on_time_rate": 78.6,
+        "late_rate": 12.9,
+        "undelivered_rate": 8.6,
+        "battery_death_rate": 5.0,
+        "mean_wall_bumps": 0.0
+      },
+      "id_per_seed": [
+        93.45454545454545,
+        91.72727272727273,
+        94.72727272727273,
+        84.89999999999999,
+        93.36363636363636,
+        83.99090909090908,
+        83.26363636363635,
+        82.89999999999999,
+        84.99090909090908,
+        92.81818181818181,
+        83.89999999999999,
+        93.0,
+        94.54545454545455,
+        93.9090909090909,
+        92.54545454545455,
+        92.36363636363636
+      ],
+      "ood_per_seed": [
+        57.739285714285714,
+        58.5,
+        80.42857142857142,
+        86.02678571428571,
+        91.75,
+        86.40178571428571,
+        79.99107142857142,
+        73.08035714285714,
+        85.71428571428571,
+        64.28571428571429,
+        87.21428571428571,
+        79.74107142857142,
+        77.14285714285714,
+        92.1875,
+        64.28571428571429,
+        86.83928571428571,
+        64.28571428571429,
+        64.28571428571429,
+        77.14285714285714,
+        78.55357142857142
+      ],
+      "error": null
+    }
+  },
+  "track_summaries": {
+    "dex": {
+      "mean_id": 96.591,
+      "mean_ood": 65.265,
+      "mean_nh": 83.176,
+      "mean_gen_gap": 31.326,
+      "mean_sloc": 111.2
+    },
+    "classic": {
+      "mean_id": 95.572,
+      "mean_ood": 83.639,
+      "mean_nh": 90.357,
+      "mean_gen_gap": 11.933,
+      "mean_sloc": 114.5
+    }
+  },
+  "summary": {
+    "mean_id": 96.081,
+    "mean_ood": 74.452,
+    "mean_nh": 86.766,
+    "mean_gen_gap": 21.629,
+    "mean_sloc": 112.9
+  }
+}

@@ -1,29 +1,41 @@
-# Contributing to MiniHeuristic
+# Contributing to NanoHeuristic
 
-Welcome to **MiniHeuristic** — an open, reproducible benchmark & optimization harness for studying **Heuristic Learning (HL)**: how to evaluate pure-code policies rigorously, how to optimize them without gradient descent, and how to empower **small models** to approach frontier-model Heuristic Learning quality.
+Welcome to **NanoHeuristic** — an ultra-minimalist, 100%-CPU open benchmark and optimization harness for **Heuristic Learning (HL)** across **Embodied & Dexterous Manipulation (`dex`)** and **Classic Cross-Domain AI (`classic`)**.
 
-Inspired by Jiayi Weng (`@trinkle23897`), [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/), and following the open-benchmark rigor of [`LatentLab`](https://github.com/WayneJin0918/LatentLab).
+> **Foundational Credit:** NanoHeuristic is deeply inspired by and built in tribute to **Jiayi Weng (`@trinkle23897`)**:
+> - Blog: [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) (Dec 2026) & *Learning Beyond Gradients*
+> - GitHub Repository: [`Trinkle23897/beating-neural-nets`](https://github.com/Trinkle23897/beating-neural-nets)
+
+---
+
+## Start Hacking the 14-Line Nano Baseline in 30 Seconds
+
+We deliberately ship **`nanoheuristic/solutions/baseline/`** as an **ultra-concise ~14-SLOC average starter baseline** (`NH-Score ~38`) with huge headroom across all 8 tasks so anyone can copy it and climb the leaderboard:
+
+```bash
+cp -r nanoheuristic/solutions/baseline nanoheuristic/solutions/<your_handle>
+nanoheuristic diagnose --task dex_inhand_rotate --solution nanoheuristic/solutions/<your_handle>/dex_inhand_rotate.py --with-kit
+nanoheuristic eval --task dex_inhand_rotate --solution nanoheuristic/solutions/<your_handle>/dex_inhand_rotate.py --id-only
+```
 
 ## 4 Ways to Contribute
 
-1. **New Heuristic Solutions (`Track A: Policy Submissions`)**:
-   - Beat our Oracle or Small-Model baselines on any of the 4 tasks (`control_pendulum`, `vision_shapetex`, `game_hexgrid`, `plan_logistics`) with pure Python + NumPy/SciPy code.
-   - Must pass `IntegrityGuard` (zero neural nets, zero GD, zero runtime LLM/network calls, no lookup-table abuse).
-2. **Small-Model HL Optimizers (`Track B: Harness & Scaffold Innovations`)**:
-   - Propose a better optimization scaffold (e.g., MAP-Elites crossover, symbolic regression, evolutionary tree search, failure-slice summarizer, derivative-free CMA-ES tuner) that boosts `Flash-Lite` / `7B–14B` models closer to the Frontier Oracle under the same iteration budget.
-3. **New "HL-Breaker" Downstream Tasks (`Track C: Diagnostic Tasks`)**:
-   - Add a fast CPU (< 5s) downstream task with a principled **ID vs OOD shift** that exposes a new failure mode of Heuristic Learning (e.g., partial observability, non-stationary opponent adaptation, multi-modal perception, causal intervention).
+1. **Climb the Leaderboard (`Track A: Pure-Code Policies`)**:
+   - Beat `nano_baseline` (or challenge `oracle_xhigh`!) on `--track dex` (3-finger in-hand gaiting, tactile fragile grasp, non-prehensile Push-T, bimanual compliant peg-in-hole), `--track classic`, or `--track all`.
+   - Must strictly optimize on `--id-only` and pass `IntegrityGuard` (zero neural nets, zero GD, zero I/O, no lookup tables >2,000 elements).
+2. **Empower Small Models (`Track B: HL Optimizers & Primitive Libraries`)**:
+   - Build better scaffolds (domain-randomized AutoTuners, MAP-Elites AST crossover, Oracle-to-Primitive distillation) so 7B–14B local models close the remaining blind-OOD gap to Frontier Oracles.
+3. **Add 1-File Downstream Tasks (`Track C: New Embodied / HL-Breaker Tasks`)**:
+   - Add a `<3s` pure-NumPy CPU task under `nanoheuristic/tasks/` with `@register_task` (e.g., dexterous pen spinning, cable routing, cloth folding, deformable grasp, signal decoding). Zero edits needed in `eval.py` or `opt.py`!
 4. **Clean Negative Results (`First-Class Citizens`)**:
-   - Rigorous evidence of *where* pure-code heuristics fail, *where* small models cannot close the gap even with scaffolding, or *how* an eval metric gets Goodharted is merged and credited alongside SOTA entries.
+   - Rigorous demonstrations of where pure-code heuristics or `AutoTuner` overfit/fail are merged and credited alongside SOTA entries.
 
-## Quick Verification Before Opening a PR
+## Quick Pre-PR Check
 
 ```bash
 pip install -e ".[dev]"
-ruff check miniheuristic/ tests/
+ruff check nanoheuristic/ tests/
 pytest -v tests/
-miniheuristic suite --dir miniheuristic/solutions/<your_dir> --tier <your_tier> --out benchmarks/<your_run>.json
-miniheuristic verify-submission benchmarks/<your_run>.json
+nanoheuristic suite --dir nanoheuristic/solutions/<your_handle> --tier <your_handle> --out benchmarks/<your_run>.json
+nanoheuristic verify-submission benchmarks/<your_run>.json
 ```
-
-See [`docs/SUBMISSION_RULES.md`](docs/SUBMISSION_RULES.md) for the mandatory provenance, ID-only optimization lock, and verification rules.

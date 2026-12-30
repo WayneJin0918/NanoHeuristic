@@ -1,67 +1,49 @@
-# Empirical Reflections on Heuristic Learning: Evaluation, Optimization, and the Small-Model Gap
+# Empirical Reflections on Heuristic Learning: Embodied Manipulation, Evaluation Traps & Small-Model Empowerment
 
-> **Grounded in 5 controlled tiers × 4 downstream domains (`Control`, `Vision`, `Adversarial Game`, `Long-Horizon Planning`) under strict ID-only optimization and blind OOD evaluation.**
-
----
-
-## 1. The Complete Empirical Picture
-
-All five tiers below were evaluated by the exact same `H-Eval` harness (`miniheuristic suite`). Every optimizer (`Small-Raw`, `Small+Harness v1`, `Small+Harness v2`, `Oracle XHigh`) was **strictly locked to `--id-only`** — zero access to OOD seeds, zero access to OOD physics/lighting/opponent parameters.
-
-| Tier | Generator & Scaffold | Mean ID | **Blind OOD** | GenGap (ID−OOD) | Avg SLOC | **Mean MH-Score** | Oracle Gap Closed |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`baseline_naive`** | Hand-written starter | 18.57 | 8.82 | +9.75 | 20.8 | **30.47** | 0.0% |
-| **`small_raw`** | `Flash-Lite` (scalar ID only, 3 iters) | 30.63 | 13.66 | +16.97 | 36.5 | **36.87** | 10.7% |
-| **`small_harness_v1`** | `Flash-Lite` + Prose Hints (`HeuristicKit`) | 22.37 | 11.24 | +11.13 | 63.8 | **32.65** | **−7.0%** |
-| **`small_harness_v2`** | **Verified Primitives + `AutoTuner`** | **91.26** | **66.14** | **+25.12** | **41.0** | **80.88** | **84.2%** |
-| **`oracle_xhigh`** | **`Gemini Neon (XHigh)` (ID-only)** | **95.57** | **83.64** | **+11.93** | **114.5** | **90.35** | **100.0%** |
-
-### Per-Task Breakdown (`ID / Blind OOD / MH-Score`)
-
-| Task | `Naive` | `Small-Raw` | `Small+Harness v1` | **`Small+Harness v2`** | **`Oracle (XHigh)`** |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`control_pendulum`** | 1.3 / 1.0 / **20.9** | 1.3 / 1.0 / **20.9** | 1.6 / 1.0 / **21.0** | 91.3 / 64.6 / **81.0** | **93.9 / 85.1 / 91.2** |
-| **`vision_shapetex`** | 56.9 / 28.5 / **52.8** | 71.9 / 20.6 / **54.5** | 60.6 / 19.6 / **50.0** | 96.7 / 59.0 / **79.8** | **98.6 / 77.7 / 89.5** |
-| **`game_hexgrid`** | 0.0 / 0.0 / **20.0** | 0.0 / 0.0 / **20.0** | 12.5 / 15.0 / **30.2** | 100.0 / 85.0 / **90.5** | **100.0 / 95.0 / 97.8** |
-| **`plan_logistics`** | 16.0 / 5.7 / **28.2** | 49.3 / 33.0 / **52.1** | 14.9 / 9.4 / **29.4** | 77.1 / 56.0 / **72.2** | **89.8 / 76.8 / 83.0** |
+> **Tribute & Acknowledgement:** Inspired by **Jiayi Weng (`@trinkle23897`)**, [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) ([`Trinkle23897/beating-neural-nets`](https://github.com/Trinkle23897/beating-neural-nets)).
 
 ---
 
-## 2. Four Core Reflections on Heuristic Learning
+## 1. Complete 8-Task × 3-Tier Blind OOD Matrix
 
-### Reflection 1: Evaluating Heuristic Learning Without Blind OOD Shift Is Broken
-Look at `vision_shapetex` for `small_raw`: it jumped from `56.94 → 71.94` on ID (+15 points over naive), **yet its blind OOD accuracy *dropped* from `28.54 → 20.62` (`GenGap = +51.32`)**! Why? Because it exploited raw RGB color statistics that correlate with labels on ID but shift on OOD.
+Every optimization run was **strictly locked to `--id-only`**. No policy ever observed OOD seeds, OOD friction/mass/noise, broken color shortcuts, or OOD socket calibration errors during synthesis or `AutoTuner` coordinate search.
 
-Even more strikingly, compare `small_harness_v2` vs `oracle_xhigh`:
-- On **ID alone**, they look almost tied: **`91.26` vs `95.57`** (only 4.3 points apart).
-- On **blind OOD**, the gap explodes to **17.5 points (`66.14` vs `83.64`)**!
-- **Lesson for HL Eval Design**: Any serious Heuristic Learning benchmark *must* pair:
-  1. **Blind distribution-shifted OOD evaluation** weighted higher than ID (`0.45 OOD` vs `0.35 ID`),
-  2. **AST `IntegrityGuard`** blocking neural nets, gradient descent, runtime LLM/network calls, and lookup-table memorization, and
-  3. **Speed + Parsimony (`SLOC`)** gates so agents cannot brute-force latency or bloat code into unreadable spaghetti.
+| Track | Task | `nano_baseline` (14.4 SLOC) | `small_harness` (34.8 SLOC) | `oracle_xhigh` (112.9 SLOC) |
+| :---: | :--- | :---: | :---: | :---: |
+| `dex` | `dex_inhand_rotate` | ID 12.1 / OOD 5.3 / **NH 26.6** | **ID 100 / OOD 90.2 / NH 95.6** | ID 100 / OOD 83.1 / **NH 92.4** |
+| `dex` | `dex_tactile_grasp` | ID 62.2 / OOD 33.3 / **NH 56.7** | **ID 100 / OOD 83.2 / NH 92.5** | ID 100 / *OOD 2.0* / **NH 55.9** |
+| `dex` | `dex_pusht` | ID 10.2 / OOD 8.7 / **NH 27.5** | ID 31.2 / OOD 22.1 / **NH 40.9** | **ID 90.7 / OOD 80.8 / NH 88.1** |
+| `dex` | `dex_bimanual_handover` | ID 88.9 / OOD 45.0 / **NH 71.4** | ID 92.6 / OOD 91.3 / **NH 93.5** | **ID 95.8 / OOD 95.2 / NH 96.3** |
+| `classic` | `control_pendulum` | ID 1.3 / OOD 1.0 / **NH 20.9** | ID 91.3 / OOD 64.6 / **NH 81.0** | **ID 93.9 / OOD 85.1 / NH 91.2** |
+| `classic` | `vision_shapetex` | ID 56.9 / OOD 28.5 / **NH 52.8** | ID 96.7 / OOD 59.0 / **NH 80.0** | **ID 98.6 / OOD 77.7 / NH 89.5** |
+| `classic` | `game_hexgrid` | ID 0.0 / OOD 0.0 / **NH 20.0** | ID 100 / OOD 85.0 / **NH 91.2** | **ID 100 / OOD 95.0 / NH 97.8** |
+| `classic` | `plan_logistics` | ID 16.0 / OOD 5.7 / **NH 28.2** | ID 77.1 / OOD 56.0 / **NH 72.2** | **ID 89.8 / OOD 76.8 / NH 83.1** |
+| **Summary** | **Dex Track (4 Tasks)** | ID 43.33 / OOD 23.06 / **NH 45.54** | ID 80.94 / **OOD 71.71** / **NH 80.60** | **ID 96.59** / OOD 65.27 / **NH 83.18** |
+| **Summary** | **Classic Track (4 Tasks)** | ID 18.57 / OOD 8.82 / **NH 30.47** | ID 91.26 / OOD 66.14 / **NH 81.10** | **ID 95.57 / OOD 83.64 / NH 90.36** |
+| **Summary** | **Overall (All 8 Tasks)** | ID 30.95 / OOD 15.94 / **NH 38.01** | ID 86.10 / OOD 68.92 / **NH 80.85** | **ID 96.08 / OOD 74.45 / NH 86.77** |
 
-### Reflection 2: The "Prose-Hint Paradox" — Why Verbal Scaffolding Fails Small Models
-Before running our experiments, we hypothesized that giving `Flash-Lite` `FailureSlicer` diagnostics + `HeuristicKit` prose hints (`Harness v1`) would help it climb toward Oracle. **The data proved us wrong (`36.87 → 32.65`, −4.22 MH-Score).**
+---
 
-Inspecting the generated code revealed why:
-- Prose hints encouraged `Flash-Lite` to attempt sophisticated algorithms (energy-shaping, 0-1 Dijkstra, BFS + battery margin) from scratch, nearly doubling code length (`36.5 → 63.8` SLOC).
-- In pure-code Heuristic Learning, **a single sign flip in pendulum energy shaping (`control_pendulum: 1.58`) or a single off-by-one wall check (`plan_logistics: 14.85`) yields near-zero reward** — there is no smooth gradient basin to rescue a buggy program!
-- Furthermore, when given a long prompt describing an external library without pre-wired imports, `Flash-Lite` even defaulted back to rewriting buggy boilerplate from scratch.
+## 2. Five Key Lessons for Heuristic Learning Research
 
-### Reflection 3: Verified Primitives + Structure-Parameter Separation Closes 84.2% of the Gap
-When we shifted from *prose hints* (`Harness v1`) to **executable, unit-tested, domain-general primitives (`miniheuristic.primitives`) + derivative-free `AutoTuner` (`Harness v2`)**:
-- `control_pendulum` jumped from `1.58 → 91.26` ID (`64.56` OOD) — `AutoTuner` alone added **+31.2 ID points (`60.05 → 91.26`)** in 49 CPU evals with zero gradient descent.
-- `game_hexgrid` jumped from `12.50 → 100.00` ID and **`85.00%` blind OOD win rate** against the stronger 2-ply tactical opponent.
-- Overall MH-Score leaped from **`32.65 → 80.88`**, closing **84.2%** of the gap between `Small-Raw` (`36.87`) and the `Gemini Neon (XHigh)` Oracle (`90.35`), in just **41 SLOC average**!
+### Lesson 1: Pure Code Solves Contact-Rich Dexterous Manipulation (`Push-T`, `In-Hand Gaiting`, `Compliant Peg-in-Hole`) at `<0.09 ms` CPU
+Modern robotics often assumes contact-rich non-prehensile tasks like **Push-T** or multi-finger in-hand gaiting require large Diffusion Policies or billions of PPO steps. Our experiments confirm Jiayi Weng's thesis in embodied manipulation:
+- On **`dex_pusht`**, the Oracle synthesized a **112-line pure-NumPy controller** (precomputed 72-angle unobstructed 4-disk contact bank + online damping/inertia ID + coasting Lyapunov-rate contact MPC + collision-free orbiting) reaching **`90.65` ID and `80.77` blind OOD** across `±165°` inverted poses at **`0.088 ms/step` (>11,000 Hz on CPU)**.
+- On **`dex_inhand_rotate`**, a **27-line 3-phase cyclic finger gaiting heuristic** achieved **`100.0` ID and `90.15` blind OOD** under slippery $\mu=0.52$ friction and eccentric CoM gravity torque at **`0.012 ms/step`**.
+- On **`dex_bimanual_handover`**, adding chamfer-force lateral admittance + 1D expanding cow-path search eliminated the `+43.88` dead-reckoning OOD collapse (`45.00 → 95.15` blind OOD).
 
-**Takeaway for Small-Model HL**: Don't ask small models to re-derive physics sign conventions, morphological masks, or Laplacian solvers from scratch on every task. **Distill Frontier Oracle discoveries into a compact, verified Primitive Library**, wire it into the coding template, and separate **algorithmic structure (LLM)** from **continuous constants (derivative-free `AutoTuner`)**.
+### Lesson 2: Even Frontier Oracles Fall into the "Over-Engineering Goodhart Trap" (`100.00 ID → 2.01 OOD`)
+Look at `dex_tactile_grasp` — the single most revealing result in our entire benchmark:
+- The Frontier Oracle (`Gemini Neon XHigh`) iterated on ID (`tactile noise = 0.004`) until it achieved a **flawless `100.00 / 100` (`16/16` zero crush, zero drop)** using a sophisticated 108-line 2-point secant zero-crossing estimator and 2-step micro-slip gate.
+- On **blind OOD** (`tactile noise = 0.012` + tighter fragile crush window), that razor-sharp 108-line estimator **catastrophically misfired, collapsing to `2.01 / 100` (`GenGap = +97.99`)**!
+- Meanwhile, `small_harness` — a **30-line simple stiffness-ratio cap + proportional slip integrator** — scored **`99.99` ID and `83.23` blind OOD (`NH = 92.45` vs Oracle's `55.90`)**!
+- **Implication**: Simpler heuristics ("Nano" parsimony) carry a massive structural inductive bias toward noise robustness. An HL benchmark without blind OOD noise/physics shift would have crowned the 108-line `100.00` policy and missed its total fragility!
 
-### Reflection 4: The "AutoTuner Overfitting Trap" & What Frontier Models Uniquely Invent
-Why did `Oracle (XHigh)` still beat `Small+Harness v2` by **+17.5 points on blind OOD** (`83.64` vs `66.14`)?
-1. **AutoTuner overfits ID safety margins**: On `plan_logistics`, `AutoTuner` greedily shrank `safety_margin` from `3 → 1` to squeeze +11.6 points on 14×14 ID maps — which hurt survival on 18×18 OOD maps (`GenGap = +21.07`).
-2. **Oracle invents *runtime adaptation & invariance***:
-   - Instead of fixed tuned gains, Oracle wrote **Online 2×2 Recursive Least Squares (RLS) System Identification + Exact 4-Pole Ackermann Placement** on `control_pendulum` (`85.07` OOD vs `64.56`).
-   - Instead of a single RBF kernel, Oracle invented **Factorized Product Kernel Ridge (`K = K_shape * K_tex + w*(K_shape + K_tex)`)** with verified `0.00000` drift under RGB permutation/inversion (`77.71` OOD vs `58.96`).
-   - Instead of greedy single-step scheduling, Oracle built **DP-Pruned Event-Driven Beam Search with Multi-Hop Charger Relays** (`76.78` OOD vs `56.02`).
+### Lesson 3: The Prose-Hint Paradox vs. Verified Primitives for Small Models
+In our controlled `Flash-Lite` ablation on the classic suite:
+- Bare scalar ID feedback (`small_raw`): `36.87`
+- Prose hints (`HeuristicKit` text alone): **`32.65` (−4.22 regression!)** because from-scratch code generation has no gradient basin to forgive a single flipped physics sign.
+- **Verified Nano Primitives (`nanoheuristic.primitives`) + Derivative-Free `AutoTuner`**: **`80.85` across all 8 tasks** in `34.8` average SLOC — proving that small models thrive when composing verified operators while leaving continuous constants to derivative-free search.
 
-**Open Research Challenge for the Community**: How do we build **Domain-Randomized / Perturbed-ID `AutoTuner`** (to stop derivative-free tuning from shrinking safety margins) and **Oracle-to-Primitive Distillation Pipelines** that automatically turn frontier discoveries into reusable building blocks for 7B–14B local models? Join us in [`docs/ROADMAP.md`](ROADMAP.md)!
+### Lesson 4: Where Frontier Models Still Outshine Small Scaffolds (`dex_pusht`: `88.1` vs `40.9`)
+When a task requires **multi-modal geometric switching** (like `dex_pusht`, where pushing the stem vs. left crossbar wing vs. right crossbar wing changes torque sign discontinuously, or `plan_logistics` multi-hop charger relays), tuning 4 scalar parameters on a single smooth primitive (`40.9`) is not enough — the agent must synthesize **discrete multi-contact planning / online system ID (`88.1`)**. Closing this structural-synthesis gap for small models is our #1 open community challenge (`Track B` in [`ROADMAP.md`](ROADMAP.md)).
