@@ -13,3 +13,4 @@ venv/
 .env
 
 .hypothesis/
+MUJOCO_LOG.TXT
