@@ -1,4 +1,4 @@
-"""Oracle Heuristic: Gain-Margin-Hardened Riemannian S^2 Geodesic PID Controller for 24-DoF Adroit Pen."""
+"""Oracle Heuristic: Gain-Margin-Hardened Riemannian S^2 Geodesic PID + Stall-Integral Trim for 24-DoF Adroit Pen."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ PARAMS = {
     "k_ig": 0.198,
     "k_ip": 0.298,
     "i_leak": 0.95,
+    "st_gain": 0.65,
     "drop_z": 0.185,
     "drop_boost": 26.0,
     "drop_curl": 0.55,
@@ -43,6 +44,11 @@ class Policy:
     def reset(self, info: dict) -> None:
         self.int_geo = np.zeros(3, dtype=np.float64)
         self.int_pe = np.zeros(3, dtype=np.float64)
+        self.st_geo = np.zeros(3, dtype=np.float64)
+        self.st_err = np.zeros(3, dtype=np.float64)
+        self.best_dot = -1.0
+        self.no_prog = 0
+        self.succ_cnt = 0
 
     def act(self, obs: np.ndarray, step: int) -> np.ndarray:
         p = PARAMS
@@ -55,18 +61,40 @@ class Policy:
         w = np.clip(obs[30:33] * p["k_w"], -1.5, 1.5)
         pe = np.clip(obs[39:42] * p["k_pe"], -1.5, 1.5)
 
+        if dot > 0.95:
+            self.succ_cnt += 1
+        if dot > self.best_dot + 0.006:
+            self.best_dot, self.no_prog = dot, 0
+        else:
+            self.no_prog += 1
+
         lk = p["i_leak"]
         self.int_geo = np.clip(lk * self.int_geo + (1.0 - lk) * geo, -1.2, 1.2)
         self.int_pe = np.clip(lk * self.int_pe + (1.0 - lk) * pe, -1.2, 1.2)
-        g_eff = p["k_geo"] * geo + p["k_ig"] * self.int_geo
+
+        # Post-flip steady-state anti-windup trim if alignment plateaus below 0.95
+        if step >= 72 and self.succ_cnt < 5 and 0.40 < dot < 0.951 and self.no_prog >= 14:
+            self.st_geo = np.clip(0.985 * self.st_geo + 0.05 * geo, -0.9, 0.9)
+            self.st_err = np.clip(0.985 * self.st_err + 0.05 * err, -0.9, 0.9)
+        elif dot <= 0.30:
+            self.st_geo *= 0.90
+            self.st_err *= 0.90
+
+        sg = p["st_gain"]
+        g_eff = p["k_geo"] * geo + p["k_ig"] * self.int_geo + 0.35 * sg * self.st_geo
+        e_eff = p["k_err"] * err + 0.35 * sg * self.st_err
         p_eff = pe + p["k_ip"] * self.int_pe
 
         feat = np.array([
             1.0, 1.0 - dot, g_eff[0], g_eff[1], g_eff[2],
-            p["k_err"] * err[0], p["k_err"] * err[1], p["k_err"] * err[2],
+            e_eff[0], e_eff[1], e_eff[2],
             w[0], w[1], w[2], p_eff[0], p_eff[1], p_eff[2],
         ], dtype=np.float64)
         s = _K @ feat
+        s[0] += -0.30 * sg * self.st_geo[2] - 0.30 * sg * self.st_err[0]
+        s[1] += -0.50 * sg * self.st_err[1] - 0.38 * sg * self.st_err[0]
+        s[7] += -0.60 * sg * self.st_err[0] - 0.35 * sg * self.st_geo[1]
+        s[8] += 0.38 * sg * self.st_geo[1]
 
         if obs[26] < p["drop_z"]:
             boost = (p["drop_z"] - float(obs[26])) * p["drop_boost"]

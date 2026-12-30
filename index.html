@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NanoHeuristic | Research Blog &amp; Dexterous HL Playground</title>
-  <meta name="description" content="NanoHeuristic — Ultra-minimalist benchmark, evaluation & small-model harness for Heuristic Learning across Embodied Dexterous Manipulation and Classic AI." />
+  <title>NanoHeuristic | Studio 3D ShadowHand &amp; Heuristic Learning Benchmark</title>
+  <meta name="description" content="NanoHeuristic — Ultra-minimalist benchmark, H-Eval & eigengrasp small-model harness for Heuristic Learning across 20-30 DoF Real-3D MuJoCo ShadowHand and Classic AI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper:#FFFFFF; --subtle:#FAFAFB; --ink:#111315; --ink-2:#525860; --ink-3:#858C94;
-      --rule:#EAECEF; --rule-strong:#D6DAE0; --accent:#1A73E8; --green:#1F9D55; --terra:#C96442; --teal:#0F766E;
+      --rule:#EAECEF; --rule-strong:#D6DAE0; --accent:#1A73E8; --green:#1F9D55; --terra:#C96442; --teal:#0F766E; --violet:#7C3AED;
       --max-w:980px; --gutter:28px;
       --font-sans:"Hanken Grotesk","Noto Sans SC",-apple-system,sans-serif;
       --font-mono:"JetBrains Mono",ui-monospace,monospace;
@@ -35,11 +35,12 @@
     .tribute-box a { color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
     .eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; color:var(--accent); background:#EEF4FF; padding:4px 10px; border-radius:999px; font-weight:600; }
     h1 { font-size:clamp(30px,4.4vw,46px); line-height:1.15; letter-spacing:-0.03em; margin:14px 0 14px; }
-    .subtitle { font-size:17.5px; color:var(--ink-2); max-width:780px; margin:0 0 30px; }
+    .subtitle { font-size:17.5px; color:var(--ink-2); max-width:820px; margin:0 0 26px; }
+    .hero-gif { width:100%; border-radius:14px; border:1px solid var(--rule); margin-bottom:28px; display:block; }
 
     .hero-card { border:1px solid var(--rule); border-radius:16px; padding:30px; background:linear-gradient(180deg,#FFFFFF 0%,#F9FBFF 100%); box-shadow:0 4px 20px rgba(17,19,21,0.04); margin-bottom:36px; }
     .hero-meta { display:flex; flex-wrap:wrap; gap:10px; font-family:var(--font-mono); font-size:12px; color:var(--ink-3); margin-bottom:10px; }
-    .hero-card h2 { font-size:25px; line-height:1.28; margin:0 0 12px; letter-spacing:-0.02em; }
+    .hero-card h2 { font-size:24px; line-height:1.3; margin:0 0 12px; letter-spacing:-0.02em; }
     .hero-card p { color:var(--ink-2); margin:0 0 20px; }
 
     .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:20px 0 24px; }
@@ -47,7 +48,7 @@
     .kpi-val { font-size:24px; font-weight:800; letter-spacing:-0.02em; font-family:var(--font-mono); }
     .kpi-val.blue { color:var(--accent); }
     .kpi-val.green { color:var(--green); }
-    .kpi-val.terra { color:var(--terra); }
+    .kpi-val.violet { color:var(--violet); }
     .kpi-val.teal { color:var(--teal); }
     .kpi-lbl { font-size:12.8px; color:var(--ink-2); margin-top:4px; }
 
@@ -74,7 +75,7 @@
       <nav class="nav">
         <a class="active" href="index.html"><span data-zh>首页</span><span data-en>Home</span></a>
         <a href="posts/nanoheuristic-blog.html"><span data-zh>实证研究长文</span><span data-en>Research Essay</span></a>
-        <a href="demo.html"><span data-zh>灵巧手交互实验室</span><span data-en>Dexterous Playground</span></a>
+        <a href="demo.html"><span data-zh>3D 灵巧手交互实验室</span><span data-en>3D ShadowHand Lab</span></a>
         <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub</a>
         <button class="lang-btn" id="langBtn">EN / 中</button>
       </nav>
@@ -84,34 +85,36 @@
   <main class="wrap">
     <div class="tribute-box">
       <div>
-        <span data-zh>🌟 <strong>致敬与灵感源泉</strong>：本项目受 <strong>Jiayi Weng (@trinkle23897)</strong> 开创性工作直接启发 — 必读博客 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a> 与开源仓库 <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a>。</span>
-        <span data-en>🌟 <strong>Tribute &amp; Inspiration</strong>: Built in tribute to <strong>Jiayi Weng (@trinkle23897)</strong> — read his landmark essay <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a> and repo <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a>.</span>
+        <span data-zh><strong>致敬与灵感源泉</strong>：本项目受 <strong>Jiayi Weng (@trinkle23897)</strong> 开创性工作直接启发 — 必读长文 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a> 与开源仓库 <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a>。</span>
+        <span data-en><strong>Tribute &amp; Inspiration</strong>: Built in tribute to <strong>Jiayi Weng (@trinkle23897)</strong> — read his landmark essay <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a> and repo <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a>.</span>
       </div>
     </div>
 
-    <span class="eyebrow">NANOHEURISTIC v0.3 · 5 REAL-3D MUJOCO SHADOWHAND + 4 CLASSIC TASKS · 13.1 AVG SLOC BASELINE</span>
+    <span class="eyebrow">NANOHEURISTIC v0.4 · 5 REAL-3D MUJOCO SHADOWHAND + 4 CLASSIC TASKS · STUDIO EGL + EIGENGRASP PRIMITIVES</span>
     <h1>
       <span data-zh>NanoHeuristic：纯代码打通 20–30 自由度真实 3D 拟人灵巧手（Adroit &amp; OpenAI Dactyl）</span>
-      <span data-en>NanoHeuristic: Solving 20–30 DoF Real-3D MuJoCo ShadowHand Manipulation with ~100 Lines of Pure Code</span>
+      <span data-en>NanoHeuristic: Solving 20–30 DoF Real-3D MuJoCo ShadowHand Manipulation with Pure Code</span>
     </h1>
     <p class="subtitle">
-      <span data-zh>真实 3D MuJoCo GPU-EGL 双机位仿真（扭锁开门、抓锤敲钉、五指抓球悬停、手内转笔、OpenAI Dactyl 92 通道触觉转魔方）+ 4 大经典跨模态任务；提供平均仅 7.8 行（灵巧手）/ 13.1 行的极简 Baseline 供全社区刷榜。</span>
-      <span data-en>Real 3D MuJoCo GPU-EGL ShadowHand benchmarks (Door, Hammer, Relocate, Pen Twirl, OpenAI Dactyl 92-Tactile Cube) + 4 Classic tasks—with a 7.8-SLOC Dex starter baseline built for community leaderboard hacking.</span>
+      <span data-zh>影棚级 3D MuJoCo GPU-EGL 双机位仿真（扭锁开门、抓锤敲钉、五指抓球搬运、手内转笔、OpenAI Dactyl 92 通道触觉转魔方）+ 4 大经典跨模态任务；提炼 3D 特征抓取原语库赋能 ~40 行小模型抹平 91.9% 差距，并提供 7.8 行极简 Baseline 供社区刷榜。</span>
+      <span data-en>Studio-lit 3D MuJoCo GPU-EGL ShadowHand benchmarks + 4 Classic tasks: 3D Eigengrasp primitives lift 40-SLOC small-model policies to 88.07 NH on 3D hands (closing 91.9% of the Oracle gap), paired with a 7.8-SLOC starter baseline built for community hacking.</span>
     </p>
+
+    <img class="hero-gif" src="assets/demos/shadowhand_5task_ood_hero.gif" alt="Studio Real 3D MuJoCo ShadowHand OOD Rollouts" />
 
     <section class="hero-card">
       <div class="hero-meta">
         <span>FEATURED ESSAY · 2026-12-30</span>
         <span>·</span>
-        <span>8 TASKS · STRICT ID-ONLY + BLIND OOD · ZERO NEURAL NETS</span>
+        <span>9 TASKS · STRICT ID-ONLY + BLIND OOD · ZERO NEURAL NETS · ZERO GRADIENTS</span>
       </div>
       <h2>
-        <span data-zh>从 14 行极简基线到纯代码打通 Push-T：评估陷阱、奥卡姆反杀与小模型原语库平权</span>
-        <span data-en>From a 14-Line Nano Baseline to Solving Push-T in Pure Code: Evaluation Traps, Occam’s Razor &amp; Small-Model Primitives</span>
+        <span data-zh>从 7.8 行极简基线到 30 自由度 3D 灵巧手盲测破局：H-Eval 评估、3D 特征抓取原语平权与奥卡姆反杀</span>
+        <span data-en>From a 7.8-Line Baseline to 30-DoF 3D ShadowHand Mastery: H-Eval, 3D Eigengrasp Primitives &amp; Occam’s Razor</span>
       </h2>
       <p>
-        <span data-zh>为什么 112 行纯代码无需一行神经网络就能在 ±165° 倒置 Push-T 上拿到 80.8 盲测 OOD？为什么 108 行最高档 Oracle 在触觉抓取开发集拿满 100.0 分，却在盲测 OOD 暴跌至 2.0 分，被 30 行极简原语（92.5 NH-Score）正面反杀？</span>
-        <span data-en>How does 112 lines of pure code reach 80.8 blind OOD on ±165° inverted Push-T without neural nets? And why did a 108-line Frontier Oracle score 100.0/100 on tactile grasp ID only to collapse to 2.0 on OOD—beaten by a 30-line Nano heuristic (92.5 NH-Score)?</span>
+        <span data-zh>为什么约 100 行纯代码无需一行神经网络或人类 VR 演示就能在五大 3D MuJoCo 灵巧手基准上斩获 92.96 NH-Score？为什么提炼出 3D 拟人特征抓取（Eigengrasp）与阻抗原语后，43 行与 19 行的极简 `small_harness` 策略能在盲测重物打滑 OOD 下正面反杀近百行 Oracle？</span>
+        <span data-en>How does ~100 lines of pure Python reach 92.96 NH-Score across 5 real 3D ShadowHand benchmarks without neural nets or VR teleop demos? And why do 43-line and 19-line Eigengrasp `small_harness` policies beat ~90-line Frontier Oracles under heavier/slippery Blind OOD shifts?</span>
       </p>
 
       <div class="kpi-grid">
@@ -120,40 +123,40 @@
           <div class="kpi-lbl"><span data-zh>3D 灵巧手极简刷榜起点 `nano_baseline`（全套 9 任务平均 13.1 行，31.80 NH）</span><span data-en>Ultra-minimalist 3D Dex `nano_baseline` (13.1 overall SLOC, 31.80 NH)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val blue">92.83 Dex</div>
-          <div class="kpi-lbl"><span data-zh>5 项真实 3D ShadowHand 纯代码 Oracle（ID 98.2 / 盲测 OOD 85.5，0.03 ms CPU）</span><span data-en>5-Task Real-3D ShadowHand Pure-Code Oracle (98.2 ID / 85.5 Blind OOD)</span></div>
+          <div class="kpi-val violet">88.07 Dex</div>
+          <div class="kpi-lbl"><span data-zh>40 行 `small_harness`（3D 特征抓取原语 + AutoTuner，总榜 84.97 NH，抹平 91.9% 差距！）</span><span data-en>40-SLOC `small_harness` on 3D Dex (84.97 Overall NH, closes 91.9% of Oracle gap!)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val green">91.73 All</div>
-          <div class="kpi-lbl"><span data-zh>9 任务总榜纯代码上限（敲钉 97.7 / 搬球 98.5 / 开门 95.2 / Dactyl 魔方 92.3）</span><span data-en>Overall 9-Task Oracle NH-Score (Hammer 97.7 / Relocate 98.5 / Door 95.2)</span></div>
+          <div class="kpi-val blue">92.96 Dex</div>
+          <div class="kpi-lbl"><span data-zh>5 项真实 3D ShadowHand 纯代码 Oracle（ID 98.2 / 盲测 OOD 85.8，0.03 ms CPU）</span><span data-en>5-Task Real-3D ShadowHand Pure-Code Oracle (98.2 ID / 85.8 Blind OOD)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val terra">81.03 Cls</div>
-          <div class="kpi-lbl"><span data-zh>可验证原语库+无梯度调参赋能小模型在经典赛道抹平 84.4% 差距</span><span data-en>Verified Primitives + AutoTuner close 84.4% of Small-Model gap on Classic</span></div>
+          <div class="kpi-val green">91.76 All</div>
+          <div class="kpi-lbl"><span data-zh>9 任务总榜纯代码上限（抓球 98.5 / 敲钉 97.7 / 盘棋 97.8 / 开门 95.2 / Dactyl 92.3）</span><span data-en>Overall 9-Task Oracle NH-Score (Relocate 98.5 / Hammer 97.7 / Door 95.2)</span></div>
         </div>
       </div>
 
       <div class="btn-row">
-        <a class="btn btn-primary" href="posts/nanoheuristic-blog.html"><span data-zh>阅读完整双语实证长文 →</span><span data-en>Read Full Interactive Essay →</span></a>
-        <a class="btn btn-outline" href="demo.html"><span data-zh>进入灵巧手 &amp; Push-T 实时交互实验室</span><span data-en>Launch Dexterous Hand &amp; Push-T Lab</span></a>
+        <a class="btn btn-primary" href="demo.html"><span data-zh>进入影棚级 3D 灵巧手双机位实验室 →</span><span data-en>Launch Studio 3D ShadowHand Lab →</span></a>
+        <a class="btn btn-outline" href="posts/nanoheuristic-blog.html"><span data-zh>阅读完整双语实证长文</span><span data-en>Read Full Interactive Essay</span></a>
       </div>
     </section>
 
     <section class="cards">
       <div class="card">
-        <span class="tag">TRACK 01 · DEXTEROUS &amp; EMBODIED</span>
-        <h3><span data-zh>四大具身灵巧手操控基准</span><span data-en>4 Embodied &amp; Dexterous Benchmarks</span></h3>
-        <p><span data-zh>三指手内步态旋转、盲触觉刚度探测与微滑反射、非抓握接触式 Push-T、双臂动态接抛与倒角导纳插孔，纯 NumPy 毫秒级仿真。</span><span data-en>3-finger in-hand gaiting, blind tactile stiffness/slip reflex, non-prehensile Push-T, and bimanual compliant peg-in-hole in pure NumPy.</span></p>
+        <span class="tag">TRACK 01 · REAL 3D SHADOWHAND</span>
+        <h3><span data-zh>五大 20–30 DoF 真实 3D 灵巧手基准</span><span data-en>5 Real 20–30 DoF 3D Benchmarks</span></h3>
+        <p><span data-zh>Adroit 扭锁开门（28-DoF）、抓锤敲钉（26-DoF）、五指抓球搬运（30-DoF）、手内转笔（24-DoF）与 OpenAI Dactyl 92 通道触觉转魔方（20-DoF）。</span><span data-en>Adroit Door (28-DoF), Hammer (26-DoF), Relocate (30-DoF), Pen Twirl (24-DoF), and OpenAI Dactyl 92-Tactile Cube RotateZ (20-DoF).</span></p>
       </div>
       <div class="card">
-        <span class="tag">TRACK 02 · NANO BASELINE</span>
-        <h3><span data-zh>平均 14.4 行极简 Baseline 开放刷榜</span><span data-en>14.4-SLOC Baseline Built for Hacking</span></h3>
-        <p><span data-zh>所有任务均配 6~34 行一眼看懂的极简 Baseline 与单文件 `@register_task` 扩展机制，30 秒复制即可开始刷榜。</span><span data-en>6–34 line crystal-clear starter policies across all 8 tasks plus 1-file `@register_task` extensibility for community challenges.</span></p>
+        <span class="tag">TRACK 02 · EIGENGRASP HARNESS</span>
+        <h3><span data-zh>3D 原语库赋能 ~40 行代码追平前沿</span><span data-en>3D Eigengrasp Primitives + AutoTuner</span></h3>
+        <p><span data-zh>`nanoheuristic.primitives` 提炼五指肌腱协同、`0.4*q` 手臂静力平衡、3D 工具正运动学与 $S^2$ 测地误差，让 ~40 行策略在 3D 灵巧手斩获 88.07 NH。</span><span data-en>Verified tendon synergies, `0.4*q` arm equilibrium, 3D tool FK, and $S^2$ geodesic primitives lift 40-SLOC policies from 32.4 to 88.1 NH on 3D hands.</span></p>
       </div>
       <div class="card">
         <span class="tag">TRIBUTE · JIAYI WENG</span>
         <h3><span data-zh>致敬《Beating Neural Nets with Code》</span><span data-en>Standing on Jiayi Weng’s HL Paradigm</span></h3>
-        <p><span data-zh>延续 `@trinkle23897` 零神经网络、零梯度下降的纯代码范式，系统探索评估防作弊、奥卡姆简约性与小模型平权。</span><span data-en>Extending `@trinkle23897`’s zero-NN, zero-GD paradigm into rigorous blind-OOD evaluation, Occam parsimony, and small-model scaffolds.</span></p>
+        <p><span data-zh>延续 `@trinkle23897` 零神经网络、零梯度下降的纯代码范式，系统构建防作弊 `H-Eval`、奥卡姆简约性与双机位影棚级 3D 渲染器。</span><span data-en>Extending `@trinkle23897`’s zero-NN, zero-GD paradigm into blind-OOD `H-Eval`, Occam parsimony, and dual-camera studio 3D MuJoCo rendering.</span></p>
       </div>
     </section>
   </main>

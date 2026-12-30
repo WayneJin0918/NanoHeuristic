@@ -21,8 +21,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 28.579,
-      "id_latency_ms": 0.0074,
-      "ood_latency_ms": 0.0075,
+      "id_latency_ms": 0.0082,
+      "ood_latency_ms": 0.0077,
       "id_diagnostics": {
         "success_rate": 0.0,
         "mean_max_door_rad": 0.012,
@@ -90,7 +90,7 @@
       "parsimony_score": 100.0,
       "nh_score": 23.899,
       "id_latency_ms": 0.006,
-      "ood_latency_ms": 0.0059,
+      "ood_latency_ms": 0.006,
       "id_diagnostics": {
         "success_rate": 0.0,
         "lift_rate": 0.0,
@@ -155,8 +155,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 33.003,
-      "id_latency_ms": 0.0075,
-      "ood_latency_ms": 0.0074,
+      "id_latency_ms": 0.0076,
+      "ood_latency_ms": 0.0076,
       "id_diagnostics": {
         "success_rate": 0.0,
         "lift_rate": 0.0,
@@ -221,8 +221,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 40.67,
-      "id_latency_ms": 0.0063,
-      "ood_latency_ms": 0.0063,
+      "id_latency_ms": 0.0065,
+      "ood_latency_ms": 0.0065,
       "id_diagnostics": {
         "success_rate": 12.5,
         "drop_rate": 12.5,
@@ -287,8 +287,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 38.162,
-      "id_latency_ms": 0.0029,
-      "ood_latency_ms": 0.0029,
+      "id_latency_ms": 0.003,
+      "ood_latency_ms": 0.003,
       "id_diagnostics": {
         "success_rate": 0.0,
         "drop_rate": 0.0,
@@ -443,8 +443,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 52.774,
-      "id_latency_ms": 0.0289,
-      "ood_latency_ms": 0.038,
+      "id_latency_ms": 0.0319,
+      "ood_latency_ms": 0.027,
       "id_diagnostics": {
         "fit_time_sec": 0.001,
         "shape_acc": 65.56,
@@ -559,8 +559,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 20.0,
-      "id_latency_ms": 0.0121,
-      "ood_latency_ms": 0.0122,
+      "id_latency_ms": 0.0124,
+      "ood_latency_ms": 0.0224,
       "id_diagnostics": {
         "win_rate_as_P1_TB": 0.0,
         "win_rate_as_P2_LR": 0.0,
@@ -635,7 +635,7 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 28.187,
-      "id_latency_ms": 0.0029,
+      "id_latency_ms": 0.0028,
       "ood_latency_ms": 0.0031,
       "id_diagnostics": {
         "on_time_rate": 20.0,

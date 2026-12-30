@@ -10,64 +10,64 @@
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 31,
-        "ast_nodes": 349,
+        "sloc": 66,
+        "ast_nodes": 975,
         "max_literal_container": 5,
         "parsimony_score": 100.0
       },
-      "id_score": 9.429,
-      "ood_score": 9.245,
-      "gen_gap": 0.184,
+      "id_score": 90.731,
+      "ood_score": 81.52,
+      "gen_gap": 9.211,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 27.46,
-      "id_latency_ms": 0.0129,
-      "ood_latency_ms": 0.013,
+      "nh_score": 88.44,
+      "id_latency_ms": 0.0427,
+      "ood_latency_ms": 0.0424,
       "id_diagnostics": {
-        "success_rate": 0.0,
-        "mean_max_door_rad": 0.012,
-        "max_latch_rad": 0.039,
-        "min_handle_dist_m": 0.209,
+        "success_rate": 87.5,
+        "mean_max_door_rad": 1.51,
+        "max_latch_rad": 1.683,
+        "min_handle_dist_m": 0.019,
         "worst_3_scores": [
-          7.19,
-          7.2,
-          8.09
+          69.8,
+          93.15,
+          93.5
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 0.0,
-        "mean_max_door_rad": 0.012,
-        "max_latch_rad": 0.026,
-        "min_handle_dist_m": 0.204,
+        "success_rate": 50.0,
+        "mean_max_door_rad": 1.385,
+        "max_latch_rad": 1.73,
+        "min_handle_dist_m": 0.019,
         "worst_3_scores": [
-          7.06,
-          7.25,
-          7.62
+          63.99,
+          69.57,
+          69.76
         ]
       },
       "id_per_seed": [
-        8.568387111113294,
-        7.198365483828178,
-        7.1885539090464325,
-        9.621037981732991,
-        8.709521986018249,
-        9.386849292684682,
-        16.664716632951837,
-        8.09352954547643
+        93.5,
+        93.9,
+        94.2,
+        69.79605942216526,
+        93.7,
+        93.7,
+        93.9,
+        93.15
       ],
       "ood_per_seed": [
-        8.096648172780013,
-        17.725936071547324,
-        7.617162755706859,
-        8.676035962635906,
-        9.887719453644472,
-        8.223128074672513,
-        8.674302322893304,
-        7.251900856834266,
-        8.678375606027245,
-        10.014340215386499,
-        7.057439795415031,
-        9.037701489776712
+        72.17305848011027,
+        93.55,
+        63.99214614617362,
+        69.97132963310267,
+        93.65,
+        70.1624582677668,
+        69.57454608153186,
+        93.8,
+        93.6,
+        94.15,
+        93.85,
+        69.76390176542301
       ],
       "error": null
     },
@@ -78,62 +78,62 @@
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 29,
-        "ast_nodes": 370,
-        "max_literal_container": 5,
+        "sloc": 46,
+        "ast_nodes": 559,
+        "max_literal_container": 6,
         "parsimony_score": 100.0
       },
-      "id_score": 4.298,
-      "ood_score": 5.322,
-      "gen_gap": -1.025,
+      "id_score": 97.35,
+      "ood_score": 96.541,
+      "gen_gap": 0.809,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 23.899,
-      "id_latency_ms": 0.0076,
-      "ood_latency_ms": 0.0075,
+      "nh_score": 97.516,
+      "id_latency_ms": 0.0309,
+      "ood_latency_ms": 0.0303,
       "id_diagnostics": {
-        "success_rate": 0.0,
-        "lift_rate": 0.0,
-        "mean_nail_progress_pct": 0.0,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_nail_progress_pct": 100.0,
         "worst_3_scores": [
-          3.55,
-          3.64,
-          3.89
+          96.55,
+          96.55,
+          97.25
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 0.0,
-        "lift_rate": 0.0,
-        "mean_nail_progress_pct": 0.0,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_nail_progress_pct": 100.0,
         "worst_3_scores": [
-          4.45,
-          4.67,
-          5.01
+          96.36,
+          96.37,
+          96.37
         ]
       },
       "id_per_seed": [
-        3.897551118325109,
-        3.6374199523658675,
-        5.502629321386701,
-        5.171145152330074,
-        3.8888535256360757,
-        4.382515520140106,
-        3.5461862785056875,
-        4.356830500155067
+        96.54697206122762,
+        97.68,
+        96.5502150558508,
+        97.65316831168231,
+        97.24706098734252,
+        97.8,
+        97.64,
+        97.68
       ],
       "ood_per_seed": [
-        4.671882321701476,
-        4.446095929897576,
-        5.012339647408169,
-        5.445416913853478,
-        5.796051570996577,
-        5.653951545370411,
-        5.115265148318576,
-        5.674184404846041,
-        5.487812625746851,
-        5.700797473512848,
-        5.6300658882132435,
-        5.235984770670532
+        96.92391246491029,
+        96.77899052020115,
+        96.97316721640365,
+        96.42192923632626,
+        96.36876094647488,
+        96.4569568536453,
+        96.61946829166793,
+        96.41670210274029,
+        96.36655933447776,
+        96.42453179008893,
+        96.37695063454561,
+        96.36
       ],
       "error": null
     },
@@ -144,62 +144,62 @@
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 28,
-        "ast_nodes": 410,
+        "sloc": 43,
+        "ast_nodes": 623,
         "max_literal_container": 5,
         "parsimony_score": 100.0
       },
-      "id_score": 29.586,
-      "ood_score": 24.719,
-      "gen_gap": 4.867,
+      "id_score": 100.0,
+      "ood_score": 100.0,
+      "gen_gap": 0.0,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 41.478,
-      "id_latency_ms": 0.0174,
-      "ood_latency_ms": 0.0172,
+      "nh_score": 100.0,
+      "id_latency_ms": 0.0547,
+      "ood_latency_ms": 0.0536,
       "id_diagnostics": {
-        "success_rate": 0.0,
-        "lift_rate": 50.0,
-        "mean_min_goal_dist_m": 0.36,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_min_goal_dist_m": 0.005,
         "worst_3_scores": [
-          13.95,
-          17.67,
-          27.64
+          100.0,
+          100.0,
+          100.0
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 0.0,
-        "lift_rate": 16.7,
-        "mean_min_goal_dist_m": 0.329,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_min_goal_dist_m": 0.005,
         "worst_3_scores": [
-          18.0,
-          18.83,
-          19.51
+          100.0,
+          100.0,
+          100.0
         ]
       },
       "id_per_seed": [
-        34.54113365674597,
-        30.49860224859673,
-        38.55783198202714,
-        17.669504746709308,
-        36.65276024610587,
-        37.171258567775524,
-        13.949218907299489,
-        27.64474722198571
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
       ],
       "ood_per_seed": [
-        40.59342194074945,
-        20.85774078108082,
-        29.688599163962348,
-        21.183760188930354,
-        23.913502740175698,
-        24.622021006621438,
-        18.004304903880186,
-        36.093522182506625,
-        22.914851386064562,
-        18.82937947656453,
-        19.508740604863856,
-        20.415562021631427
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
       ],
       "error": null
     },
@@ -210,62 +210,62 @@
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 20,
-        "ast_nodes": 250,
+        "sloc": 19,
+        "ast_nodes": 189,
         "max_literal_container": 5,
         "parsimony_score": 100.0
       },
-      "id_score": 15.054,
-      "ood_score": 14.367,
-      "gen_gap": 0.687,
+      "id_score": 83.144,
+      "ood_score": 63.337,
+      "gen_gap": 19.806,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 31.734,
-      "id_latency_ms": 0.0853,
-      "ood_latency_ms": 0.0356,
+      "nh_score": 77.602,
+      "id_latency_ms": 0.0593,
+      "ood_latency_ms": 0.0592,
       "id_diagnostics": {
-        "success_rate": 12.5,
-        "drop_rate": 75.0,
-        "mean_best_cos_sim": 0.605,
+        "success_rate": 75.0,
+        "drop_rate": 0.0,
+        "mean_best_cos_sim": 0.972,
         "worst_3_scores": [
-          1.88,
-          7.21,
-          15.48
+          50.77,
+          55.79,
+          80.08
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 0.0,
-        "drop_rate": 66.7,
-        "mean_best_cos_sim": 0.629,
+        "success_rate": 50.0,
+        "drop_rate": 8.3,
+        "mean_best_cos_sim": 0.858,
         "worst_3_scores": [
-          2.97,
-          3.19,
-          7.66
+          7.65,
+          20.0,
+          31.92
         ]
       },
       "id_per_seed": [
-        15.47925134878823,
-        7.213162113438079,
-        16.29708149062668,
-        20.0,
-        17.441439189371522,
-        21.05264073755328,
-        1.8849135055792725,
-        21.060426631564116
+        98.14999210703573,
+        98.88612443898498,
+        99.44756987953238,
+        55.787519661791315,
+        98.84183382362161,
+        83.18586609027722,
+        50.77468096583569,
+        80.07511963869787
       ],
       "ood_per_seed": [
-        22.785663050321478,
-        2.9688553414437315,
-        20.0,
-        8.39366233701403,
-        3.1944688096056524,
-        10.610749570176223,
-        25.658182291425867,
-        14.519552670629642,
-        18.586722596461442,
-        7.658308548054094,
-        13.538940775089484,
-        24.48776746723251
+        83.07906464032568,
+        79.82920817777337,
+        96.89982947720466,
+        48.0936231509237,
+        20.001845054910987,
+        52.19867155972351,
+        99.59527675619702,
+        7.653533951562765,
+        42.63966678044339,
+        31.921042266775288,
+        98.1713042590457,
+        99.96227326462221
       ],
       "error": null
     },
@@ -276,62 +276,62 @@
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 25,
-        "ast_nodes": 409,
-        "max_literal_container": 4,
+        "sloc": 27,
+        "ast_nodes": 335,
+        "max_literal_container": 20,
         "parsimony_score": 100.0
       },
-      "id_score": 19.056,
-      "ood_score": 24.301,
-      "gen_gap": -5.244,
+      "id_score": 74.995,
+      "ood_score": 67.875,
+      "gen_gap": 7.12,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 37.605,
-      "id_latency_ms": 0.0209,
-      "ood_latency_ms": 0.0202,
+      "nh_score": 76.792,
+      "id_latency_ms": 0.0201,
+      "ood_latency_ms": 0.0211,
       "id_diagnostics": {
-        "success_rate": 0.0,
+        "success_rate": 25.0,
         "drop_rate": 0.0,
-        "mean_rot_progress_pct": 1.9,
+        "mean_rot_progress_pct": 89.0,
         "worst_3_scores": [
-          18.0,
-          18.0,
-          18.0
+          54.15,
+          63.31,
+          66.15
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 8.3,
+        "success_rate": 16.7,
         "drop_rate": 0.0,
-        "mean_rot_progress_pct": 7.4,
+        "mean_rot_progress_pct": 80.2,
         "worst_3_scores": [
-          18.0,
-          18.0,
-          18.0
+          24.4,
+          53.4,
+          58.79
         ]
       },
       "id_per_seed": [
-        18.0,
-        18.0,
-        18.463022973122953,
-        18.0,
-        18.352414142966957,
-        18.0,
-        18.0,
-        25.636329293578815
+        54.14657162856399,
+        98.8593321331017,
+        73.46366356384257,
+        72.1205104085133,
+        73.43951920592497,
+        63.31196843064936,
+        98.46929852717568,
+        66.15067173304124
       ],
       "ood_per_seed": [
-        92.4210133373524,
-        18.0,
-        18.0,
-        18.0,
-        18.0,
-        18.0,
-        18.0,
-        19.18633202606873,
-        18.0,
-        18.0,
-        18.0,
-        18.0
+        100.0,
+        72.85508622717163,
+        91.26292856632773,
+        68.02179720502478,
+        73.64263060430144,
+        61.235713913819744,
+        73.23449442498722,
+        72.66416191868103,
+        24.398955989141385,
+        64.99775731678012,
+        53.39718839310601,
+        58.79344445591736
       ],
       "error": null
     },
@@ -353,8 +353,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 80.994,
-      "id_latency_ms": 0.0067,
-      "ood_latency_ms": 0.0096,
+      "id_latency_ms": 0.0069,
+      "ood_latency_ms": 0.0069,
       "id_diagnostics": {
         "oob_rate": 0.0,
         "swingup_fail_rate": 0.0,
@@ -440,13 +440,13 @@
       "id_score": 96.667,
       "ood_score": 58.958,
       "gen_gap": 37.708,
-      "speed_score": 93.44,
+      "speed_score": 95.98,
       "parsimony_score": 100.0,
-      "nh_score": 79.708,
-      "id_latency_ms": 0.8926,
-      "ood_latency_ms": 0.9124,
+      "nh_score": 79.963,
+      "id_latency_ms": 0.8854,
+      "ood_latency_ms": 0.867,
       "id_diagnostics": {
-        "fit_time_sec": 0.66,
+        "fit_time_sec": 0.663,
         "shape_acc": 97.78,
         "texture_acc": 98.61,
         "top_confusions": [
@@ -487,7 +487,7 @@
         ]
       },
       "ood_diagnostics": {
-        "fit_time_sec": 0.658,
+        "fit_time_sec": 0.65,
         "shape_acc": 77.08,
         "texture_acc": 73.75,
         "top_confusions": [
@@ -556,11 +556,11 @@
       "id_score": 100.0,
       "ood_score": 85.0,
       "gen_gap": 15.0,
-      "speed_score": 79.87,
+      "speed_score": 80.09,
       "parsimony_score": 100.0,
-      "nh_score": 91.237,
-      "id_latency_ms": 8.4206,
-      "ood_latency_ms": 7.5199,
+      "nh_score": 91.259,
+      "id_latency_ms": 8.5575,
+      "ood_latency_ms": 7.4854,
       "id_diagnostics": {
         "win_rate_as_P1_TB": 100.0,
         "win_rate_as_P2_LR": 100.0,
@@ -635,8 +635,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 72.196,
-      "id_latency_ms": 0.5184,
-      "ood_latency_ms": 1.1056,
+      "id_latency_ms": 0.5112,
+      "ood_latency_ms": 1.1039,
       "id_diagnostics": {
         "on_time_rate": 81.2,
         "late_rate": 6.2,
@@ -696,25 +696,25 @@
   },
   "track_summaries": {
     "dex": {
-      "mean_id": 15.485,
-      "mean_ood": 15.591,
-      "mean_nh": 32.435,
-      "mean_gen_gap": -0.106,
-      "mean_sloc": 26.6
+      "mean_id": 89.244,
+      "mean_ood": 81.855,
+      "mean_nh": 88.07,
+      "mean_gen_gap": 7.389,
+      "mean_sloc": 40.2
     },
     "classic": {
       "mean_id": 91.257,
       "mean_ood": 66.136,
-      "mean_nh": 81.034,
+      "mean_nh": 81.103,
       "mean_gen_gap": 25.12,
       "mean_sloc": 40.8
     }
   },
   "summary": {
-    "mean_id": 49.161,
-    "mean_ood": 38.055,
-    "mean_nh": 54.035,
-    "mean_gen_gap": 11.106,
-    "mean_sloc": 32.9
+    "mean_id": 90.138,
+    "mean_ood": 74.869,
+    "mean_nh": 84.974,
+    "mean_gen_gap": 15.27,
+    "mean_sloc": 40.4
   }
 }

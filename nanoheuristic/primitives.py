@@ -286,8 +286,56 @@ def grid_bfs_distances(
 
 
 # ---------------------------------------------------------------------------
-# 5. Embodied & Dexterous Manipulation Primitives
+# 5. 3D ShadowHand Anthropomorphic Dexterous Primitives (Eigengrasp Synergies)
 # ---------------------------------------------------------------------------
+
+_SH_FLEX_REL = [1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16]
+_SH_ABD_REL = [0, 4, 8, 13]
+
+_PEN_SYNERGY_K = np.array([
+    [-0.461, -0.094, -0.154, +0.200, -0.054, -0.069, +0.040, +0.019, -0.466, -0.016, +0.034, -0.004, -0.145, -0.372],
+    [-0.330, -0.407, +0.485, +0.229, +0.372, +0.620, +0.105, -0.131, -0.081, +0.161, -0.086, +0.284, +0.126, +0.233],
+    [+0.337, -0.346, +0.461, +0.195, +0.022, -0.132, -0.154, -0.097, -0.142, -0.294, +0.131, +0.000, -0.134, -0.082],
+    [+0.002, -0.016, +0.239, +0.213, -0.120, -0.077, +0.087, -0.119, +0.046, +0.133, -0.090, +0.069, +0.224, +0.123],
+    [-0.057, -0.069, +0.147, +0.391, +0.035, +0.119, +0.167, +0.133, -0.083, +0.061, +0.127, +0.046, -0.140, +0.204],
+    [+0.267, -0.368, -0.093, +0.070, +0.016, -0.003, -0.069, -0.346, +0.258, +0.427, +0.218, +0.224, -0.058, +0.316],
+    [+0.340, -0.205, +0.060, +0.170, +0.353, +0.129, +0.030, +0.346, -0.056, -0.203, +0.301, -0.840, +0.102, +0.104],
+    [-0.774, -0.065, -0.131, -0.045, -0.085, +0.003, +0.275, +0.020, +0.095, +0.456, -0.019, -0.146, -0.006, +0.206],
+    [-0.040, -0.097, -0.337, -0.218, -0.275, +0.153, +0.050, -0.212, -0.146, +0.735, +0.198, +0.463, +0.255, +0.034],
+    [-0.316, +0.151, -0.249, +0.077, +0.045, -0.276, -0.017, -0.160, +0.504, +0.163, +0.407, -0.606, -0.002, -0.564],
+    [+0.146, -0.297, -0.031, -0.438, +0.074, +0.424, +0.148, +0.206, +0.245, +0.092, +0.307, +0.111, -0.113, +0.247],
+    [+0.237, +0.274, +0.196, +0.368, +0.072, -0.065, -0.261, +0.066, -0.062, -0.064, -0.295, -0.073, +0.063, -0.065],
+], dtype=np.float64)
+
+_DACTYL_P_CCW = np.array([
+    [+1.202, +0.006, +0.086, +0.566, +0.622, +0.376],
+    [+0.792, -0.022, +0.117, +0.246, +0.103, -0.176],
+    [-1.293, -0.312, -0.137, +0.059, +0.029, +0.325],
+    [+0.785, -0.184, -0.404, +0.147, +0.292, +0.446],
+    [+0.277, +0.854, +0.468, -0.016, -0.768, -0.307],
+    [+0.835, -0.030, +0.803, -0.220, +0.225, +0.352],
+    [+0.911, +0.540, +0.387, +0.097, -0.125, +0.756],
+    [+1.399, -0.321, -0.341, +0.326, -0.214, -0.039],
+    [-0.139, -1.247, +0.029, -1.013, -0.189, -0.721],
+    [+0.185, +0.031, -0.623, +0.767, +0.762, +0.199],
+    [-0.637, -0.240, +0.274, -0.027, -0.069, +0.018],
+    [+0.231, -0.235, -0.602, +0.043, -0.132, -0.435],
+], dtype=np.float64)
+
+_DACTYL_P_CW = np.array([
+    [+0.933, -0.064, +0.467, +0.513, +1.439, +0.302],
+    [-0.712, -0.251, +0.429, -0.564, +0.869, +0.724],
+    [+0.817, -0.629, -0.320, -0.386, +0.508, +0.608],
+    [-0.178, +0.079, +0.177, -0.071, +0.868, -0.746],
+    [-0.676, +0.645, +0.353, -0.028, +0.578, +0.213],
+    [-0.761, +0.091, -0.341, +0.292, +0.803, +0.711],
+    [-0.311, -0.100, -0.523, +0.898, +1.161, -0.003],
+    [-0.881, -0.269, -0.174, -0.261, +0.136, -0.442],
+    [+0.050, +0.458, +0.626, +1.264, -0.481, -0.287],
+    [+1.091, -0.435, +0.350, +0.078, -0.095, +0.180],
+    [+0.033, +0.318, +0.493, -0.400, -0.278, +0.062],
+    [+0.590, +0.113, +0.381, +0.689, -0.190, +0.436],
+], dtype=np.float64)
 
 
 def wrap_angle(a: float) -> float:
@@ -295,91 +343,160 @@ def wrap_angle(a: float) -> float:
     return (a + math.pi) % (2.0 * math.pi) - math.pi
 
 
-def finger_gait_step(
-    q: np.ndarray,
-    angle_err: float,
-    omega: float,
-    slip: float,
-    step: int,
-    cycle_steps: int = 18,
-    drive_speed: float = 0.46,
-    base_grip: float = 0.45,
-    slip_gain: float = 2.8,
-    kp_hold: float = 2.2,
-    kd_hold: float = 0.22,
+def adroit_act_norm(u: float, center: float, half_range: float) -> float:
+    """Map Adroit actuator bias target `u` (where static arm equilibrium is `0.4 * q`) into [-1, 1]."""
+    return float(np.clip((u - center) / half_range, -1.0, 1.0))
+
+
+def adroit_wrist_cmd(wr1_rad: float, wr0_rad: float) -> tuple[float, float]:
+    """Normalized `[-1, 1]` commands for ShadowHand wrist yaw `WRJ1` and pitch `WRJ0`."""
+    return adroit_act_norm(wr1_rad, -0.175, 0.35), adroit_act_norm(wr0_rad, -0.09, 0.70)
+
+
+def adroit_forearm_tz_est(palm_y: float, rx: float, ry: float) -> float:
+    """Kinematic estimate of Adroit `ARTz` slide joint from `palm_pos[1]` and `(ARRx, ARRy)`."""
+    return palm_y - (0.50 * math.cos(rx) * math.cos(ry) - 0.05 * math.sin(rx) - 0.70)
+
+
+def adroit_door_arm_servo(
+    rx: float, ry: float, rz: float, tz_est: float,
+    err: np.ndarray, int_err: np.ndarray, v_palm: np.ndarray,
+    rz_des: float, wr1_des: float, wr0_des: float,
+    kp_y: float = 2.3, kp_x: float = 3.6, kp_z: float = 2.1,
+    ki: float = 1.1, kd: float = 0.08, gain_scale: float = 1.0, push_mode: bool = False,
 ) -> np.ndarray:
-    """3-phase cyclic finger gaiting: 2 fingers drive at +v for 2/3 cycle while 1 lifts & resets at -2v for 1/3 cycle."""
-    if abs(angle_err) < 0.14:
-        v_hold = float(np.clip(kp_hold * angle_err - kd_hold * omega, -0.8, 0.8))
-        grip = float(np.clip(base_grip + slip_gain * slip, 0.0, 1.0))
-        return np.array([v_hold, grip, v_hold, grip, v_hold, grip], dtype=np.float64)
-
-    direction = 1.0 if angle_err >= 0.0 else -1.0
-    third = max(3, cycle_steps // 3)
-    phase = step % (3 * third)
-    reset_finger = phase // third  # 0, 1, or 2 each gets `third` steps to reset
-
-    v_drive = direction * min(drive_speed, max(0.18, 0.6 * abs(angle_err)))
-    grip = float(np.clip(base_grip + slip_gain * slip, 0.15, 1.0))
-    act = np.zeros(6, dtype=np.float64)
-    for i in range(3):
-        if i == reset_finger:
-            # Swing back toward -0.34 * direction while lifted off surface
-            target_q = -0.34 * direction
-            act[2 * i] = float(np.clip(3.5 * (target_q - q[i]), -1.0, 1.0))
-            act[2 * i + 1] = -1.0
-        else:
-            # If near mechanical stop, pause forward push rather than pinning
-            act[2 * i] = 0.0 if (direction * q[i] >= 0.42) else v_drive
-            act[2 * i + 1] = min(1.0, grip + 0.25)
-    return act
+    """6-DoF Adroit Door arm+wrist PID impedance command (`ARTz, ARRx, ARRy, ARRz, WRJ1, WRJ0`)."""
+    u_tz = 0.4 * tz_est + gain_scale * kp_y * float(err[1]) + ki * float(int_err[1]) - kd * float(v_palm[1])
+    u_rx = 0.4 * rx - gain_scale * kp_z * float(err[2]) - ki * float(int_err[2]) + (kd + 0.02) * float(v_palm[2])
+    u_ry = 0.4 * ry - gain_scale * kp_x * float(err[0]) - ki * float(int_err[0]) + (kd + 0.02) * float(v_palm[0])
+    if push_mode:
+        u_ry = min(u_ry, -0.75)
+    wr1, wr0 = adroit_wrist_cmd(wr1_des, wr0_des)
+    return np.array([
+        adroit_act_norm(u_tz, 0.10, 0.40),
+        adroit_act_norm(u_rx, 0.0, 0.75),
+        adroit_act_norm(u_ry, 0.0, 0.75),
+        adroit_act_norm(0.4 * rz + 0.6 * (rz_des - rz), 0.50, 1.50),
+        wr1, wr0,
+    ], dtype=np.float64)
 
 
-def pusht_orbit_velocity(
-    px: float, py: float, bx: float, by: float, bth: float, gx: float, gy: float, gth: float,
-    push_back: float = 0.22, rot_lever: float = 0.11, safe_r: float = 0.26, push_gain: float = 3.0,
+def adroit_relocate_arm_servo(
+    q6: np.ndarray, err: np.ndarray, int_err: np.ndarray, vel: np.ndarray, carry: bool,
+    kp_xy: float = 2.2, kp_z: float = 2.4, kp_rx: float = 2.0,
+    ki: float = 1.6, kd: float = 0.10, wr0_hold: float = 0.25,
 ) -> np.ndarray:
-    """Non-prehensile Push-T primitive: orbit around block to staging pose, then push THROUGH block."""
-    dx_g, dy_g = gx - bx, gy - by
-    dist_g = math.hypot(dx_g, dy_g)
-    ang_err = wrap_angle(gth - bth)
+    """8-DoF Adroit Relocate arm+wrist PID impedance command with redundant-Z null-space trim."""
+    tx, ty, tz, rx, ry, rz = (float(v) for v in q6)
+    u_tx = 0.4 * tx - kp_xy * float(err[0]) - ki * float(int_err[0]) + kd * float(vel[0])
+    u_tz = 0.4 * tz + kp_xy * float(err[1]) + ki * float(int_err[1]) - kd * float(vel[1])
+    ty_ns = (0.25 * (0.20 - ty) + 0.08) if carry else 0.0
+    u_ty = 0.4 * ty + kp_z * float(err[2]) + ki * float(int_err[2]) - kd * float(vel[2]) + ty_ns
+    rx_bias, rx_k = (0.0, 0.45) if carry else (0.18, 0.15)
+    u_rx = 0.4 * rx - kp_rx * float(err[2]) - 0.8 * ki * float(int_err[2]) + kd * float(vel[2]) + rx_k * (rx_bias - rx)
+    u_ry = -(1.4 * float(err[0]) if abs(tx) > 0.18 else 0.0)
+    wr0_des = float(np.clip(-rx + (wr0_hold if carry else -0.15), -0.75, 0.55))
+    _, wr0 = adroit_wrist_cmd(0.0, wr0_des)
+    return np.array([
+        adroit_act_norm(u_tx, 0.0, 0.25),
+        adroit_act_norm(u_ty, 0.10, 0.10),
+        adroit_act_norm(u_tz, 0.10, 0.40),
+        adroit_act_norm(u_rx, 0.0, 0.75),
+        adroit_act_norm(u_ry, 0.0, 0.75),
+        adroit_act_norm(-0.1 * rz, 0.0, 0.75),
+        0.5, wr0,
+    ], dtype=np.float64)
 
-    # Pure in-place crossbar spin if position is already close but angle is off
-    if dist_g < 0.035 and abs(ang_err) > 0.10:
-        ct, st = math.cos(bth), math.sin(bth)
-        # Push right crossbar wing (+0.12, +0.11) forward/backward to spin T-block
-        wx, wy = bx + (0.12 * ct - 0.11 * st), by + (0.12 * st + 0.11 * ct)
-        sign = 1.0 if ang_err > 0 else -1.0
-        # Tangential push direction around block center
-        rx, ry = wx - bx, wy - by
-        rn = math.hypot(rx, ry) + 1e-6
-        tx_dir, ty_dir = -sign * ry / rn, sign * rx / rn
-        stage_x, stage_y = wx - 0.11 * tx_dir, wy - 0.11 * ty_dir
-        if math.hypot(px - stage_x, py - stage_y) < 0.08:
-            return np.clip(np.array([push_gain * (wx + 0.06 * tx_dir - px), push_gain * (wy + 0.06 * ty_dir - py)]), -1.0, 1.0)
-        return np.clip(np.array([3.0 * (stage_x - px), 3.0 * (stage_y - py)]), -1.0, 1.0)
 
-    ux, uy = dx_g / (dist_g + 1e-6), dy_g / (dist_g + 1e-6)
-    lat = float(np.clip(rot_lever * ang_err * 1.4, -0.13, 0.13))
-    sx = bx - push_back * ux + uy * lat
-    sy = by - push_back * uy - ux * lat
+def shadowhand_tendon_synergy(close: bool, spread: float = 0.0) -> np.ndarray:
+    """22-DoF ShadowHand eigengrasp synergy (`FF[4], MF[4], RF[4], LF[5], TH[5]`)."""
+    f = np.zeros(22, dtype=np.float64)
+    if not close:
+        f[_SH_FLEX_REL] = -1.0
+        if spread != 0.0:
+            f[_SH_ABD_REL] = (-spread, -0.35 * spread, 0.35 * spread, spread)
+        f[17:22] = (-0.25, -1.0, 0.0, 0.0, 1.0)
+    else:
+        f[_SH_FLEX_REL] = 1.0
+        if spread != 0.0:
+            f[_SH_ABD_REL] = (spread, 0.35 * spread, -0.35 * spread, -spread)
+        f[17:22] = (0.6, 1.0, 0.5, 0.8, -1.0)
+    return f
 
-    rel_px, rel_py = px - bx, py - by
-    r_now = math.hypot(rel_px, rel_py) + 1e-6
-    dot_behind = (rel_px * (-ux) + rel_py * (-uy)) / r_now
 
-    # Orbit safely around T-block when fingertip is on the wrong side
-    if dot_behind < 0.45:
-        cross = rel_px * (sy - by) - rel_py * (sx - bx)
-        sign = 1.0 if cross >= 0.0 else -1.0
-        tang_x, tang_y = -sign * rel_py / r_now, sign * rel_px / r_now
-        rad_corr = 2.5 * (safe_r - r_now)
-        vx = tang_x * 0.92 + (rel_px / r_now) * rad_corr
-        vy = tang_y * 0.92 + (rel_py / r_now) * rad_corr
-        return np.clip(np.array([vx, vy], dtype=np.float64), -1.0, 1.0)
+def euler_rigid_offset(pos: np.ndarray, euler_xyz: np.ndarray, local_offset: tuple[float, float, float]) -> np.ndarray:
+    """3D forward kinematics `pos + R_x(ex) R_y(ey) R_z(ez) @ local_offset` for rigid tools."""
+    cx, sx = math.cos(float(euler_xyz[0])), math.sin(float(euler_xyz[0]))
+    cy, sy = math.cos(float(euler_xyz[1])), math.sin(float(euler_xyz[1]))
+    cz, sz = math.cos(float(euler_xyz[2])), math.sin(float(euler_xyz[2]))
+    lx, ly, lz = local_offset
+    x1, y1 = cz * lx - sz * ly, sz * lx + cz * ly
+    x2, z2 = cy * x1 + sy * lz, -sy * x1 + cy * lz
+    return np.array([
+        float(pos[0]) + x2,
+        float(pos[1]) + cx * y1 - sx * z2,
+        float(pos[2]) + sx * y1 + cx * z2,
+    ], dtype=np.float64)
 
-    # Aligned behind block: drive INTO contact point `(bx + uy*lat, by - ux*lat)` toward goal!
-    cx, cy = bx - 0.04 * ux + uy * lat, by - 0.04 * uy - ux * lat
-    if math.hypot(px - sx, py - sy) > 0.14 and r_now > push_back:
-        return np.clip(np.array([3.2 * (sx - px), 3.2 * (sy - py)]), -1.0, 1.0)
-    return np.clip(np.array([push_gain * (cx - px + 0.18 * ux), push_gain * (cy - py + 0.18 * uy)]), -1.0, 1.0)
+
+def s2_geodesic_error(cur_u: np.ndarray, des_u: np.ndarray) -> tuple[float, np.ndarray]:
+    """Riemannian S^2 alignment `(cos_sim, geodesic_axis_angle_vec)` between two 3D unit vectors."""
+    dot = float(np.clip(np.dot(cur_u, des_u), -1.0, 1.0))
+    cr = np.cross(cur_u, des_u)
+    cn = float(np.linalg.norm(cr))
+    geo = (math.acos(dot) / cn) * cr if cn > 1e-5 else np.zeros(3, dtype=np.float64)
+    return dot, geo
+
+
+def adroit_pen_synergy_project(
+    dot: float, geo: np.ndarray, err: np.ndarray, ang_vel: np.ndarray, pos_err: np.ndarray,
+    drop_boost: float = 0.0, drop_curl: float = 0.55,
+) -> np.ndarray:
+    """Project 3D S^2 geodesic + cradle errors onto 24-DoF ShadowHand tripod-twirl synergies."""
+    feat = np.array([
+        1.0, 1.0 - dot, geo[0], geo[1], geo[2], err[0], err[1], err[2],
+        ang_vel[0], ang_vel[1], ang_vel[2], pos_err[0], pos_err[1], pos_err[2],
+    ], dtype=np.float64)
+    s = _PEN_SYNERGY_K @ feat
+    if drop_boost > 0.0:
+        s[1] += drop_boost
+        s[2:7] += drop_curl * min(1.0, drop_boost)
+    a = np.zeros(24, dtype=np.float64)
+    a[0], a[1] = s[0], s[1]
+    a[2], a[3], a[4], a[5] = s[7], s[2], 0.8 * s[2], 0.4 * s[2]
+    a[6], a[7], a[8], a[9] = 0.5 * s[7], s[3], 0.8 * s[3], 0.4 * s[3]
+    a[10], a[11], a[12], a[13] = -0.5 * s[7], s[4], 0.8 * s[4], 0.4 * s[4]
+    a[14], a[15], a[16], a[17], a[18] = s[5], -s[7], s[6], 0.8 * s[6], 0.4 * s[6]
+    a[19], a[20], a[21], a[22], a[23] = s[8], s[9], s[10], s[11], s[11]
+    return np.clip(a, -1.0, 1.0)
+
+
+def quat_z_tilt_error(q_ach: np.ndarray, q_des: np.ndarray) -> tuple[float, float]:
+    """Signed Z-axis yaw error and XY tilt angle from `(achieved_quat, desired_quat)` in `[w, x, y, z]`."""
+    w1, x1, y1, z1 = (float(v) for v in q_des)
+    w2, x2, y2, z2 = float(q_ach[0]), -float(q_ach[1]), -float(q_ach[2]), -float(q_ach[3])
+    ew = w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2
+    ex = w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2
+    ey = w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2
+    ez = w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2
+    if ew < 0.0:
+        ew, ex, ey, ez = -ew, -ex, -ey, -ez
+    return 2.0 * math.atan2(ez, ew), 2.0 * math.asin(min(1.0, math.hypot(ex, ey)))
+
+
+def dactyl_palm_gait_project(
+    go_ccw: bool, cube_yaw: float, phase_rad: float, x_err: float, wr0_cmd: float, slip_add: float = 0.0,
+) -> np.ndarray:
+    """20-DoF OpenAI Dactyl 4-pole (`4*theta`) cyclic quadrature palm-finger gait projection."""
+    feat = np.array([
+        1.0, math.cos(4.0 * cube_yaw), math.sin(4.0 * cube_yaw),
+        math.cos(phase_rad), math.sin(phase_rad), max(-1.5, min(1.5, x_err)),
+    ], dtype=np.float64)
+    s = (_DACTYL_P_CCW if go_ccw else _DACTYL_P_CW) @ feat
+    s[2:8] += slip_add
+    wr0 = max(-0.75, min(0.30, wr0_cmd + 0.35 * float(s[0])))
+    a = np.array([
+        0.0, wr0, s[1], s[2], s[2], s[3], s[4], s[4], 0.5 * s[3], s[5], s[5],
+        s[6], 0.5 * s[6], s[7], 0.85 * s[7], s[8], s[9], -0.5 * s[10], s[10], s[11],
+    ], dtype=np.float64)
+    return np.clip(a, -1.0, 1.0)

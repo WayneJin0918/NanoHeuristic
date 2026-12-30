@@ -1,25 +1,24 @@
-"""Small-Model Harness (~24 SLOC, tripod cradle + cross-product wrist/thumb roll + AutoTuner) for adroit_pen."""
+"""Small-Model Harness (~28 SLOC, verified S^2 geodesic + tripod synergy primitives + AutoTuner) for adroit_pen."""
 
 import numpy as np
 
+from nanoheuristic.primitives import adroit_pen_synergy_project, s2_geodesic_error
+
 PARAMS = {
-    "cradle": -0.11999999999999998,
-    "kw_pitch": 2.16,
-    "kw_yaw": 0.8287500000000001,
-    "k_roll": 1.009125,
-    "kd": 0.06999999999999999
+    "k_geo": 1.0,
+    "k_w": 0.216,
+    "k_pe": 19.575,
+    "drop_z": 0.184,
+    "drop_boost": 24.0
 }
 
 
 class Policy:
     def act(self, obs: np.ndarray, step: int) -> np.ndarray:
-        ang_vel, cur_o, des_o = obs[30:33], obs[33:36], obs[36:39]
-        rot_ax = np.cross(cur_o, des_o)
-        a = np.full(24, PARAMS["cradle"], dtype=np.float64)
-        a[0] = PARAMS["kw_yaw"] * rot_ax[2] - PARAMS["kd"] * ang_vel[2]
-        a[1] = PARAMS["kw_pitch"] * rot_ax[0] - PARAMS["kd"] * ang_vel[0] + (0.25 if obs[26] < 0.16 else 0.0)
-        # Differential finger abduction & thumb rolling
-        for idx in (2, 6, 10, 15):
-            a[idx] = PARAMS["k_roll"] * rot_ax[2]
-        a[19:24] = [0.35 + PARAMS["k_roll"] * rot_ax[1], 0.35, 0.0, -0.1, -0.35]
-        return np.clip(a, -1.0, 1.0)
+        p = PARAMS
+        ori, des = obs[33:36], obs[36:39]
+        dot, geo = s2_geodesic_error(ori, des)
+        w = np.clip(obs[30:33] * p["k_w"], -1.5, 1.5)
+        pe = np.clip(obs[39:42] * p["k_pe"], -1.5, 1.5)
+        boost = max(0.0, (p["drop_z"] - float(obs[26])) * p["drop_boost"])
+        return adroit_pen_synergy_project(dot, p["k_geo"] * geo, des - ori, w, pe, drop_boost=boost)
