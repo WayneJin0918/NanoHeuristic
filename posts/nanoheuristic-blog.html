@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NanoHeuristic Research Essay — Dexterous Manipulation, H-Eval &amp; Small Models</title>
+  <title>NanoHeuristic Research Essay — Real 3D ShadowHand Manipulation &amp; H-Eval</title>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -17,7 +17,6 @@
     a { color:var(--accent); text-decoration:none; }
     a:hover { text-decoration:underline; }
     [data-en]{display:none;} html[data-lang="en"] [data-zh]{display:none;} html[data-lang="en"] [data-en]{display:revert;}
-
     .site-bar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.93); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule); }
     .site-bar-inner { max-width:940px; margin:0 auto; min-height:58px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
     .brand { font-size:17px; font-weight:800; color:var(--ink); }
@@ -25,34 +24,25 @@
     .nav { display:flex; align-items:center; gap:18px; font-size:14px; }
     .nav a { color:var(--ink-2); font-weight:500; }
     .lang-btn { border:1px solid #D6DAE0; background:#fff; border-radius:6px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer; }
-
-    article { max-width:840px; margin:0 auto; padding:44px 24px 96px; }
+    article { max-width:860px; margin:0 auto; padding:44px 24px 96px; }
     .meta { font-family:var(--font-mono); font-size:12px; color:var(--ink-3); margin-bottom:10px; }
     h1 { font-size:clamp(28px,4vw,40px); line-height:1.18; letter-spacing:-0.025em; margin:0 0 16px; }
-    h2 { font-size:23px; margin:42px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--rule); letter-spacing:-0.015em; }
-    h3 { font-size:18px; margin:24px 0 8px; }
+    h2 { font-size:23px; margin:42px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--rule); }
     p { margin:0 0 16px; color:var(--ink-2); }
     strong { color:var(--ink); }
     code { font-family:var(--font-mono); font-size:0.88em; background:#F3F5F8; padding:2px 6px; border-radius:4px; color:var(--ink); }
-    pre { background:#0F172A; color:#E2E8F0; padding:16px; border-radius:10px; overflow-x:auto; font-family:var(--font-mono); font-size:12.5px; line-height:1.55; }
-
+    pre { background:#0F172A; color:#E2E8F0; padding:16px; border-radius:10px; overflow-x:auto; font-family:var(--font-mono); font-size:12.5px; }
     .callout { border-left:4px solid var(--accent); background:#F5F9FF; padding:16px 20px; border-radius:0 10px 10px 0; margin:22px 0; }
     .callout.tribute { border-left-color:var(--teal); background:#F0FDFA; }
-    .callout.warn { border-left-color:var(--terra); background:#FFF8F5; }
-    .callout.ok { border-left-color:var(--green); background:#F3FBF6; }
-
     .chart-box { border:1px solid var(--rule); border-radius:14px; padding:20px 22px; background:var(--subtle); margin:24px 0; }
     .chart-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
-    .chart-title { font-weight:700; font-size:15px; color:var(--ink); }
     .pill-group { display:flex; flex-wrap:wrap; gap:6px; }
     .pill { border:1px solid #D6DAE0; background:#fff; border-radius:999px; padding:4px 11px; font-size:12px; font-weight:600; cursor:pointer; color:var(--ink-2); }
     .pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-
     table { width:100%; border-collapse:collapse; margin:22px 0; font-size:13.5px; font-variant-numeric:tabular-nums; }
     th, td { padding:9px 10px; border-bottom:1px solid var(--rule); text-align:left; }
     th { background:var(--subtle); font-weight:700; color:var(--ink); }
     td.num, th.num { text-align:right; font-family:var(--font-mono); }
-    tr.highlight { background:#F2FBF5; font-weight:600; }
     tr.oracle { background:#F2F7FF; font-weight:700; }
   </style>
 </head>
@@ -62,231 +52,147 @@
       <a class="brand" href="../index.html">Nano<span>Heuristic</span></a>
       <nav class="nav">
         <a href="../index.html"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="../demo.html"><span data-zh>灵巧手交互 Demo</span><span data-en>Dexterous Demo</span></a>
+        <a href="../demo.html"><span data-zh>3D 灵巧手视频实验室</span><span data-en>3D ShadowHand Lab</span></a>
         <button class="lang-btn" id="langBtn">EN / 中</button>
       </nav>
     </div>
   </header>
 
   <article>
-    <div class="meta">NANOHEURISTIC RESEARCH ESSAY · 2026-12-30 · 8 TASKS (4 DEXTEROUS + 4 CLASSIC)</div>
+    <div class="meta">NANOHEURISTIC v0.3 · 2026-12-30 · 5 REAL-3D MUJOCO SHADOWHAND + 4 CLASSIC TASKS</div>
     <h1>
-      <span data-zh>NanoHeuristic：从 14 行极简基线到具身灵巧手操控——启发式学习的评估、优化与小模型平权</span>
-      <span data-en>NanoHeuristic: From a 14-Line Baseline to Dexterous Manipulation — Evaluating, Optimizing &amp; Democratizing Heuristic Learning</span>
+      <span data-zh>NanoHeuristic：约 100 行纯代码打通 20–30 自由度真实 3D MuJoCo 拟人灵巧手（Adroit &amp; OpenAI Dactyl）</span>
+      <span data-en>NanoHeuristic: Solving 20–30 DoF Real-3D MuJoCo ShadowHand Manipulation with ~100 Lines of Pure Code</span>
     </h1>
 
     <div class="callout tribute">
       <strong><span data-zh>致敬 Jiayi Weng (@trinkle23897) 与《Beating Neural Nets with Code》</span><span data-en>Tribute to Jiayi Weng (@trinkle23897) &amp; “Beating Neural Nets with Code”</span></strong>
       <p style="margin:8px 0 0;">
-        <span data-zh>本研究直接受 <strong>Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>)</strong> 的里程碑论文式博客 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a>（2026.12.24）及其开源仓库 <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank"><code>Trinkle23897/beating-neural-nets</code></a> 启发。Jiayi Weng 用极具冲击力的实验证明：零神经网络、零梯度下降的纯代码在 ImageNet-1K（<code>66.0%</code> vs AlexNet <code>56.5%</code>）、CIFAR-100（<code>72.07%</code> / <code>79.66%</code>）、Atari Montezuma（<code>413,929</code> 分）、MuJoCo（7/11 胜深度 RL）与 19×19 围棋（2,000 行 C++ 胜 Pachi 500 <code>75.0%</code>）上均可正面击败经典神经网络。“Code was the first form of artificial intelligence. I think it’ll be the last, too.”</span>
-        <span data-en>This project is built in direct tribute to <strong>Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>)</strong>, author of <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">“Beating Neural Nets with Code”</a> (Dec 24, 2026) and <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank"><code>Trinkle23897/beating-neural-nets</code></a>, who proved that pure-code policies (zero neural nets, zero gradient descent) beat AlexNet on ImageNet-1K (<code>66.0%</code> in 237 lines), ResNet-20 on CIFAR-100 (<code>72.07%</code> in 1.62 MB), Deep RL on Atari/MuJoCo, and Pachi 500 at 19×19 Go (<code>75.0%</code> in 2,000 lines of C++).</span>
+        <span data-zh>本项目直接致敬 <strong>Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>)</strong> 的 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a> 与开源仓库 <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank"><code>Trinkle23897/beating-neural-nets</code></a>。在其零神经网络、零梯度下降纯代码范式的启发下，我们将 Heuristic Learning 推向机器人学最硬核的 <strong>20–30 自由度真实 3D MuJoCo Shadow Dexterous Hand 与 OpenAI Dactyl 92 通道触觉手</strong>！</span>
+        <span data-en>Built in tribute to <strong>Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>)</strong>’s <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">“Beating Neural Nets with Code”</a> and <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank"><code>Trinkle23897/beating-neural-nets</code></a>, extending pure-code Heuristic Learning to 20–30 DoF real 3D MuJoCo ShadowHand &amp; OpenAI Dactyl 92-tactile manipulation.</span>
       </p>
     </div>
 
-    <h2><span data-zh>1. 为什么做 NanoHeuristic：具身灵巧手 + 14 行极简刷榜基线</span><span data-en>1. Why NanoHeuristic: Dexterous Manipulation + A 14-Line Hacking Baseline</span></h2>
-    <p>
-      <span data-zh>站在 Jiayi Weng 的肩膀上，我们进一步追问三个问题：<strong>(1) 在当今最火热的具身智能与灵巧手接触操控（手内步态旋转、盲触觉防碎抓取、非抓握 Push-T、双臂柔顺插孔）中，纯代码启发式能走多远？(2) 如何设计评测协议 <code>H-Eval</code> 才能揪出“开发集满分、真实偏移崩盘”的伪启发式？(3) 如何给社区一套最极简干净的 Baseline（平均 14.4 行代码），并赋能小模型逼近最昂贵的前沿 Oracle？</strong></span>
-      <span data-en>Building on Weng’s breakthrough, we ask three questions: <strong>(1) How far can pure code go in contact-rich Embodied &amp; Dexterous Manipulation (in-hand gaiting, tactile slip/crush reflex, non-prehensile Push-T, bimanual compliant peg-in-hole)? (2) How must we design evaluation (<code>H-Eval</code>) to catch heuristics that score 100 on dev seeds yet collapse under real physical shifts? (3) How can an ultra-minimalist 14.4-SLOC baseline and verified primitive library empower small models and community hackers?</strong></span>
-    </p>
+    <img src="../assets/demos/shadowhand_5task_ood_hero.gif" alt="Real 3D MuJoCo ShadowHand OOD Rollouts" style="width:100%;border-radius:12px;border:1px solid #EAECEF;margin:16px 0;" />
 
-    <h2><span data-zh>2. 交互式 8 任务盲测总榜（4 具身灵巧手 + 4 经典跨模态）</span><span data-en>2. Interactive 8-Task Blind-OOD Leaderboard (4 Dexterous + 4 Classic)</span></h2>
+    <h2><span data-zh>交互式 9 任务盲测总榜（5 项真实 3D ShadowHand + 4 项经典跨模态）</span><span data-en>Interactive 9-Task Blind-OOD Leaderboard (5 Real-3D ShadowHand + 4 Classic)</span></h2>
 
     <div class="chart-box">
       <div class="chart-head">
-        <div class="chart-title" id="chartTitle">Overall (8 Tasks) — ID vs Blind OOD vs NH-Score</div>
+        <div style="font-weight:700;font-size:15px;" id="chartTitle">Overall (9 Tasks) — ID vs Blind OOD vs NH-Score</div>
         <div class="pill-group" id="taskPills">
-          <button class="pill active" data-task="overall">All 8 Tasks</button>
-          <button class="pill" data-task="dex">Dex Track (4)</button>
-          <button class="pill" data-task="classic">Classic Track (4)</button>
-          <button class="pill" data-task="dex_inhand_rotate">3-Finger Gait</button>
-          <button class="pill" data-task="dex_tactile_grasp">Tactile Grasp</button>
-          <button class="pill" data-task="dex_pusht">Push-T</button>
-          <button class="pill" data-task="dex_bimanual_handover">Bimanual Insert</button>
-          <button class="pill" data-task="control_pendulum">Pendulum</button>
-          <button class="pill" data-task="vision_shapetex">Vision</button>
-          <button class="pill" data-task="game_hexgrid">Hex 7×7</button>
-          <button class="pill" data-task="plan_logistics">Logistics</button>
+          <button class="pill active" data-task="overall">All 9 Tasks</button>
+          <button class="pill" data-task="dex">3D ShadowHand (5)</button>
+          <button class="pill" data-task="classic">Classic (4)</button>
+          <button class="pill" data-task="adroit_door">Door 28-DoF</button>
+          <button class="pill" data-task="adroit_hammer">Hammer 26-DoF</button>
+          <button class="pill" data-task="adroit_relocate">Relocate 30-DoF</button>
+          <button class="pill" data-task="dactyl_block">Dactyl 92-Touch</button>
+          <button class="pill" data-task="adroit_pen">Pen 24-DoF</button>
         </div>
       </div>
-      <svg id="barChart" viewBox="0 0 740 260" style="width:100%;height:auto;display:block;"></svg>
-      <div style="display:flex;gap:18px;font-size:12px;color:#525860;margin-top:8px;justify-content:center;">
-        <span><span style="display:inline-block;width:10px;height:10px;background:#93C5FD;border-radius:2px;margin-right:5px;"></span>ID Dev (35%)</span>
-        <span><span style="display:inline-block;width:10px;height:10px;background:#1A73E8;border-radius:2px;margin-right:5px;"></span>Blind OOD (45%)</span>
-        <span><span style="display:inline-block;width:10px;height:10px;background:#1F9D55;border-radius:2px;margin-right:5px;"></span>NH-Score</span>
-      </div>
+      <svg id="barChart" viewBox="0 0 740 250" style="width:100%;height:auto;display:block;"></svg>
     </div>
 
     <table>
       <thead>
-        <tr>
-          <th>Track</th>
-          <th>Task</th>
-          <th class="num">Nano Baseline (14.4 SLOC)</th>
-          <th class="num">Small+Harness (34.8 SLOC)</th>
-          <th class="num">Oracle XHigh (112.9 SLOC)</th>
-        </tr>
+        <tr><th>Track</th><th>Task</th><th class="num">Nano Baseline (13.1 SLOC)</th><th class="num">Small+Harness (32.9 SLOC)</th><th class="num">Oracle XHigh (105.7 SLOC)</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>dex</code></td><td><code>dex_inhand_rotate</code></td><td class="num">12.1 / 5.3 / <strong>26.6</strong></td><td class="num">100 / <strong>90.2 / 95.6</strong></td><td class="num">100 / 83.1 / 92.4</td></tr>
-        <tr><td><code>dex</code></td><td><code>dex_tactile_grasp</code></td><td class="num">62.2 / 33.3 / <strong>56.7</strong></td><td class="num">100 / <strong>83.2 / 92.5</strong></td><td class="num">100 / <em>2.0 / 55.9</em></td></tr>
-        <tr><td><code>dex</code></td><td><code>dex_pusht</code></td><td class="num">10.2 / 8.7 / <strong>27.5</strong></td><td class="num">31.2 / 22.1 / 40.9</td><td class="num"><strong>90.7 / 80.8 / 88.1</strong></td></tr>
-        <tr><td><code>dex</code></td><td><code>dex_bimanual_handover</code></td><td class="num">88.9 / 45.0 / <strong>71.4</strong></td><td class="num">92.6 / 91.3 / 93.5</td><td class="num"><strong>95.8 / 95.2 / 96.3</strong></td></tr>
-        <tr><td><code>classic</code></td><td><code>control_pendulum</code></td><td class="num">1.3 / 1.0 / <strong>20.9</strong></td><td class="num">91.3 / 64.6 / 81.0</td><td class="num"><strong>93.9 / 85.1 / 91.2</strong></td></tr>
-        <tr><td><code>classic</code></td><td><code>vision_shapetex</code></td><td class="num">56.9 / 28.5 / <strong>52.8</strong></td><td class="num">96.7 / 59.0 / 80.0</td><td class="num"><strong>98.6 / 77.7 / 89.5</strong></td></tr>
-        <tr><td><code>classic</code></td><td><code>game_hexgrid</code></td><td class="num">0.0 / 0.0 / <strong>20.0</strong></td><td class="num">100 / 85.0 / 91.2</td><td class="num"><strong>100 / 95.0 / 97.8</strong></td></tr>
-        <tr><td><code>classic</code></td><td><code>plan_logistics</code></td><td class="num">16.0 / 5.7 / <strong>28.2</strong></td><td class="num">77.1 / 56.0 / 72.2</td><td class="num"><strong>89.8 / 76.8 / 83.1</strong></td></tr>
-        <tr class="highlight"><td><strong>ALL 8</strong></td><td><strong>Small+Harness (`v11`)</strong></td><td class="num" colspan="3">Mean ID <strong>86.10</strong> · Blind OOD <strong>68.92</strong> · Avg SLOC <strong>34.8</strong> · Mean NH-Score <strong>80.85</strong> (Dex OOD <strong>71.71</strong>!)</td></tr>
-        <tr class="oracle"><td><strong>ALL 8</strong></td><td><strong>Oracle XHigh (`v12`)</strong></td><td class="num" colspan="3">Mean ID <strong>96.08</strong> · Blind OOD <strong>74.45</strong> · Avg SLOC <strong>112.9</strong> · Mean NH-Score <strong>86.77</strong> (Classic NH <strong>90.36</strong>)</td></tr>
+        <tr><td><code>dex-3d</code></td><td><code>adroit_door</code> (28-DoF)</td><td class="num">10.3 / 11.0 / <strong>28.6</strong></td><td class="num">9.4 / 9.2 / 27.5</td><td class="num"><strong>95.8 / 92.6 / 95.2</strong></td></tr>
+        <tr><td><code>dex-3d</code></td><td><code>adroit_hammer</code> (26-DoF)</td><td class="num">4.3 / 5.3 / <strong>23.9</strong></td><td class="num">4.3 / 5.3 / 23.9</td><td class="num"><strong>97.3 / 97.0 / 97.7</strong></td></tr>
+        <tr><td><code>dex-3d</code></td><td><code>adroit_relocate</code> (30-DoF)</td><td class="num">15.7 / 16.7 / <strong>33.0</strong></td><td class="num">29.6 / 24.7 / 41.5</td><td class="num"><strong>100 / 96.7 / 98.5</strong></td></tr>
+        <tr><td><code>dex-3d</code></td><td><code>adroit_pen</code> (24-DoF)</td><td class="num">28.1 / 24.1 / <strong>40.7</strong></td><td class="num">15.1 / 14.4 / 31.7</td><td class="num"><strong>97.7 / 58.3 / 80.5</strong></td></tr>
+        <tr><td><code>dex-3d</code></td><td><code>dactyl_block</code> (20-DoF + 92-Touch)</td><td class="num">19.1 / 25.5 / <strong>38.2</strong></td><td class="num">19.1 / 24.3 / 37.6</td><td class="num"><strong>100 / 82.9 / 92.3</strong></td></tr>
+        <tr><td><code>classic</code></td><td><code>control_pendulum</code></td><td class="num">1.3 / 1.0 / 20.9</td><td class="num">91.3 / 64.6 / 81.0</td><td class="num"><strong>93.9 / 85.1 / 91.2</strong></td></tr>
+        <tr><td><code>classic</code></td><td><code>vision_shapetex</code></td><td class="num">56.9 / 28.5 / 52.8</td><td class="num">96.7 / 59.0 / 79.7</td><td class="num"><strong>98.6 / 77.7 / 89.5</strong></td></tr>
+        <tr><td><code>classic</code></td><td><code>game_hexgrid</code></td><td class="num">0.0 / 0.0 / 20.0</td><td class="num">100 / 85.0 / 91.2</td><td class="num"><strong>100 / 95.0 / 97.8</strong></td></tr>
+        <tr><td><code>classic</code></td><td><code>plan_logistics</code></td><td class="num">16.0 / 5.7 / 28.2</td><td class="num">77.1 / 56.0 / 72.2</td><td class="num"><strong>89.8 / 76.8 / 83.0</strong></td></tr>
+        <tr class="oracle"><td><strong>ALL 9</strong></td><td><strong>Pure-Code Oracle (`v22`)</strong></td><td class="num" colspan="3">ID <strong>97.01</strong> · Blind OOD <strong>84.67</strong> · SLOC <strong>105.7</strong> · Overall NH-Score <strong>91.73</strong> (3D Dex NH <strong>92.83</strong>!)</td></tr>
       </tbody>
     </table>
 
-    <h2><span data-zh>3. 五大核心发现：纯代码灵巧操控与“奥卡姆剃刀反杀”</span><span data-en>3. Five Key Discoveries: Pure-Code Dexterity &amp; Occam’s Razor</span></h2>
-
-    <div class="callout ok">
-      <h3><span data-zh>发现一：112 行纯代码打通非抓握接触式 Push-T（80.8 盲测 OOD @ 0.088 ms CPU）</span><span data-en>Discovery 1: 112 Lines of Pure Code Solves Contact-Rich Push-T (80.8 Blind OOD @ 0.088 ms)</span></h3>
-      <p style="margin:0;">
-        <span data-zh>具身社区常把 <strong>Push-T</strong> 视为必须动用扩散策略（Diffusion Policy）或大规模模仿学习的代表性任务。然而在零演示数据、零神经网络权重下，最高档 Oracle 构建了 4 圆盘 72 角度无遮挡接触库 + 在线阻尼/转动惯量比辨识 + 滑行停止位姿 Lyapunov 接触 MPC 与绕障重定位，在 <code>±165°</code> 倒置初态与质心偏移盲测中依然取得 <code>80.77</code> OOD（<code>0.088 ms/step</code>，单核 &gt;11,000 Hz）！</span>
-        <span data-en>Embodied AI often treats <strong>Push-T</strong> as requiring generative Diffusion Policies. With zero demos and zero neural weights, our Oracle synthesized a 72-angle unobstructed 4-disk contact bank + online inertia-ratio ID + Lyapunov contact MPC + collision-free orbiting, reaching <code>80.77</code> blind OOD across ±165° inverted poses at <code>0.088 ms/step</code> (&gt;11,000 Hz CPU).</span>
-      </p>
-    </div>
-
-    <div class="callout warn">
-      <h3><span data-zh>发现二：前沿模型的“过度工程滑铁卢”（100.00 ID → 2.01 OOD，被 30 行极简原语反杀！）</span><span data-en>Discovery 2: Frontier Over-Engineering Collapse (100.00 ID → 2.01 OOD vs. 30-Line Nano 92.5!)</span></h3>
-      <p style="margin:0;">
-        <span data-zh>在盲触觉防滑防碎抓取 <code>dex_tactile_grasp</code> 上，最高档 Oracle 为了在 ID 开发集（噪声 <code>0.004</code>）冲到极致的 <code>100.00/100</code>，设计了复杂的 108 行两点割线零点估计器与两步微滑门控；结果在盲测 OOD（传感器噪声升至 <code>0.012</code>、易碎阈值收紧）中<strong>彻底误判崩盘至 <code>2.01</code> 分</strong>！相反，仅 30 行代码的 <code>small_harness</code>（简单刚度比上限 + 比例微滑积分）在盲测 OOD 上稳稳拿到 <strong><code>83.23</code>（NH-Score <code>92.45</code> vs Oracle <code>55.90</code>）</strong>。这用铁一般的实证说明：<strong>奥卡姆简约性（Nano Parsimony）与盲测 OOD 门控是启发式学习不可分割的生命线！</strong></span>
-        <span data-en>On <code>dex_tactile_grasp</code>, the Frontier Oracle engineered a 108-line 2-point secant estimator tuned to ID noise (<code>0.004</code>) to score a perfect <code>100.00/100</code>—and collapsed to <strong><code>2.01/100</code></strong> when blind OOD tactile noise rose to <code>0.012</code>! Meanwhile, our 30-line <code>small_harness</code> stiffness cap + slip integrator scored <strong><code>83.23</code> OOD (<code>92.45</code> NH vs. <code>55.90</code>)</strong>. Parsimony is genuine noise-robustness inductive bias.</span>
-      </p>
-    </div>
-
-    <h3><span data-zh>发现三：仅 6 行极简基线 vs 27 行三指步态，直观揭示灵巧手步态本质</span><span data-en>Discovery 3: 6-Line Nano Baseline vs. 27-Line 3-Finger Gaiting</span></h3>
+    <h2><span data-zh>立刻观看 5 大真实 3D ShadowHand 双机位对比实录</span><span data-en>Watch All 5 Real-3D ShadowHand Side-by-Side Videos</span></h2>
     <p>
-      <span data-zh>看看我们在 <code>solutions/baseline/dex_inhand_rotate.py</code> 中提供的 <strong>6 行极简刷榜基线</strong>：</span>
-      <span data-en>Look at our <strong>6-line Nano Baseline</strong> in <code>solutions/baseline/dex_inhand_rotate.py</code>:</span>
+      <span data-zh>前往 <a href="../demo.html">3D 灵巧手视频实验室（demo.html）</a> 即可切换观看 28-DoF 扭锁开门、26-DoF 抓锤敲钉、30-DoF 五指抓球搬运、OpenAI Dactyl 92 红光触觉转魔方与 24-DoF 手内转笔的双机位慢放实录！</span>
+      <span data-en>Open the <a href="../demo.html">3D ShadowHand Video Lab (demo.html)</a> to inspect slow-motion dual-camera rollouts across all 5 real 3D ShadowHand benchmarks!</span>
     </p>
-<pre>import numpy as np
-class Policy:
-    def act(self, obs: np.ndarray, step: int) -&gt; np.ndarray:
-        v = float(np.clip(1.5 * obs[0] - 0.2 * obs[1], -1.0, 1.0))
-        return np.array([v, 0.35, v, 0.35, v, 0.35], dtype=np.float64)</pre>
-    <p>
-      <span data-zh>三根手指同步夹紧旋转，转到 <code>±0.45 rad</code> 关节限位立刻锁死（<code>NH = 26.6</code>）；而只需引入三相位交替抬指复位与垂向防滑反射（27 行），盲测低摩擦偏心 OOD 直接跃升至 <strong><code>90.15</code>（<code>NH = 95.57</code>）</strong>！现在就去 <a href="../demo.html">交互式实验室</a> 亲眼观看三指交替抬指的实时动画！</span>
-      <span data-en>Synchronous twisting locks up at the <code>±0.45 rad</code> finger limit (<code>26.6</code> NH). Adding 3-phase cyclic finger lift-and-reset + vertical slip reflex (27 SLOC) vaults blind OOD to <strong><code>90.15</code> (<code>95.57</code> NH)</strong>! Watch the live 3-finger gaiting animation in our <a href="../demo.html">Interactive Lab</a>.</span>
-    </p>
-
-    <h2><span data-zh>4. 引用与致谢（Citation &amp; Credits）</span><span data-en>4. Citation &amp; Credits</span></h2>
-    <p>
-      <span data-zh>如果您参与 NanoHeuristic 刷榜或在研究中使用本基准，请优先引用 <strong>Jiayi Weng (@trinkle23897)</strong> 的开创性博客与仓库：</span>
-      <span data-en>If you hack on NanoHeuristic or build on our findings, please cite <strong>Jiayi Weng (@trinkle23897)</strong>’s foundational work first and foremost:</span>
-    </p>
-<pre>@misc{weng2026beating_neural_networks_with_code,
-  title        = {{Beating Neural Nets with Code}},
-  author       = {Weng, Jiayi},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://trinkle23897.github.io/beating-neural-nets/}},
-  note         = {GitHub: \url{https://github.com/Trinkle23897/beating-neural-nets}}
-}</pre>
   </article>
 
   <script>
     const html = document.documentElement;
-    html.dataset.lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("nh_lang") || "zh";
-    document.getElementById("langBtn").onclick = () => {
-      html.dataset.lang = html.dataset.lang === "zh" ? "en" : "zh";
-      localStorage.setItem("nh_lang", html.dataset.lang);
-    };
+    html.dataset.lang = localStorage.getItem("nh_lang") || "zh";
+    document.getElementById("langBtn").onclick = () => { html.dataset.lang = html.dataset.lang==="zh"?"en":"zh"; localStorage.setItem("nh_lang", html.dataset.lang); };
 
     const DATA = {
-      overall: { title: "Overall (All 8 Tasks) — ID vs Blind OOD vs NH-Score", rows: [
-        { name: "Nano Baseline (14 SLOC)", id: 30.95, ood: 15.94, nh: 38.01 },
-        { name: "Small+Harness (35 SLOC)", id: 86.10, ood: 68.92, nh: 80.85 },
-        { name: "Oracle XHigh (113 SLOC)", id: 96.08, ood: 74.45, nh: 86.77 }
+      overall: { title: "Overall (9 Tasks) — ID vs Blind OOD vs NH-Score", rows: [
+        { name: "Nano Baseline (13 SLOC)", id: 16.86, ood: 13.11, nh: 31.80 },
+        { name: "Small+Harness (33 SLOC)", id: 49.16, ood: 38.05, nh: 54.03 },
+        { name: "Oracle XHigh (106 SLOC)", id: 97.01, ood: 84.67, nh: 91.73 }
       ]},
-      dex: { title: "Embodied & Dexterous Track (4 Tasks) — Small+Harness Beats Oracle on OOD!", rows: [
-        { name: "Nano Baseline (9 SLOC)", id: 43.33, ood: 23.06, nh: 45.54 },
-        { name: "Small+Harness (29 SLOC)", id: 80.94, ood: 71.71, nh: 80.60 },
-        { name: "Oracle XHigh (111 SLOC)", id: 96.59, ood: 65.27, nh: 83.18 }
+      dex: { title: "Real 3D MuJoCo ShadowHand Track (5 Tasks, 20–30 DoF)", rows: [
+        { name: "Nano Baseline (7.8 SLOC)", id: 15.49, ood: 16.54, nh: 32.86 },
+        { name: "Small+Harness (26.6 SLOC)", id: 15.48, ood: 15.59, nh: 32.44 },
+        { name: "Oracle XHigh (98.6 SLOC)", id: 98.16, ood: 85.49, nh: 92.83 }
       ]},
       classic: { title: "Classic Cross-Domain Track (4 Tasks)", rows: [
         { name: "Nano Baseline (20 SLOC)", id: 18.57, ood: 8.82, nh: 30.47 },
-        { name: "Small+Harness (41 SLOC)", id: 91.26, ood: 66.14, nh: 81.10 },
+        { name: "Small+Harness (41 SLOC)", id: 91.26, ood: 66.14, nh: 81.03 },
         { name: "Oracle XHigh (115 SLOC)", id: 95.57, ood: 83.64, nh: 90.36 }
       ]},
-      dex_inhand_rotate: { title: "Dex 1: 3-Finger In-Hand Object Rotation (Slippery + Eccentric CoM OOD)", rows: [
-        { name: "Nano Baseline (6 SLOC)", id: 12.05, ood: 5.28, nh: 26.59 },
-        { name: "Small+Harness (27 SLOC)", id: 100.0, ood: 90.15, nh: 95.57 },
-        { name: "Oracle XHigh (112 SLOC)", id: 99.95, ood: 83.13, nh: 92.39 }
+      adroit_door: { title: "AdroitHandDoor-v2 (28-DoF · 2.2× Stiffer Latch/Hinge OOD)", rows: [
+        { name: "Baseline (8 SLOC)", id: 10.32, ood: 11.04, nh: 28.58 },
+        { name: "Small+Harness", id: 9.43, ood: 9.24, nh: 27.46 },
+        { name: "Oracle (116 SLOC)", id: 95.78, ood: 92.58, nh: 95.18 }
       ]},
-      dex_tactile_grasp: { title: "Dex 2: Blind Tactile Fragile Grasp (Oracle 100 ID -> 2.0 OOD Collapse!)", rows: [
-        { name: "Nano Baseline (6 SLOC)", id: 62.16, ood: 33.29, nh: 56.74 },
-        { name: "Small+Harness (30 SLOC)", id: 99.99, ood: 83.23, nh: 92.45 },
-        { name: "Oracle XHigh (108 SLOC)", id: 100.0, ood: 2.01, nh: 55.90 }
+      adroit_hammer: { title: "AdroitHandHammer-v2 (26-DoF · 1.4× Mass & 1.8× Stiffer Nail OOD)", rows: [
+        { name: "Baseline (9 SLOC)", id: 4.30, ood: 5.32, nh: 23.90 },
+        { name: "Small+Harness", id: 4.30, ood: 5.32, nh: 23.90 },
+        { name: "Oracle (113 SLOC)", id: 97.26, ood: 96.95, nh: 97.67 }
       ]},
-      dex_pusht: { title: "Dex 3: Non-Prehensile Contact-Rich Push-T (±165° Inverted OOD)", rows: [
-        { name: "Nano Baseline (10 SLOC)", id: 10.24, ood: 8.66, nh: 27.48 },
-        { name: "Small+Harness (23 SLOC)", id: 31.18, ood: 22.12, nh: 40.87 },
-        { name: "Oracle XHigh (112 SLOC)", id: 90.65, ood: 80.77, nh: 88.07 }
+      adroit_relocate: { title: "AdroitHandRelocate-v2 (30-DoF · Slippery Heavy Sphere OOD)", rows: [
+        { name: "Baseline (8 SLOC)", id: 15.70, ood: 16.68, nh: 33.00 },
+        { name: "Small+Harness", id: 29.59, ood: 24.72, nh: 41.48 },
+        { name: "Oracle (88 SLOC)", id: 100.0, ood: 96.69, nh: 98.51 }
       ]},
-      dex_bimanual_handover: { title: "Dex 4: Bimanual Catch, Handover & Chamfered Peg-in-Hole (±40mm OOD)", rows: [
-        { name: "Nano Baseline (14 SLOC)", id: 88.88, ood: 45.00, nh: 71.36 },
-        { name: "Small+Harness (35 SLOC)", id: 92.59, ood: 91.34, nh: 93.51 },
-        { name: "Oracle XHigh (113 SLOC)", id: 95.76, ood: 95.15, nh: 96.33 }
+      dactyl_block: { title: "OpenAI Dactyl BlockRotateZ (20-DoF + 92 Tactile Pads OOD)", rows: [
+        { name: "Baseline (7 SLOC)", id: 19.08, ood: 25.52, nh: 38.16 },
+        { name: "Small+Harness", id: 19.06, ood: 24.30, nh: 37.60 },
+        { name: "Oracle (107 SLOC)", id: 100.0, ood: 82.92, nh: 92.31 }
       ]},
-      control_pendulum: { title: "Classic 1: Underactuated Cart-Pole Swing-Up & Tracking", rows: [
-        { name: "Nano Baseline", id: 1.33, ood: 1.02, nh: 20.92 },
-        { name: "Small+Harness", id: 91.26, ood: 64.56, nh: 80.99 },
-        { name: "Oracle XHigh", id: 93.90, ood: 85.07, nh: 91.15 }
-      ]},
-      vision_shapetex: { title: "Classic 2: Zero-NN 24×24 Compositional Vision", rows: [
-        { name: "Nano Baseline", id: 56.94, ood: 28.54, nh: 52.77 },
-        { name: "Small+Harness", id: 96.67, ood: 58.96, nh: 79.99 },
-        { name: "Oracle XHigh", id: 98.61, ood: 77.71, nh: 89.48 }
-      ]},
-      game_hexgrid: { title: "Classic 3: 7×7 Hex Adversarial Search", rows: [
-        { name: "Nano Baseline", id: 0.0, ood: 0.0, nh: 20.0 },
-        { name: "Small+Harness", id: 100.0, ood: 85.0, nh: 91.21 },
-        { name: "Oracle XHigh", id: 100.0, ood: 95.0, nh: 97.75 }
-      ]},
-      plan_logistics: { title: "Classic 4: Fog-of-War Tight-Battery Routing", rows: [
-        { name: "Nano Baseline", id: 16.02, ood: 5.73, nh: 28.19 },
-        { name: "Small+Harness", id: 77.10, ood: 56.02, nh: 72.20 },
-        { name: "Oracle XHigh", id: 89.78, ood: 76.78, nh: 83.05 }
+      adroit_pen: { title: "AdroitHandPen-v2 (24-DoF · Free-Floating Pen 3D Twirl OOD)", rows: [
+        { name: "Baseline (7 SLOC)", id: 28.06, ood: 24.11, nh: 40.67 },
+        { name: "Small+Harness", id: 15.05, ood: 14.37, nh: 31.73 },
+        { name: "Oracle (69 SLOC)", id: 97.74, ood: 58.33, nh: 80.46 }
       ]}
     };
 
-    function renderChart(key) {
-      const d = DATA[key];
-      document.getElementById("chartTitle").textContent = d.title;
-      const svg = document.getElementById("barChart");
-      const W = 740, H = 260, padL = 44, padB = 36, padT = 22, plotH = H - padB - padT;
-      let out = "";
-      for (let g = 0; g <= 100; g += 25) {
-        const y = padT + plotH * (1 - g / 100);
-        out += `<line x1="${padL}" y1="${y}" x2="${W-10}" y2="${y}" stroke="#E5E7EB" stroke-dasharray="${g===0?'':'3 3'}"/>`;
-        out += `<text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#7A828B" font-family="JetBrains Mono">${g}</text>`;
+    function render(k) {
+      const d = DATA[k]; document.getElementById("chartTitle").textContent = d.title;
+      const svg = document.getElementById("barChart"), W=740, H=250, pL=44, pB=34, pT=20, pH=H-pB-pT;
+      let s = "";
+      for (let g=0; g<=100; g+=25) {
+        const y = pT + pH*(1-g/100);
+        s += `<line x1="${pL}" y1="${y}" x2="${W-10}" y2="${y}" stroke="#E5E7EB" stroke-dasharray="${g===0?'':'3 3'}"/>`;
+        s += `<text x="${pL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#7A828B" font-family="JetBrains Mono">${g}</text>`;
       }
-      const groupW = (W - padL - 20) / d.rows.length;
-      const barW = 42, colors = ["#93C5FD", "#1A73E8", "#1F9D55"];
-      d.rows.forEach((r, idx) => {
-        const gx = padL + 38 + idx * groupW;
+      const gW = (W-pL-20)/d.rows.length, bW = 42, cols = ["#93C5FD","#1A73E8","#1F9D55"];
+      d.rows.forEach((r, i) => {
+        const gx = pL + 38 + i*gW;
         [r.id, r.ood, r.nh].forEach((v, j) => {
-          const bh = Math.max(2, (v / 100) * plotH);
-          const x = gx + j * (barW + 8), y = padT + plotH - bh;
-          out += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="5" fill="${colors[j]}"/>`;
-          out += `<text x="${x+barW/2}" y="${y-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#374151" font-family="JetBrains Mono">${v.toFixed(1)}</text>`;
+          const bh = Math.max(2, (v/100)*pH), x = gx + j*(bW+8), y = pT + pH - bh;
+          s += `<rect x="${x}" y="${y}" width="${bW}" height="${bh}" rx="5" fill="${cols[j]}"/>`;
+          s += `<text x="${x+bW/2}" y="${y-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#374151" font-family="JetBrains Mono">${v.toFixed(1)}</text>`;
         });
-        out += `<text x="${gx + 1.5*barW + 8}" y="${H-12}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111315">${r.name}</text>`;
+        s += `<text x="${gx+1.5*bW+8}" y="${H-10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111315">${r.name}</text>`;
       });
-      svg.innerHTML = out;
+      svg.innerHTML = s;
     }
-    document.querySelectorAll("#taskPills .pill").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#taskPills .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderChart(btn.dataset.task);
-      };
+    document.querySelectorAll("#taskPills .pill").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#taskPills .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.task);
     });
-    renderChart("overall");
+    render("overall");
   </script>
 </body>
 </html>

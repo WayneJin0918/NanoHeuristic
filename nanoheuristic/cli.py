@@ -44,6 +44,14 @@ def main() -> None:
     p_vr = sub.add_parser("verify-submission", help="Verify a benchmark JSON submission")
     p_vr.add_argument("json_path")
 
+    p_rd = sub.add_parser("render", help="Render 3D MuJoCo ShadowHand MP4/GIF rollout")
+    p_rd.add_argument("--task", required=True, choices=[k for k, t in TASK_REGISTRY.items() if t.track == "dex"])
+    p_rd.add_argument("--solution", required=True)
+    p_rd.add_argument("--compare", default="", help="Optional second solution for side-by-side MP4")
+    p_rd.add_argument("--seed", type=int, default=100)
+    p_rd.add_argument("--ood", action="store_true")
+    p_rd.add_argument("--out", required=True)
+
     args = parser.parse_args()
 
     if args.cmd == "eval":
@@ -86,6 +94,24 @@ def main() -> None:
         ok, msg = verify_submission(args.json_path)
         print(msg)
         sys.exit(0 if ok else 1)
+    elif args.cmd == "render":
+        from nanoheuristic.render3d import (
+            render_side_by_side,
+            rollout_3d_frames,
+            save_gif,
+            save_mp4,
+        )
+
+        if args.compare:
+            p = render_side_by_side(args.task, args.compare, args.solution, args.out, seed=args.seed, ood=args.ood)
+            print(f"Saved side-by-side 3D MP4 -> {p}")
+        else:
+            frames = rollout_3d_frames(args.task, args.solution, seed=args.seed, ood=args.ood)
+            if args.out.endswith(".gif"):
+                save_gif(frames, args.out)
+            else:
+                save_mp4(frames, args.out)
+            print(f"Saved 3D render ({len(frames)} frames) -> {args.out}")
 
 
 if __name__ == "__main__":

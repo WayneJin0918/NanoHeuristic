@@ -1,10 +1,7 @@
-"""Downstream task suite for NanoHeuristic (4 Dexterous/Embodied + 4 Classic HL tasks)."""
+"""Downstream task suite for NanoHeuristic (5 Real-3D MuJoCo ShadowHand + 4 Classic HL tasks)."""
 
-# Track 1: Embodied & Dexterous Manipulation (`dex`)
-from nanoheuristic.tasks import dex_inhand_rotate as _d1
-from nanoheuristic.tasks import dex_tactile_grasp as _d2
-from nanoheuristic.tasks import dex_pusht as _d3
-from nanoheuristic.tasks import dex_bimanual_handover as _d4
+# Track 1: Real 3D MuJoCo Anthropomorphic Dexterous Hand Manipulation (`dex`)
+from nanoheuristic.tasks import mujoco_dex as _dex
 
 # Track 2: Classic Cross-Domain Heuristic Learning (`classic`)
 from nanoheuristic.tasks import control_pendulum as _c1

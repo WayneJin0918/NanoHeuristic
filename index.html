@@ -89,14 +89,14 @@
       </div>
     </div>
 
-    <span class="eyebrow">NANOHEURISTIC v0.2 · 4 DEXTEROUS + 4 CLASSIC TASKS · 14.4 AVG SLOC BASELINE</span>
+    <span class="eyebrow">NANOHEURISTIC v0.3 · 5 REAL-3D MUJOCO SHADOWHAND + 4 CLASSIC TASKS · 13.1 AVG SLOC BASELINE</span>
     <h1>
-      <span data-zh>NanoHeuristic：当极简纯代码遇上具身灵巧手、盲测 OOD 陷阱与小模型平权</span>
-      <span data-en>NanoHeuristic: Ultra-Minimalist Pure-Code Policies for Dexterous Manipulation &amp; Small-Model Empowerment</span>
+      <span data-zh>NanoHeuristic：纯代码打通 20–30 自由度真实 3D 拟人灵巧手（Adroit &amp; OpenAI Dactyl）</span>
+      <span data-en>NanoHeuristic: Solving 20–30 DoF Real-3D MuJoCo ShadowHand Manipulation with ~100 Lines of Pure Code</span>
     </h1>
     <p class="subtitle">
-      <span data-zh>覆盖三指灵巧手步态旋转、盲触觉防滑防碎抓取、非抓握 Push-T、双臂倒角柔顺插孔 + 控制/视觉/Hex/迷雾规划 8 大纯 CPU 任务，提供平均仅 14.4 行代码的极简 Baseline 供全社区刷榜。</span>
-      <span data-en>Spanning 3-finger in-hand gaiting, tactile slip/crush reflex, contact-rich Push-T, bimanual compliant peg-in-hole + Control/Vision/Hex/Logistics across 8 fast CPU tasks—with a 14.4-SLOC average Nano Baseline built for community leaderboard hacking.</span>
+      <span data-zh>真实 3D MuJoCo GPU-EGL 双机位仿真（扭锁开门、抓锤敲钉、五指抓球悬停、手内转笔、OpenAI Dactyl 92 通道触觉转魔方）+ 4 大经典跨模态任务；提供平均仅 7.8 行（灵巧手）/ 13.1 行的极简 Baseline 供全社区刷榜。</span>
+      <span data-en>Real 3D MuJoCo GPU-EGL ShadowHand benchmarks (Door, Hammer, Relocate, Pen Twirl, OpenAI Dactyl 92-Tactile Cube) + 4 Classic tasks—with a 7.8-SLOC Dex starter baseline built for community leaderboard hacking.</span>
     </p>
 
     <section class="hero-card">
@@ -116,20 +116,20 @@
 
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-val teal">14.4 SLOC</div>
-          <div class="kpi-lbl"><span data-zh>极简刷榜起点 `nano_baseline`（灵巧手赛道平均仅 9.0 行代码，38.01 NH）</span><span data-en>Ultra-minimalist `nano_baseline` (9.0 avg SLOC on Dex track, 38.01 NH)</span></div>
+          <div class="kpi-val teal">7.8 SLOC</div>
+          <div class="kpi-lbl"><span data-zh>3D 灵巧手极简刷榜起点 `nano_baseline`（全套 9 任务平均 13.1 行，31.80 NH）</span><span data-en>Ultra-minimalist 3D Dex `nano_baseline` (13.1 overall SLOC, 31.80 NH)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val green">80.85 NH</div>
-          <div class="kpi-lbl"><span data-zh>`small_harness`（34.8 行原语+无梯度调参）：灵巧手 OOD 71.71 反超 Oracle！</span><span data-en>`small_harness` (34.8 SLOC): 71.71 Dex OOD, beating Oracle on noisy tactile!</span></div>
+          <div class="kpi-val blue">92.83 Dex</div>
+          <div class="kpi-lbl"><span data-zh>5 项真实 3D ShadowHand 纯代码 Oracle（ID 98.2 / 盲测 OOD 85.5，0.03 ms CPU）</span><span data-en>5-Task Real-3D ShadowHand Pure-Code Oracle (98.2 ID / 85.5 Blind OOD)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val blue">88.1 Push-T</div>
-          <div class="kpi-lbl"><span data-zh>112 行纯代码 Lyapunov 接触 MPC 打通非抓握 Push-T（0.088 ms CPU）</span><span data-en>112-SLOC pure-code Lyapunov contact MPC solves Push-T at 0.088 ms CPU</span></div>
+          <div class="kpi-val green">91.73 All</div>
+          <div class="kpi-lbl"><span data-zh>9 任务总榜纯代码上限（敲钉 97.7 / 搬球 98.5 / 开门 95.2 / Dactyl 魔方 92.3）</span><span data-en>Overall 9-Task Oracle NH-Score (Hammer 97.7 / Relocate 98.5 / Door 95.2)</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-val terra">100 → 2.0</div>
-          <div class="kpi-lbl"><span data-zh>前沿过度工程警示：Oracle 触觉 ID 满分却在盲测噪移下崩盘</span><span data-en>Over-engineering trap: Oracle 100.0 ID collapses to 2.0 under OOD sensor noise</span></div>
+          <div class="kpi-val terra">81.03 Cls</div>
+          <div class="kpi-lbl"><span data-zh>可验证原语库+无梯度调参赋能小模型在经典赛道抹平 84.4% 差距</span><span data-en>Verified Primitives + AutoTuner close 84.4% of Small-Model gap on Classic</span></div>
         </div>
       </div>
 

@@ -3,347 +3,335 @@
   "tier": "oracle_xhigh",
   "track": "all",
   "tasks": {
-    "dex_inhand_rotate": {
-      "task_name": "dex_inhand_rotate",
+    "adroit_door": {
+      "task_name": "adroit_door",
       "track": "dex",
-      "solution_path": "nanoheuristic/solutions/oracle/dex_inhand_rotate.py",
+      "solution_path": "nanoheuristic/solutions/oracle/adroit_door.py",
       "integrity": {
         "passed": true,
         "violations": [],
-        "sloc": 112,
-        "ast_nodes": 1588,
-        "max_literal_container": 14,
+        "sloc": 116,
+        "ast_nodes": 1762,
+        "max_literal_container": 13,
         "parsimony_score": 100.0
       },
-      "id_score": 99.95,
-      "ood_score": 83.131,
-      "gen_gap": 16.819,
+      "id_score": 95.781,
+      "ood_score": 92.578,
+      "gen_gap": 3.204,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 92.391,
-      "id_latency_ms": 0.0169,
-      "ood_latency_ms": 0.0157,
+      "nh_score": 95.183,
+      "id_latency_ms": 0.0237,
+      "ood_latency_ms": 0.0248,
       "id_diagnostics": {
         "success_rate": 100.0,
-        "drop_rate": 0.0,
-        "mean_final_err_rad": 0.001,
+        "mean_max_door_rad": 1.597,
+        "max_latch_rad": 1.7,
+        "min_handle_dist_m": 0.022,
         "worst_3_scores": [
-          99.59,
-          99.61,
-          100.0
+          93.75,
+          94.95,
+          95.9
         ]
       },
       "ood_diagnostics": {
-        "success_rate": 100.0,
-        "drop_rate": 0.0,
-        "mean_final_err_rad": 0.003,
+        "success_rate": 91.7,
+        "mean_max_door_rad": 1.585,
+        "max_latch_rad": 1.733,
+        "min_handle_dist_m": 0.025,
         "worst_3_scores": [
-          75.84,
-          76.0,
-          76.48
+          70.18,
+          93.35,
+          93.4
         ]
       },
       "id_per_seed": [
-        100.0,
-        99.61067793779964,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        99.58524676621995,
-        100.0,
-        100.0,
-        100.0,
-        100.0
+        96.55,
+        94.95,
+        96.5,
+        93.75,
+        95.9,
+        95.95,
+        96.1,
+        96.55
       ],
       "ood_per_seed": [
-        92.60017170037351,
-        82.20079942239256,
-        92.0674725964379,
-        81.42335208634638,
-        89.64481604192041,
-        81.03537736028758,
-        79.50163040786435,
-        78.5215146658971,
-        83.56294289999465,
-        87.23540283171882,
-        76.48229038440888,
-        76.00062559047564,
-        85.93294618011335,
-        88.75982440680282,
-        80.09190450746523,
-        83.92475044518368,
-        82.0954283716433,
-        82.94512398307063,
-        89.85196670902779,
-        84.651850820135,
-        75.83610840672058,
-        82.80131768679055,
-        79.19795238235926,
-        78.77819215672938
+        96.3,
+        93.5,
+        96.45,
+        93.8,
+        93.35,
+        93.4,
+        96.1,
+        94.15,
+        93.6,
+        70.1820430468395,
+        95.9,
+        94.2
       ],
       "error": null
     },
-    "dex_tactile_grasp": {
-      "task_name": "dex_tactile_grasp",
+    "adroit_hammer": {
+      "task_name": "adroit_hammer",
       "track": "dex",
-      "solution_path": "nanoheuristic/solutions/oracle/dex_tactile_grasp.py",
-      "integrity": {
-        "passed": true,
-        "violations": [],
-        "sloc": 108,
-        "ast_nodes": 1360,
-        "max_literal_container": 16,
-        "parsimony_score": 100.0
-      },
-      "id_score": 100.0,
-      "ood_score": 2.009,
-      "gen_gap": 97.991,
-      "speed_score": 100.0,
-      "parsimony_score": 100.0,
-      "nh_score": 55.904,
-      "id_latency_ms": 0.0275,
-      "ood_latency_ms": 0.0203,
-      "id_diagnostics": {
-        "success_rate": 100.0,
-        "crush_rate": 0.0,
-        "drop_rate": 0.0,
-        "worst_3_scores": [
-          100.0,
-          100.0,
-          100.0
-        ]
-      },
-      "ood_diagnostics": {
-        "success_rate": 0.0,
-        "crush_rate": 100.0,
-        "drop_rate": 75.0,
-        "worst_3_scores": [
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      "id_per_seed": [
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        100.0
-      ],
-      "ood_per_seed": [
-        6.999882550906649,
-        0.0,
-        0.0,
-        4.4762083629699685,
-        1.4329701442653202,
-        0.0,
-        4.7165848423517795,
-        0.0,
-        0.0,
-        10.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        10.0,
-        0.0,
-        0.0,
-        10.0,
-        0.0,
-        0.0,
-        0.5804802333146578,
-        0.0,
-        0.0
-      ],
-      "error": null
-    },
-    "dex_pusht": {
-      "task_name": "dex_pusht",
-      "track": "dex",
-      "solution_path": "nanoheuristic/solutions/oracle/dex_pusht.py",
-      "integrity": {
-        "passed": true,
-        "violations": [],
-        "sloc": 112,
-        "ast_nodes": 2706,
-        "max_literal_container": 12,
-        "parsimony_score": 100.0
-      },
-      "id_score": 90.653,
-      "ood_score": 80.769,
-      "gen_gap": 9.884,
-      "speed_score": 100.0,
-      "parsimony_score": 100.0,
-      "nh_score": 88.074,
-      "id_latency_ms": 0.0862,
-      "ood_latency_ms": 0.1166,
-      "id_diagnostics": {
-        "success_rate": 100.0,
-        "mean_pos_err": 0.005,
-        "mean_ang_err_rad": 0.014,
-        "worst_3_scores": [
-          85.55,
-          88.22,
-          88.32
-        ]
-      },
-      "ood_diagnostics": {
-        "success_rate": 95.8,
-        "mean_pos_err": 0.022,
-        "mean_ang_err_rad": 0.042,
-        "worst_3_scores": [
-          57.2,
-          70.4,
-          72.47
-        ]
-      },
-      "id_per_seed": [
-        90.83162109420297,
-        89.15475066597834,
-        88.75090553877709,
-        94.06165329759632,
-        92.6912172829923,
-        88.66665093440261,
-        88.32155103735212,
-        95.57994896429571,
-        88.22125045375583,
-        91.70058273015533,
-        85.54749085187436,
-        92.06281116309286,
-        90.93327173669354,
-        89.99092091699978,
-        92.24349552359666,
-        91.6842460362752
-      ],
-      "ood_per_seed": [
-        78.91876620371688,
-        57.20414974408092,
-        70.39569364051023,
-        82.65960559099028,
-        78.19865457868087,
-        88.79994728068769,
-        83.45902253258143,
-        83.60814604208034,
-        85.88256966971544,
-        91.69312513659762,
-        84.70303541951303,
-        83.85270953121315,
-        79.96830078036754,
-        72.4746213475011,
-        82.3445567623244,
-        86.69131490968462,
-        76.23608635116808,
-        81.36658631513085,
-        94.19271834652395,
-        78.41266931017987,
-        84.25729571275002,
-        73.1935684277187,
-        77.01218030661826,
-        82.92676667090811
-      ],
-      "error": null
-    },
-    "dex_bimanual_handover": {
-      "task_name": "dex_bimanual_handover",
-      "track": "dex",
-      "solution_path": "nanoheuristic/solutions/oracle/dex_bimanual_handover.py",
+      "solution_path": "nanoheuristic/solutions/oracle/adroit_hammer.py",
       "integrity": {
         "passed": true,
         "violations": [],
         "sloc": 113,
-        "ast_nodes": 1795,
-        "max_literal_container": 16,
+        "ast_nodes": 1767,
+        "max_literal_container": 13,
         "parsimony_score": 100.0
       },
-      "id_score": 95.76,
-      "ood_score": 95.151,
-      "gen_gap": 0.609,
+      "id_score": 97.257,
+      "ood_score": 96.954,
+      "gen_gap": 0.303,
       "speed_score": 100.0,
       "parsimony_score": 100.0,
-      "nh_score": 96.334,
-      "id_latency_ms": 0.016,
-      "ood_latency_ms": 0.016,
+      "nh_score": 97.669,
+      "id_latency_ms": 0.0215,
+      "ood_latency_ms": 0.0215,
       "id_diagnostics": {
-        "handover_rate": 100.0,
-        "insert_success_rate": 100.0,
-        "drop_rate": 0.0,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_nail_progress_pct": 100.0,
         "worst_3_scores": [
-          95.5,
-          95.5,
-          95.5
+          97.0,
+          97.17,
+          97.25
         ]
       },
       "ood_diagnostics": {
-        "handover_rate": 100.0,
-        "insert_success_rate": 100.0,
-        "drop_rate": 0.0,
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_nail_progress_pct": 100.0,
         "worst_3_scores": [
-          93.86,
-          94.0,
-          94.14
+          96.58,
+          96.67,
+          96.69
         ]
       },
       "id_per_seed": [
-        95.56818181818181,
-        95.5,
-        96.52272727272728,
-        95.77272727272728,
-        95.63636363636364,
-        95.5,
-        95.63636363636364,
-        95.9090909090909,
-        95.5,
-        96.18181818181819,
-        95.56818181818181,
-        96.18181818181819,
-        95.63636363636364,
-        95.77272727272728,
-        95.63636363636364,
-        95.63636363636364
+        97.30173686623112,
+        97.3640668797879,
+        97.00068495999409,
+        97.17410637152622,
+        97.30127809529415,
+        97.27995193893224,
+        97.37997555396747,
+        97.25336757033286
       ],
       "ood_per_seed": [
-        95.02272727272728,
-        95.0909090909091,
-        95.0909090909091,
-        95.29545454545455,
-        94.81818181818181,
-        96.18181818181819,
-        94.0,
-        94.81818181818181,
-        94.68181818181819,
-        95.63636363636364,
-        95.8409090909091,
-        95.56818181818181,
-        94.13636363636364,
-        95.63636363636364,
-        95.8409090909091,
-        93.86363636363636,
-        95.97727272727272,
-        95.97727272727272,
-        94.20454545454545,
-        94.54545454545455,
-        96.04545454545455,
-        95.22727272727273,
-        94.75,
-        95.36363636363636
+        97.02305750749497,
+        96.88650270772858,
+        97.34214105444882,
+        97.07972309418763,
+        96.73974897359588,
+        96.88627384223736,
+        97.30317285593466,
+        96.68946442399778,
+        97.03700965427355,
+        96.57718193892009,
+        96.67091093048757,
+        97.21329667062668
+      ],
+      "error": null
+    },
+    "adroit_relocate": {
+      "task_name": "adroit_relocate",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/adroit_relocate.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 88,
+        "ast_nodes": 1232,
+        "max_literal_container": 13,
+        "parsimony_score": 100.0
+      },
+      "id_score": 100.0,
+      "ood_score": 96.692,
+      "gen_gap": 3.308,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 98.511,
+      "id_latency_ms": 0.031,
+      "ood_latency_ms": 0.0307,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "lift_rate": 100.0,
+        "mean_min_goal_dist_m": 0.004,
+        "worst_3_scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 91.7,
+        "lift_rate": 100.0,
+        "mean_min_goal_dist_m": 0.014,
+        "worst_3_scores": [
+          61.3,
+          99.0,
+          100.0
+        ]
+      },
+      "id_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ood_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        99.0,
+        100.0,
+        61.29999795637916,
+        100.0
+      ],
+      "error": null
+    },
+    "adroit_pen": {
+      "task_name": "adroit_pen",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/adroit_pen.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 69,
+        "ast_nodes": 1439,
+        "max_literal_container": 14,
+        "parsimony_score": 100.0
+      },
+      "id_score": 97.741,
+      "ood_score": 58.326,
+      "gen_gap": 39.415,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 80.456,
+      "id_latency_ms": 0.0684,
+      "ood_latency_ms": 0.0687,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "drop_rate": 0.0,
+        "mean_best_cos_sim": 0.989,
+        "worst_3_scores": [
+          95.68,
+          96.46,
+          97.23
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 33.3,
+        "drop_rate": 0.0,
+        "mean_best_cos_sim": 0.805,
+        "worst_3_scores": [
+          20.77,
+          26.22,
+          34.26
+        ]
+      },
+      "id_per_seed": [
+        98.47206354177803,
+        98.15754097440475,
+        98.03971171157104,
+        95.68183207268083,
+        97.22625779120563,
+        98.20608950612143,
+        99.68547188081098,
+        96.46271418179718
+      ],
+      "ood_per_seed": [
+        95.57913201753111,
+        54.16327598691961,
+        93.66206331455314,
+        41.23657889391324,
+        20.769634600407937,
+        47.9223052638479,
+        98.10527164066104,
+        44.583382796956585,
+        45.07413849109023,
+        26.220341731426977,
+        34.264701188094044,
+        98.3346156836394
+      ],
+      "error": null
+    },
+    "dactyl_block": {
+      "task_name": "dactyl_block",
+      "track": "dex",
+      "solution_path": "nanoheuristic/solutions/oracle/dactyl_block.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 107,
+        "ast_nodes": 1801,
+        "max_literal_container": 20,
+        "parsimony_score": 100.0
+      },
+      "id_score": 100.0,
+      "ood_score": 82.915,
+      "gen_gap": 17.085,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 92.312,
+      "id_latency_ms": 0.0234,
+      "ood_latency_ms": 0.0245,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "drop_rate": 0.0,
+        "mean_rot_progress_pct": 100.0,
+        "worst_3_scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "ood_diagnostics": {
+        "success_rate": 66.7,
+        "drop_rate": 0.0,
+        "mean_rot_progress_pct": 84.6,
+        "worst_3_scores": [
+          25.93,
+          40.46,
+          62.29
+        ]
+      },
+      "id_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "ood_per_seed": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        62.289767613283544,
+        100.0,
+        100.0,
+        25.928213135851266,
+        40.463329669790284,
+        66.2953956870208,
+        100.0
       ],
       "error": null
     },
@@ -365,8 +353,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 91.146,
-      "id_latency_ms": 0.0058,
-      "ood_latency_ms": 0.0059,
+      "id_latency_ms": 0.0055,
+      "ood_latency_ms": 0.0056,
       "id_diagnostics": {
         "oob_rate": 0.0,
         "swingup_fail_rate": 0.0,
@@ -455,10 +443,10 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 89.483,
-      "id_latency_ms": 0.617,
-      "ood_latency_ms": 0.5474,
+      "id_latency_ms": 0.6257,
+      "ood_latency_ms": 0.7608,
       "id_diagnostics": {
-        "fit_time_sec": 0.411,
+        "fit_time_sec": 0.746,
         "shape_acc": 99.44,
         "texture_acc": 98.89,
         "top_confusions": [
@@ -499,7 +487,7 @@
         ]
       },
       "ood_diagnostics": {
-        "fit_time_sec": 0.369,
+        "fit_time_sec": 0.437,
         "shape_acc": 85.21,
         "texture_acc": 89.17,
         "top_confusions": [
@@ -571,8 +559,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 97.75,
-      "id_latency_ms": 4.1945,
-      "ood_latency_ms": 4.0207,
+      "id_latency_ms": 4.1149,
+      "ood_latency_ms": 3.9092,
       "id_diagnostics": {
         "win_rate_as_P1_TB": 100.0,
         "win_rate_as_P2_LR": 100.0,
@@ -644,11 +632,11 @@
       "id_score": 89.775,
       "ood_score": 76.78,
       "gen_gap": 12.995,
-      "speed_score": 70.75,
+      "speed_score": 70.68,
       "parsimony_score": 100.0,
-      "nh_score": 83.047,
-      "id_latency_ms": 1.1282,
-      "ood_latency_ms": 2.7401,
+      "nh_score": 83.04,
+      "id_latency_ms": 1.1127,
+      "ood_latency_ms": 2.7447,
       "id_diagnostics": {
         "on_time_rate": 92.5,
         "late_rate": 7.5,
@@ -708,25 +696,25 @@
   },
   "track_summaries": {
     "dex": {
-      "mean_id": 96.591,
-      "mean_ood": 65.265,
-      "mean_nh": 83.176,
-      "mean_gen_gap": 31.326,
-      "mean_sloc": 111.2
+      "mean_id": 98.156,
+      "mean_ood": 85.493,
+      "mean_nh": 92.826,
+      "mean_gen_gap": 12.663,
+      "mean_sloc": 98.6
     },
     "classic": {
       "mean_id": 95.572,
       "mean_ood": 83.639,
-      "mean_nh": 90.357,
+      "mean_nh": 90.355,
       "mean_gen_gap": 11.933,
       "mean_sloc": 114.5
     }
   },
   "summary": {
-    "mean_id": 96.081,
-    "mean_ood": 74.452,
-    "mean_nh": 86.766,
-    "mean_gen_gap": 21.629,
-    "mean_sloc": 112.9
+    "mean_id": 97.007,
+    "mean_ood": 84.669,
+    "mean_nh": 91.728,
+    "mean_gen_gap": 12.338,
+    "mean_sloc": 105.7
   }
 }
