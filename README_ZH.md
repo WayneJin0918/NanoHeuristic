@@ -10,9 +10,7 @@
   <a href="README.md"><img src="https://img.shields.io/badge/README-English-202124?style=flat-square" alt="English" /></a>
 </p>
 
-<img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic 10s High-Kinetic Hero Demo" width="94%" />
-
-<sub><i>26-DoF 3D MuJoCo 灵巧手单卡聚焦 → 4×4 全 16 项实机矩阵（3D 灵巧手、Dactyl 92 触觉、3D 单足跳跃、Fisher/单样本/语义分割零 NN 视觉、`Muon+Lion` 神秘优化器、`RankGauss` 表格、`Hampel-FFT` 时序、`LinUCB`、`2048`、`Hex`）→ 448 并发纯代码世界旋涡聚拢 → NanoHeuristic。</i></sub>
+<img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic 10s Hero" width="94%" />
 
 </div>
 

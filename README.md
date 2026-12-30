@@ -15,9 +15,7 @@
 
 <br />
 
-<img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic 10s High-Kinetic Hero Demo" width="94%" />
-
-<sub><i>Single 26-DoF 3D MuJoCo ShadowHand rollout → 4×4 live 16-benchmark matrix (3D ShadowHand, OpenAI Dactyl 92-Tactile, Raibert 3D Hopper, Zero-NN Fisher/One-Shot/Retinex Vision, Muon+Lion Mystery Optimizer, RankGauss Tabular, Hampel-FFT Time-Series, LinUCB, 2048, Hex) → 448 parallel pure-code worlds → NanoHeuristic.</i></sub>
+<img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic 10s Hero" width="94%" />
 
 </div>
 
