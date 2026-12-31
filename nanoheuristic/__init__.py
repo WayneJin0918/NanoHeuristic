@@ -13,29 +13,41 @@ from nanoheuristic.eval import (
     evaluate_suite,
     verify_submission,
 )
+from nanoheuristic.hli import (
+    HLIBreakdown,
+    LearningLedger,
+    compute_hli,
+    run_audited_learning_session,
+)
 from nanoheuristic.opt import autotune_params, format_failure_slice
 from nanoheuristic.tasks import (
     TASK_REGISTRY,
     BaseTask,
     TaskEvalResult,
+    register_simple_task,
     register_task,
     tasks_for_track,
 )
 
-__version__ = "0.4.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "BaseTask",
     "HEvalReport",
+    "HLIBreakdown",
     "IntegrityReport",
+    "LearningLedger",
     "TASK_REGISTRY",
     "TaskEvalResult",
     "autotune_params",
     "check_source_integrity",
+    "compute_hli",
     "evaluate_solution",
     "evaluate_suite",
     "format_failure_slice",
+    "register_simple_task",
     "register_task",
+    "run_audited_learning_session",
     "tasks_for_track",
     "verify_submission",
 ]

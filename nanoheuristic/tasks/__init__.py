@@ -9,8 +9,18 @@ from nanoheuristic.tasks._base import (
     BaseTask,
     TaskEvalResult,
     get_nn_opponent,
+    register_simple_task,
     register_task,
     tasks_for_track,
 )
 
-__all__ = ["BaseTask", "TASK_REGISTRY", "TRACKS", "TaskEvalResult", "get_nn_opponent", "register_task", "tasks_for_track"]
+__all__ = [
+    "BaseTask",
+    "TASK_REGISTRY",
+    "TRACKS",
+    "TaskEvalResult",
+    "get_nn_opponent",
+    "register_simple_task",
+    "register_task",
+    "tasks_for_track",
+]

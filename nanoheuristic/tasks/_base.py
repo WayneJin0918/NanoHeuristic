@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 TRACKS = ("robotics", "vision", "discovery")
 _DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -89,3 +89,49 @@ def tasks_for_track(track: str = "all") -> list[str]:
     if track == "all":
         return list(TASK_REGISTRY)
     return [k for k, t in TASK_REGISTRY.items() if t.track == track]
+
+
+def register_simple_task(
+    *,
+    name: str,
+    track: str,
+    domain: str,
+    eval_fn: Callable[[Any, str], TaskEvalResult | tuple[float, float, dict[str, Any]]],
+    policy_class: str = "Policy",
+    target_latency_ms: float = 1.0,
+    interface_hint: str = "",
+    kit: str = "",
+    nn_opponent: dict[str, Any] | None = None,
+    diagnose_fn: Callable[[dict[str, Any]], list[str]] | None = None,
+) -> BaseTask:
+    """Minimalist 10-line Task Onboarding SDK: register a compliant HLI arena from a single `eval_fn`."""
+
+    class _SimpleFunctionTask(BaseTask):
+        @property
+        def nn_opponent(self) -> dict[str, Any]:
+            return nn_opponent if nn_opponent is not None else get_nn_opponent(self.name)
+
+        def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+            return diagnose_fn(diag) if diagnose_fn is not None else []
+
+        def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+            _, err = self.get_policy_cls(module)
+            if err:
+                err.split = split
+                return err
+            out = eval_fn(module, split)
+            if isinstance(out, TaskEvalResult):
+                return out
+            sc, lat_ms, diag = out
+            return TaskEvalResult(self.name, split, float(sc), [float(sc)], float(lat_ms), dict(diag))
+
+    inst = _SimpleFunctionTask()
+    inst.name = name
+    inst.track = track
+    inst.domain = domain
+    inst.policy_class = policy_class
+    inst.target_latency_ms = target_latency_ms
+    inst.interface_hint = interface_hint
+    inst.kit = kit
+    TASK_REGISTRY[name] = inst
+    return inst

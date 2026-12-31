@@ -1,13 +1,13 @@
 <div align="center">
 
 <h1>NanoHeuristic</h1>
-<h3>Beating Trained PyTorch Neural Networks with Kilobyte-Scale Pure Code<br/><sub>16 Real Grand-Slam Arenas · 9 Real-3D MuJoCo Robots, Arms &amp; Hands · 3 Real Vision Datasets · Defeating Causal GPT, Fourier FNO-1D, AdamW &amp; Residual ConvNet · Zero Backprop</sub></h3>
+<h3>Simple, Practical &amp; Compliant Heuristic Learning Evaluation via the Heuristic Learning Index (HLI)<br/><sub>16 Real Arenas vs. 8 Deep Learning Architecture Families · Jointly Evaluating Total Learning Cost (LCU) × Program Size (Bytes &amp; Zlib MDL) × Blind-OOD Effectiveness</sub></h3>
 
 <p>
   <a href="https://trinkle23897.github.io/beating-neural-nets/"><img src="https://img.shields.io/badge/Inspired%20by-Jiayi%20Weng%20(%40trinkle23897)-0F766E?style=flat-square" alt="Inspired by Jiayi Weng" /></a>
   <a href="https://github.com/Trinkle23897/beating-neural-nets"><img src="https://img.shields.io/badge/Upstream-Trinkle23897%2Fbeating--neural--nets-111827?style=flat-square&logo=github" alt="Beating Neural Nets Repo" /></a>
-  <a href="benchmarks/v52_oracle_grandslam.json"><img src="https://img.shields.io/badge/Vs%20PyTorch%20Neural%20Nets-16%2F16%20Wins%20(%2B36.1%20OOD)-10B981?style=flat-square" alt="16/16 Wins vs PyTorch NNs" /></a>
-  <a href="nanoheuristic/solutions/oracle"><img src="https://img.shields.io/badge/Pure--Code%20Size-3.7%20KB%20Avg%20(167x%20Smaller!)-38BDF8?style=flat-square" alt="Pure Code Size" /></a>
+  <a href="docs/HLI_CHARTER.md"><img src="https://img.shields.io/badge/Heuristic%20Learning%20Index-77.95%20%5BS%5D%20(vs%20NN--Ref%2042.5)-10B981?style=flat-square" alt="HLI 77.95" /></a>
+  <a href="benchmarks/v62_oracle_hli.json"><img src="https://img.shields.io/badge/Vs%20H200%20PyTorch%20NNs-16%2F16%20OOD%20Wins%20(167x%20Smaller)-38BDF8?style=flat-square" alt="16/16 Wins" /></a>
   <a href="README_ZH.md"><img src="https://img.shields.io/badge/文档-中文-1A73E8?style=flat-square" alt="中文文档" /></a>
 </p>
 
@@ -19,71 +19,65 @@
 
 <br />
 
-## Why NanoHeuristic? (Tribute to Jiayi Weng `@trinkle23897`)
+## Our Goal &amp; The Heuristic Learning Index (`HLI`)
 
-In **Gradient Learning**, you freeze a neural architecture $f_\theta(x)$ and update hundreds of thousands of opaque float32 weights via backpropagation. In **Heuristic Learning** — pioneered by **Jiayi Weng ([`@trinkle23897`](https://github.com/Trinkle23897))** in [*Learning Beyond Gradients*](https://trinkle23897.github.io/learning-beyond-gradients/) and [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) ([`Trinkle23897/beating-neural-nets`](https://github.com/Trinkle23897/beating-neural-nets)) — **every update mutates executable mathematical and physical code directly** (`0` neural networks, `0` autograd/backprop).
+Inspired by **Jiayi Weng ([`@trinkle23897`](https://github.com/Trinkle23897))**'s [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) ([`Trinkle23897/beating-neural-nets`](https://github.com/Trinkle23897/beating-neural-nets)), **NanoHeuristic** builds a **Simple (`简单`), Practical (`实效`), and Compliant (`合规`)** Heuristic Learning benchmark ecosystem scalable to arbitrary real-world tasks (`register_simple_task` in **10 lines of Python** — see [docs/HLI_CHARTER.md](docs/HLI_CHARTER.md)).
 
-**NanoHeuristic 2.0 (16-Arena Grand Slam)** pits **kilobyte-scale pure Python code (`v0 262 B` → `v1 1.2 KB` → `v2 3.7 KB`)** head-to-head against **16 REAL PyTorch Neural Networks trained on NVIDIA H200 across 8 major deep learning architecture families** (`Visuomotor MLPs`, `Goal-Conditioned RL`, `Actor-Critics`, `2D BN-ConvNets`, `Metric ProtoNets`, `AlphaGo Residual ConvNets`, `AdamW`, **`356K-Param Causal Self-Attention GPT`**, and **`279K-Param Fourier Neural Operators FNO-1D`**):
-- **`robotics` (9 Real-3D MuJoCo Embodied Arenas vs `[256, 256]` PyTorch Policies)**: 9-DoF 3D Franka Emika Panda 3-Appliance Household Kitchen (`Microwave` + `Kettle` + `Overhead Sliding Cabinet`), 8-DoF 3D Quadruped Walled-Labyrinth U-Maze (`AntMaze_UMazeDense-v5`), 17-DoF 3D `Humanoid-v5` sprinting under 25N 3D torso shoves, `HalfCheetah-v5`, `Walker2d-v5`, 28-DoF ShadowHand `Door`, 26-DoF `Hammer`, 30-DoF `Relocate`, and 20-DoF OpenAI Dactyl `92-Tactile Cube`.
-- **`vision` (3 Real TorchVision Datasets vs Trained PyTorch ConvNets)**: Real `CIFAR-10` (`Coates-ZCA 6×6 + HOG + Jiayi Co-Occurrence Second-Look` vs `256K ConvNet`), Real `Fashion-MNIST` (`Illumination-Plane Removal + 4×4 Pinverse` vs `422K ConvNet`), and Real `Omniglot` 20-way 1-shot world alphabets (`Moment-Deskewed Chamfer` vs `112K ProtoConvNet`).
-- **`discovery` (4 Frontier AI & Physics Solvers vs Neural Architectures)**:
-  - `code_vs_gpt`: `2.6 KB` **Variable-Order Kneser-Ney PPM Suffix Trie + Live 64-Byte Copy-Pointer + 4-Space Python Indent Automaton** defeating a **`355,584`-parameter H200 Causal Self-Attention `GPT` Transformer** on real Python next-byte prediction (`55.1% ID / 46.4% OOD` vs `GPT 42.1% / 27.9%`, **`525×` smaller**)!
-  - `pde_vs_fno`: `1.3 KB` **2/3-Dealiased Integrating-Factor Spectral RK4** defeating a **`278,793`-parameter H200 1D Fourier Neural Operator (`FNO-1D`)** on High-Reynolds Nonlinear Burgers Shockwaves (`100.0 ID / 99.5 OOD` vs `FNO 97.2 / 34.5`, **`850×` smaller**)!
-  - `train_real_mlp`: `1.8 KB` **`Muon` Newton-Schulz Orthogonalization + MAD Spike-Gated `Lion`** training a real **`76,330`-parameter Fashion-MNIST Neural Network** better than `AdamW` (`79.4% / 80.0%` vs `78.8% / 74.6%`)!
-  - `hex_vs_convnet`: `4.9 KB` **Kirchhoff Circuit + Two-Bridge Alpha-Beta** defeating a **`193,618`-parameter Residual `HexConvNet`** (`100%` OOD win rate)!
+Instead of evaluating raw accuracy in isolation (which rewards **50 KB spaghetti code** and **million-token brute-force evolutionary search**), every submission is scored by the **Heuristic Learning Index (`HLI` $\in [0, 100]$)**:
 
----
+$$\text{HLI}(p, \mathcal{L}) = G_{\text{comp}}(p, \mathcal{L}) \times \left[ 0.55\,\mathcal{Q}(p) + \min\!\left(1, \frac{\mathcal{Q}(p)}{45}\right) \cdot \Big( 0.25\,\mathcal{P}(p) + 0.20\,\mathcal{E}(\mathcal{L}) \Big) \right]$$
 
-## 16-Arena Grand-Slam Duel Leaderboard (`Pure Code` vs `Trained PyTorch Neural Net`)
+- **`G_comp` (3-Layer Compliance Gate)**: Static AST Zero-NN/Zero-Autograd/Zero-IO sandbox + **Shannon Byte-Entropy Anti-Weight-Smuggling Guard** (blocks base64/binary smuggled weights & `>2000`-element lookup tables) + **SHA-256 Zero-OOD-Leakage `LearningLedger`** (`ood_eval_trials == 0`).
+- **`HLI-Q` (55% · Final Effectiveness)**: OOD-prioritized capability ($0.35 S_{\text{ID}} + 0.65 S_{\text{OOD}}$) + Neural-Net Duel Ratio ($\rho_{\text{NN}}$ vs. H200 PyTorch opponents) + real-time execution latency.
+- **`HLI-P` (25% · Program Size &amp; Code Parsimony)**: Joint Minimum-Description-Length decay over executable `code_bytes`, `zlib_bytes` (Kolmogorov/MDL proxy), `ast_nodes`, and `SLOC`.
+- **`HLI-E` (20% · Total Learning Process Economy)**: Pareto economy over **Learning Cost Units** ($\text{LCU} = \frac{T_{\text{tokens}}}{4000} + \frac{N_{\text{id\_trials}}}{8} + \frac{T_{\text{wall\_sec}}}{15}$).
 
-| Track | Arena | Trained PyTorch Neural Net (`Weights`) | `v0_seed` (`262B`) | `v1_evolved` (`1.2KB`) | `v2_oracle` (`3.7KB`, `0-NN`) | PyTorch NN (`ID / OOD`) | OOD Margin & Size |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`robotics`** | `franka_kitchen` | 9-DoF 3D Panda MLP (`329 KB`) | 1.5 / 1.5 `[291B]` | 5.4 / 4.7 `[1.3KB]` | **87.5 / 66.1** `[4.9KB]` | 41.2 / 9.7 | **+56.4 WIN** (`68×`) |
-| **`robotics`** | `ant_maze_nav` | 3D AntMaze Goal-MLP (`378 KB`) | 25.2 / 15.4 `[212B]` | 77.9 / 24.3 `[544B]` | **95.6 / 92.8** `[3.5KB]` | 73.8 / 25.7 | **+67.1 WIN** (`108×`) |
-| **`robotics`** | `humanoid_run` | 17-DoF 3D Humanoid MLP (`626 KB`) | 7.4 / 7.3 `[214B]` | 65.2 / 71.9 `[2.1KB]` | **99.9 / 79.8** `[3.2KB]` | 38.5 / 17.3 | **+62.5 WIN** (`197×`) |
-| **`robotics`** | `cheetah_sprint` | HalfCheetah-v5 MLP (`284 KB`) | 11.2 / 4.6 `[196B]` | 10.4 / 4.9 `[1.0KB]` | **86.1 / 76.9** `[4.4KB]` | 68.8 / 36.2 | **+40.7 WIN** (`64×`) |
-| **`robotics`** | `walker_biped` | Walker2d-v5 MLP (`284 KB`) | 2.3 / 2.5 `[210B]` | 24.3 / 23.5 `[1.7KB]` | **99.6 / 86.3** `[2.6KB]` | 88.9 / 72.4 | **+13.9 WIN** (`109×`) |
-| **`robotics`** | `adroit_door` | 28-DoF ShadowHand MLP (`328 KB`) | 10.3 / 11.0 `[310B]` | 90.7 / 81.5 `[3.0KB]` | **95.8 / 92.6** `[5.1KB]` | 79.3 / 61.2 | **+31.4 WIN** (`64×`) |
-| **`robotics`** | `adroit_hammer` | 26-DoF ShadowHand MLP (`333 KB`) | 5.6 / 6.6 `[301B]` | 96.0 / 96.4 `[1.9KB]` | **97.9 / 97.8** `[4.9KB]` | 95.5 / 87.3 | **+10.5 WIN** (`69×`) |
-| **`robotics`** | `adroit_relocate` | 30-DoF ShadowHand MLP (`330 KB`) | 14.0 / 17.5 `[282B]` | 97.1 / 97.2 `[2.0KB]` | **97.1 / 94.4** `[3.5KB]` | 74.3 / 57.3 | **+37.2 WIN** (`94×`) |
-| **`robotics`** | `dactyl_tactile` | 20-DoF + 92-Touch MLP (`448 KB`) | 8.6 / 15.9 `[181B]` | 64.8 / 62.3 `[1.1KB]` | **89.8 / 77.5** `[4.7KB]` | 64.1 / 34.2 | **+43.2 WIN** (`96×`) |
-| **`vision`** | `cifar10_real` | 4-Layer BN-ConvNet (`1.00 MB`) | 29.5 / 23.9 `[268B]` | 54.5 / 37.8 `[350B]` | **61.0 / 48.8** `[4.9KB]` | 73.5 / 37.8 | **+11.0 WIN** (`206×`) |
-| **`vision`** | `fmnist_real` | LeNet-BN ConvNet (`1.65 MB`) | 66.9 / 67.4 `[268B]` | 81.6 / 72.6 `[350B]` | **85.5 / 83.6** `[4.4KB]` | 85.9 / 50.4 | **+33.2 WIN** (`372×`) |
-| **`vision`** | `omniglot_real` | 4-Block ProtoConvNet (`437 KB`) | 26.6 / 21.5 `[234B]` | 79.2 / 53.1 `[312B]` | **88.6 / 69.1** `[2.9KB]` | 80.8 / 37.8 | **+31.4 WIN** (`150×`) |
-| **`discovery`** | `code_vs_gpt` | 2-Layer Causal `GPT` (`1.39 MB`) | 35.5 / 25.7 `[384B]` | 51.7 / 34.0 `[467B]` | **55.1 / 46.4** `[2.6KB]` | 42.1 / 27.9 | **+18.5 WIN** (`525×`) |
-| **`discovery`** | `pde_vs_fno` | 3-Block Fourier `FNO-1D` (`1.09 MB`) | 87.5 / 5.1 `[521B]` | 80.1 / 58.2 `[805B]` | **100.0 / 99.5** `[1.3KB]` | 97.2 / 34.5 | **+65.0 WIN** (`850×`) |
-| **`discovery`** | `train_real_mlp` | `AdamW` on Real 76K MLP (`298 KB`) | 76.3 / 39.1 `[101B]` | 79.2 / 80.0 `[1.0KB]` | **79.4 / 80.0** `[1.8KB]` | 78.8 / 74.6 | **+5.4 WIN** (`164×`) |
-| **`discovery`** | `hex_vs_convnet` | 4-Layer Residual `HexConvNet` (`756 KB`) | 0.0 / 0.0 `[217B]` | 43.8 / 40.0 `[1.7KB]` | **62.5 / 100.0** `[4.9KB]` | 50.0 / 50.0 | **+50.0 WIN** (`156×`) |
-| **ALL 16** | **16-Arena Mean** | **H200 PyTorch Opponents (`622 KB`)** | 25.5 / 16.6 `[262B]` | 62.6 / 52.6 `[1.2KB]` | **86.3 / 80.7** `[3.7KB]` | 70.8 / 44.6 | **16/16 WINS (`167×`)** |
+| Tier | Mean Size (`Zlib MDL`) | Mean Learning Cost `LCU` | `ID / OOD` Score | `HLI-Q` | `HLI-P` | `HLI-E` | **Composite `HLI`** | OOD Wins vs PyTorch NNs |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v0_seed`** (`benchmarks/v60_seed_hli.json`) | `262 B` (`180 B`) | `0.21 LCU` | `25.5 / 16.6` | `25.1` | `100.0` | `97.3` | **`36.53 [D]`** | `1 / 16` |
+| **`v1_evolved`** (`benchmarks/v61_evolved_hli.json`) | `1.2 KB` (`538 B`) | `2.76 LCU` | `62.6 / 52.7` | `61.1` | `95.7` | `84.1` | **`69.57 [A]`** | **`11 / 16` (`511×` smaller)** |
+| **`v2_oracle`** (`benchmarks/v62_oracle_hli.json`) | `3.7 KB` (`1.3 KB`) | `12.64 LCU` | **`86.3 / 80.7`** | **`85.4`** | `73.7` | `62.8` | **`77.95 [S]`** | **`16 / 16` (`167×` smaller)** |
+| *H200 PyTorch Neural Nets (Unconstrained Ref)* | *`622 KB` float32* | *`~140 LCU` eq.* | *`70.8 / 44.6`* | *`56.2`* | *`9.2`* | *`23.5`* | *`0.0` (`42.5` ref)* | *8 Architecture Families* |
 
 ---
 
-## Quickstart: Duel Against All 16 Real Neural Networks
+## 16-Arena `v2_oracle` Heuristic Learning Index (`HLI`) Leaderboard
+
+| Track | Arena | PyTorch NN (`Weights`) | Code Size (`Zlib MDL`) | Learning Cost `LCU` | `ID / OOD` vs NN | **`HLI` (`Q / P / E`)** |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| **`robotics`** | `franka_kitchen` | 3D Panda MLP (`329KB`) | `4.9KB` (`1685B` zlib) | `13.3` (`42K` tok) | **87.5 / 66.1** vs 41.2/9.7 | **72.9 `[A]`** (`80/66/62`) |
+| **`robotics`** | `ant_maze_nav` | 3D AntMaze MLP (`378KB`) | `3.5KB` (`1459B` zlib) | `11.6` (`36K` tok) | **95.6 / 92.8** vs 73.8/25.7 | **83.1 `[S]`** (`95/72/64`) |
+| **`robotics`** | `humanoid_run` | 3D Humanoid MLP (`626KB`) | `3.2KB` (`1411B` zlib) | `11.1` (`33K` tok) | **99.9 / 79.8** vs 38.5/17.3 | **80.9 `[S]`** (`90/74/65`) |
+| **`robotics`** | `cheetah_sprint` | HalfCheetah MLP (`284KB`) | `4.4KB` (`1690B` zlib) | `13.3` (`42K` tok) | **86.1 / 76.9** vs 68.8/36.2 | **75.7 `[A]`** (`85/66/62`) |
+| **`robotics`** | `walker_biped` | Walker2d MLP (`284KB`) | `2.6KB` (`1031B` zlib) | `10.3` (`30K` tok) | **99.6 / 86.3** vs 88.9/72.4 | **82.7 `[S]`** (`90/80/66`) |
+| **`robotics`** | `adroit_door` | 28-DoF Door MLP (`328KB`) | `5.1KB` (`1513B` zlib) | `16.4` (`43K` tok) | **95.8 / 92.6** vs 79.3/61.2 | **80.5 `[S]`** (`95/66/58`) |
+| **`robotics`** | `adroit_hammer` | 26-DoF Hammer MLP (`333KB`) | `4.9KB` (`1389B` zlib) | `16.5` (`42K` tok) | **97.9 / 97.8** vs 95.5/87.3 | **80.1 `[S]`** (`94/67/58`) |
+| **`robotics`** | `adroit_relocate` | 30-DoF Sphere MLP (`330KB`) | `3.5KB` (`1152B` zlib) | `13.9` (`34K` tok) | **97.1 / 94.4** vs 74.3/57.3 | **83.9 `[S]`** (`97/75/61`) |
+| **`robotics`** | `dactyl_tactile` | 92-Touch Cube MLP (`448KB`) | `4.7KB` (`1722B` zlib) | `16.7` (`42K` tok) | **89.8 / 77.5** vs 64.1/34.2 | **75.5 `[A]`** (`86/66/57`) |
+| **`vision`** | `cifar10_real` | 4-Layer ConvNet (`1.00MB`) | `4.9KB` (`1500B` zlib) | `13.7` (`43K` tok) | **61.0 / 48.8** vs 73.5/37.8 | **61.2 `[B]`** (`59/67/61`) |
+| **`vision`** | `fmnist_real` | LeNet-BN ConvNet (`1.65MB`) | `4.4KB` (`1502B` zlib) | `13.3` (`41K` tok) | **85.5 / 83.6** vs 85.9/50.4 | **77.1 `[A]`** (`87/68/62`) |
+| **`vision`** | `omniglot_real` | 4-Block ProtoNet (`437KB`) | `2.9KB` (`1178B` zlib) | `10.4` (`31K` tok) | **88.6 / 69.1** vs 80.8/37.8 | **77.5 `[A]`** (`82/78/66`) |
+| **`discovery`** | `code_vs_gpt` | Causal `GPT` (`1.39MB`) | `2.6KB` (`1208B` zlib) | `9.8` (`28K` tok) | **55.1 / 46.4** vs 42.1/27.9 | **67.6 `[B]`** (`62/80/67`) |
+| **`discovery`** | `pde_vs_fno` | Fourier `FNO-1D` (`1.09MB`) | `1.3KB` (`790B` zlib) | `8.1` (`21K` tok) | **100.0 / 99.5** vs 97.2/34.5 | **93.3 `[SS]`** (`100/98/70`) |
+| **`discovery`** | `train_real_mlp` | `AdamW` on 76K MLP (`298KB`) | `1.8KB` (`740B` zlib) | `9.0` (`25K` tok) | **79.4 / 80.0** vs 78.8/74.6 | **78.7 `[S]`** (`77/91/68`) |
+| **`discovery`** | `hex_vs_convnet` | Residual `HexConvNet` (`756KB`) | `4.9KB` (`1450B` zlib) | `14.9` (`43K` tok) | **62.5 / 100.0** vs 50.0/50.0 | **76.6 `[A]`** (`87/66/60`) |
+| **ALL 16** | **16-Arena Mean** | **H200 PyTorch NNs (`622KB`)** | `3.7KB` (`1339B` zlib) | `12.6 LCU` | **86.3 / 80.7** vs 70.8/44.6 | **77.95 `[S]`** (`85/74/63`) |
+
+---
+
+## Quickstart: Audited Learning, HLI Evaluation &amp; 10-Line Task Onboarding
 
 ```bash
 pip install -e ".[dev]"
 
-# Duel all 16 pure-code solutions directly against the H200-trained PyTorch Neural Networks
+# 1. Run full 16-arena HLI evaluation (Quality Q + Parsimony P + Learning Economy E + Compliance)
 OMP_NUM_THREADS=8 nanoheuristic suite --dir nanoheuristic/solutions/oracle --tier v2_oracle
 
-# Inspect ID-only residual failure slices & derivative-free coordinate AutoTuner
-nanoheuristic diagnose --task code_vs_gpt --solution nanoheuristic/solutions/baseline/code_vs_gpt.py --with-kit
-nanoheuristic autotune --task pde_vs_fno --solution nanoheuristic/solutions/small_harness/pde_vs_fno.py
+# 2. Run an audited ID-only Heuristic Learning loop (FailureSlicer -> AutoTuner -> SHA-256 Ledger -> Blind OOD HLI)
+nanoheuristic learn --task pde_vs_fno --solution nanoheuristic/solutions/small_harness/pde_vs_fno.py --tokens 4200 --rounds 2
 
-# Render a real 3D MuJoCo Split-Screen Duel: Trained PyTorch Neural Policy (Left) vs Pure Code (Right)!
-MUJOCO_GL=egl nanoheuristic render --task franka_kitchen --solution nanoheuristic/solutions/oracle/franka_kitchen.py --vs-nn --ood --out assets/demos/franka_kitchen_duel.mp4
-MUJOCO_GL=egl nanoheuristic render --task ant_maze_nav --solution nanoheuristic/solutions/oracle/ant_maze_nav.py --vs-nn --ood --out assets/demos/ant_maze_nav_duel.mp4
+# 3. Verify 3-layer compliance & HLI ledger integrity of any benchmark submission
+nanoheuristic verify-submission benchmarks/v62_oracle_hli.json
 ```
 
-## Citation
-
-```bibtex
-@misc{weng2026beating_neural_networks_with_code,
-  title        = {{Beating Neural Nets with Code}},
-  author       = {Weng, Jiayi},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://trinkle23897.github.io/beating-neural-nets/}},
-  note         = {GitHub: \url{https://github.com/Trinkle23897/beating-neural-nets}}
-}
-```
+See **[docs/HLI_CHARTER.md](docs/HLI_CHARTER.md)** for the 10-line `register_simple_task` SDK and multi-domain scaling roadmap.

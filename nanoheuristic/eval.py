@@ -14,15 +14,23 @@ import ast
 import importlib.util
 import json
 import sys
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from nanoheuristic.hli import (
+    HLIBreakdown,
+    LearningLedger,
+    compute_hli,
+    compute_parsimony_score,
+    load_ledger_for_solution,
+    shannon_byte_entropy,
+)
 from nanoheuristic.tasks import (
     TASK_REGISTRY,
     TRACKS,
     TaskEvalResult,
-    get_nn_opponent,
     tasks_for_track,
 )
 
@@ -36,18 +44,28 @@ BANNED_CALLS = frozenset({"eval", "exec", "compile", "__import__", "open", "back
 BANNED_ATTRS = frozenset({"backward", "grad", "requires_grad", "__subclasses__", "__globals__", "__builtins__"})
 
 
-def _effective_code_bytes(source: str) -> int:
-    """Measure executable Python byte size (excluding comment lines & module docstring)."""
+def _effective_code_and_zlib_bytes(source: str) -> tuple[int, int]:
+    """Measure executable Python byte size & zlib-compressed MDL byte size (excluding comments & docstring)."""
     lines = [ln.rstrip() for ln in source.splitlines() if (s := ln.strip()) and not s.startswith("#")]
     clean = "\n".join(lines)
+    doc_bytes = 0
     try:
         tree = ast.parse(source)
-        if tree.body and isinstance(tree.body[0], ast.Expr) and isinstance(tree.body[0].value, ast.Constant) and isinstance(tree.body[0].value.value, str):
-            doc_bytes = len(repr(tree.body[0].value.value).encode("utf-8"))
-            return max(32, len(clean.encode("utf-8")) - doc_bytes)
+        if (
+            tree.body
+            and isinstance(tree.body[0], ast.Expr)
+            and isinstance(tree.body[0].value, ast.Constant)
+            and isinstance(tree.body[0].value.value, str)
+        ):
+            doc_str = tree.body[0].value.value
+            doc_bytes = len(repr(doc_str).encode("utf-8"))
+            clean_no_doc = clean.replace(doc_str, "", 1)
+            z_bytes = len(zlib.compress(clean_no_doc.encode("utf-8"), level=9))
+            return max(32, len(clean.encode("utf-8")) - doc_bytes), max(24, z_bytes)
     except SyntaxError:
         pass
-    return len(clean.encode("utf-8"))
+    raw_b = clean.encode("utf-8")
+    return len(raw_b), len(zlib.compress(raw_b, level=9)) if raw_b else 0
 
 
 @dataclass
@@ -56,8 +74,10 @@ class IntegrityReport:
     violations: list[str] = field(default_factory=list)
     sloc: int = 0
     code_bytes: int = 0
+    zlib_bytes: int = 0
     ast_nodes: int = 0
     max_literal_container: int = 0
+    max_blob_bytes: int = 0
     parsimony_score: float = 100.0
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,24 +86,40 @@ class IntegrityReport:
             "violations": self.violations,
             "sloc": self.sloc,
             "code_bytes": self.code_bytes,
+            "zlib_bytes": self.zlib_bytes,
             "ast_nodes": self.ast_nodes,
             "max_literal_container": self.max_literal_container,
+            "max_blob_bytes": self.max_blob_bytes,
             "parsimony_score": round(self.parsimony_score, 2),
         }
 
 
-def check_source_integrity(source: str, max_literal_elems: int = 2000) -> IntegrityReport:
-    """Statically verify zero-NN, zero-GD, zero-I/O, and anti-lookup-table compliance."""
+def check_source_integrity(
+    source: str, max_literal_elems: int = 2000, max_blob_literal_bytes: int = 1024,
+) -> IntegrityReport:
+    """Statically verify zero-NN, zero-GD, zero-I/O, anti-lookup-table, and anti-weight-smuggling compliance."""
     sloc = sum(1 for ln in source.splitlines() if (s := ln.strip()) and not s.startswith("#"))
-    c_bytes = _effective_code_bytes(source)
+    c_bytes, z_bytes = _effective_code_and_zlib_bytes(source)
     try:
         tree = ast.parse(source)
     except SyntaxError as exc:
-        return IntegrityReport(False, [f"SyntaxError: {exc}"], sloc=sloc, code_bytes=c_bytes, parsimony_score=0.0)
+        return IntegrityReport(False, [f"SyntaxError: {exc}"], sloc=sloc, code_bytes=c_bytes, zlib_bytes=z_bytes, parsimony_score=0.0)
+
+    doc_node = (
+        tree.body[0].value
+        if (
+            tree.body
+            and isinstance(tree.body[0], ast.Expr)
+            and isinstance(tree.body[0].value, ast.Constant)
+            and isinstance(tree.body[0].value.value, str)
+        )
+        else None
+    )
 
     violations: list[str] = []
     ast_nodes = 0
     max_lit = 0
+    max_blob = 0
 
     for node in ast.walk(tree):
         ast_nodes += 1
@@ -105,12 +141,19 @@ def check_source_integrity(source: str, max_literal_elems: int = 2000) -> Integr
         elif isinstance(node, (ast.List, ast.Tuple, ast.Set, ast.Dict)):
             n_el = len(node.keys) if isinstance(node, ast.Dict) else len(node.elts)
             max_lit = max(max_lit, n_el)
+        elif isinstance(node, ast.Constant) and node is not doc_node and isinstance(node.value, (str, bytes)):
+            raw = node.value.encode("utf-8") if isinstance(node.value, str) else node.value
+            max_blob = max(max_blob, len(raw))
+            if len(raw) >= 256 and shannon_byte_entropy(raw) > 5.35:
+                violations.append(f"Anti-weight-smuggling violation: high-entropy literal blob ({len(raw)} B)")
 
     if max_lit > max_literal_elems:
         violations.append(f"Anti-lookup-table violation: {max_lit} elements (limit {max_literal_elems})")
+    if max_blob > max_blob_literal_bytes:
+        violations.append(f"Anti-weight-smuggling violation: {max_blob} B literal (limit {max_blob_literal_bytes} B)")
 
-    parsimony = 100.0 if c_bytes <= 4500 else max(20.0, 100.0 - (c_bytes - 4500) / 120.0)
-    return IntegrityReport(not violations, violations, sloc, c_bytes, ast_nodes, max_lit, parsimony)
+    parsimony = compute_parsimony_score(c_bytes, z_bytes, ast_nodes)
+    return IntegrityReport(not violations, violations, sloc, c_bytes, z_bytes, ast_nodes, max_lit, max_blob, parsimony)
 
 
 def load_solution_module(path: str | Path) -> Any:
@@ -137,6 +180,8 @@ class HEvalReport:
     speed_score: float = 0.0
     nh_score: float = 0.0
     gen_gap: float = 0.0
+    ledger: LearningLedger | None = None
+    hli_breakdown: HLIBreakdown | None = None
 
     def to_dict(self) -> dict[str, Any]:
         idr, oodr = self.id_result, self.ood_result
@@ -146,11 +191,15 @@ class HEvalReport:
         nn_ood = float(self.nn_opponent.get("ood_score", 0.0))
         nn_bytes = int(self.nn_opponent.get("weight_bytes", 400000))
         c_bytes = max(1, self.integrity.code_bytes)
+        hli_d = self.hli_breakdown.to_dict() if self.hli_breakdown else {}
         return {
             "task_name": self.task_name,
             "track": self.track,
             "solution_path": self.solution_path,
             "integrity": self.integrity.to_dict(),
+            "ledger": self.ledger.to_dict() if self.ledger else {},
+            "hli": hli_d,
+            "hli_score": hli_d.get("hli", 0.0),
             "id_score": id_sc,
             "ood_score": ood_sc,
             "nn_opponent": self.nn_opponent,
@@ -173,62 +222,111 @@ class HEvalReport:
         }
 
 
-def evaluate_solution(task_name: str, solution_path: str | Path, include_ood: bool = True) -> HEvalReport:
-    """Evaluate a pure-code solution against `task_name` and its trained PyTorch Neural Network opponent."""
+def evaluate_solution(
+    task_name: str,
+    solution_path: str | Path,
+    include_ood: bool = True,
+    ledger: LearningLedger | None = None,
+) -> HEvalReport:
+    """Evaluate a pure-code solution on `task_name` with full Heuristic Learning Index (`HLI`) accounting."""
     if task_name not in TASK_REGISTRY:
         raise ValueError(f"Unknown task `{task_name}`. Available: {list(TASK_REGISTRY)}")
     task = TASK_REGISTRY[task_name]
-    nn_opp = get_nn_opponent(task_name)
+    nn_opp = task.nn_opponent
     path = Path(solution_path)
-    integrity = check_source_integrity(path.read_text(encoding="utf-8"))
+    source = path.read_text(encoding="utf-8")
+    eff_ledger = ledger if ledger is not None else load_ledger_for_solution(task_name, path)
+    integrity = check_source_integrity(source)
     if not integrity.passed:
-        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp)
+        hli_b = compute_hli(
+            integrity_passed=False,
+            integrity_violations=integrity.violations,
+            source=source,
+            code_bytes=integrity.code_bytes,
+            zlib_bytes=integrity.zlib_bytes,
+            ast_nodes=integrity.ast_nodes,
+            id_score=0.0,
+            ood_score=0.0,
+            speed_score=0.0,
+            nn_opponent=nn_opp,
+            ledger=eff_ledger,
+        )
+        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, ledger=eff_ledger, hli_breakdown=hli_b)
 
     try:
         mod = load_solution_module(path)
     except Exception as exc:
-        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, TaskEvalResult(task_name, "id", error=f"Import error: {exc}"))
+        err_r = TaskEvalResult(task_name, "id", error=f"Import error: {exc}")
+        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, err_r, ledger=eff_ledger)
 
     id_res = task.evaluate(mod, split="id")
     ood_res = task.evaluate(mod, split="ood") if include_ood else None
     if id_res.error or (ood_res and ood_res.error):
-        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, id_res, ood_res)
+        return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, id_res, ood_res, ledger=eff_ledger)
 
     lat = ood_res.latency_ms if ood_res else id_res.latency_ms
     speed = 100.0 if lat <= task.target_latency_ms else max(0.0, 100.0 / (1.0 + 0.5 * (lat / task.target_latency_ms - 1.0)))
-    if ood_res:
-        nh = 0.35 * id_res.score + 0.45 * ood_res.score + 0.10 * speed + 0.10 * integrity.parsimony_score
-        gap = id_res.score - ood_res.score
-    else:
-        nh = 0.80 * id_res.score + 0.10 * speed + 0.10 * integrity.parsimony_score
-        gap = 0.0
-    return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, id_res, ood_res, speed, nh, gap)
+    hli_b = compute_hli(
+        integrity_passed=integrity.passed,
+        integrity_violations=integrity.violations,
+        source=source,
+        code_bytes=integrity.code_bytes,
+        zlib_bytes=integrity.zlib_bytes,
+        ast_nodes=integrity.ast_nodes,
+        id_score=id_res.score,
+        ood_score=ood_res.score if ood_res else None,
+        speed_score=speed,
+        nn_opponent=nn_opp,
+        ledger=eff_ledger,
+    )
+    gap = (id_res.score - ood_res.score) if ood_res else 0.0
+    return HEvalReport(task_name, task.track, str(path), integrity, nn_opp, id_res, ood_res, speed, hli_b.hli, gap, eff_ledger, hli_b)
 
 
 def _agg(items: list[dict[str, Any]], include_ood: bool) -> dict[str, Any]:
     if not items:
-        return {"mean_id": 0.0, "mean_ood": 0.0, "nn_mean_id": 0.0, "nn_mean_ood": 0.0, "mean_nh": 0.0, "mean_sloc": 0.0, "mean_bytes": 0, "nn_ood_wins": 0, "total_tasks": 0}
+        return {"mean_hli": 0.0, "mean_hli_q": 0.0, "mean_hli_p": 0.0, "mean_hli_e": 0.0, "mean_id": 0.0, "mean_ood": 0.0, "nn_mean_id": 0.0, "nn_mean_ood": 0.0, "mean_nh": 0.0, "mean_sloc": 0.0, "mean_bytes": 0, "nn_ood_wins": 0, "total_tasks": 0}
     n = len(items)
     ids = sum(d["id_score"] for d in items)
     oods = sum(d["ood_score"] for d in items) if include_ood else 0.0
     nn_ids = sum(d["nn_opponent"]["id_score"] for d in items)
     nn_oods = sum(d["nn_opponent"]["ood_score"] for d in items)
-    nhs = sum(d["nh_score"] for d in items)
+    hlis = sum(d.get("hli", {}).get("hli", 0.0) for d in items)
+    hli_qs = sum(d.get("hli", {}).get("hli_q", 0.0) for d in items)
+    hli_ps = sum(d.get("hli", {}).get("hli_p", 0.0) for d in items)
+    hli_es = sum(d.get("hli", {}).get("hli_e", 0.0) for d in items)
+    nn_hlis = sum(d.get("hli", {}).get("nn_ref_unconstrained", 0.0) for d in items)
+    lcus = sum(d.get("ledger", {}).get("lcu", 25.0) for d in items)
+    toks = sum(d.get("ledger", {}).get("llm_tokens", 0) for d in items)
+    trials = sum(d.get("ledger", {}).get("id_eval_trials", 1) for d in items)
+    compliant_n = sum(1 for d in items if d.get("hli", {}).get("compliant", False))
     slocs = sum(d["integrity"]["sloc"] for d in items)
     cbytes = sum(d["integrity"]["code_bytes"] for d in items)
+    zbytes = sum(d["integrity"].get("zlib_bytes", d["integrity"]["code_bytes"] // 2) for d in items)
     nn_bytes = sum(d["nn_opponent"]["weight_bytes"] for d in items)
     wins_ood = sum(1 for d in items if d.get("beats_nn_ood"))
     wins_mean = sum(1 for d in items if d.get("beats_nn_mean"))
     return {
+        "mean_hli": round(hlis / n, 2),
+        "mean_hli_q": round(hli_qs / n, 2),
+        "mean_hli_p": round(hli_ps / n, 2),
+        "mean_hli_e": round(hli_es / n, 2),
+        "nn_ref_mean_hli": round(nn_hlis / n, 2),
+        "hli_margin_vs_nn_ref": round((hlis - nn_hlis) / n, 2),
+        "mean_lcu": round(lcus / n, 2),
+        "total_llm_tokens": int(toks),
+        "total_id_eval_trials": int(trials),
+        "compliant_tasks": compliant_n,
         "mean_id": round(ids / n, 2),
         "mean_ood": round(oods / n, 2) if include_ood else 0.0,
         "nn_mean_id": round(nn_ids / n, 2),
         "nn_mean_ood": round(nn_oods / n, 2),
         "ood_margin_vs_nn": round((oods - nn_oods) / n, 2) if include_ood else 0.0,
-        "mean_nh": round(nhs / n, 2),
+        "mean_nh": round(hlis / n, 2),
         "mean_gen_gap": round((ids - oods) / n, 2) if include_ood else 0.0,
         "mean_sloc": round(slocs / n, 1),
         "mean_bytes": int(round(cbytes / n)),
+        "mean_zlib_bytes": int(round(zbytes / n)),
         "mean_nn_bytes": int(round(nn_bytes / n)),
         "compression_x": round(nn_bytes / max(cbytes, 1), 1),
         "nn_ood_wins": wins_ood,
@@ -238,7 +336,7 @@ def _agg(items: list[dict[str, Any]], include_ood: bool) -> dict[str, Any]:
 
 
 def evaluate_suite(sol_dir: str | Path, tier: str = "", track: str = "all", include_ood: bool = True) -> dict[str, Any]:
-    """Evaluate all tasks in `sol_dir` head-to-head against Trained PyTorch Neural Network Opponents."""
+    """Evaluate all tasks in `sol_dir` with full Heuristic Learning Index (`HLI`) & Neural-Net Duel accounting."""
     root = Path(sol_dir)
     tasks_out: dict[str, Any] = {}
     for name in tasks_for_track(track):
@@ -248,7 +346,7 @@ def evaluate_suite(sol_dir: str | Path, tier: str = "", track: str = "all", incl
 
     all_vals = list(tasks_out.values())
     return {
-        "benchmark": "NanoHeuristic-2.0-CodeVsNN",
+        "benchmark": "NanoHeuristic-HLI-2.0",
         "tier": tier or root.name,
         "track": track,
         "tasks": tasks_out,
@@ -258,7 +356,7 @@ def evaluate_suite(sol_dir: str | Path, tier: str = "", track: str = "all", incl
 
 
 def verify_submission(json_path: str | Path) -> tuple[bool, str]:
-    """Validate a community submission JSON against NanoHeuristic IntegrityGuard."""
+    """Validate a community submission JSON against NanoHeuristic 3-Layer HLI Compliance."""
     p = Path(json_path)
     data = json.loads(p.read_text(encoding="utf-8"))
     if missing := ({"tier", "tasks", "summary"} - set(data)):
@@ -270,5 +368,11 @@ def verify_submission(json_path: str | Path) -> tuple[bool, str]:
             return False, f"FAIL: missing task `{name}`"
         if not t.get("integrity", {}).get("passed", False):
             return False, f"FAIL: `{name}` failed IntegrityGuard: {t.get('integrity', {}).get('violations')}"
+        if "hli" in t and not t["hli"].get("compliant", True):
+            return False, f"FAIL: `{name}` failed HLI Compliance Gate: {t['hli'].get('violations')}"
     s = data["summary"]
-    return True, f"PASS: `{p}` verified ({s.get('nn_ood_wins', 0)}/{s.get('total_tasks', 12)} OOD wins vs PyTorch NNs, Mean Bytes={s.get('mean_bytes', 0)} B)."
+    hli_v = s.get("mean_hli", s.get("mean_nh", 0.0))
+    return True, (
+        f"PASS: `{p}` verified (HLI={hli_v:.2f}, {s.get('nn_ood_wins', 0)}/{s.get('total_tasks', 16)} OOD wins vs PyTorch NNs, "
+        f"Mean Bytes={s.get('mean_bytes', 0)} B, Mean LCU={s.get('mean_lcu', 0.0):.2f})."
+    )

@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from nanoheuristic.eval import evaluate_solution, evaluate_suite, verify_submission
+from nanoheuristic.hli import run_audited_learning_session
 from nanoheuristic.opt import autotune_params, format_failure_slice
 from nanoheuristic.tasks import TASK_REGISTRY, TRACKS
 
@@ -38,12 +39,20 @@ def main() -> None:
     p_tu.add_argument("--rounds", type=int, default=2)
     p_tu.add_argument("--dry-run", action="store_true")
 
-    p_su = sub.add_parser("suite", help="Duel a directory of pure-code solutions against all 12 PyTorch Neural Nets")
+    p_su = sub.add_parser("suite", help="Evaluate a directory of pure-code solutions with full HLI & PyTorch NN Duels")
     p_su.add_argument("--dir", required=True)
     p_su.add_argument("--tier", default="")
     p_su.add_argument("--track", default="all", choices=["all", *TRACKS])
     p_su.add_argument("--id-only", action="store_true")
     p_su.add_argument("--out", default="")
+
+    p_ln = sub.add_parser("learn", help="Run an audited ID-only Heuristic Learning loop & record verifiable LearningLedger")
+    p_ln.add_argument("--task", required=True, choices=tasks)
+    p_ln.add_argument("--solution", required=True)
+    p_ln.add_argument("--tokens", type=int, default=4500, help="Declared/logged LLM synthesis tokens for this session")
+    p_ln.add_argument("--rounds", type=int, default=2, help="Number of structural mutation rounds")
+    p_ln.add_argument("--autotune-rounds", type=int, default=1)
+    p_ln.add_argument("--no-write-ledger", action="store_true")
 
     p_vr = sub.add_parser("verify-submission", help="Verify a benchmark JSON submission")
     p_vr.add_argument("json_path")
@@ -72,7 +81,9 @@ def main() -> None:
                 sys.exit(1)
             ood_str = "" if args.id_only else f" | OOD={d['ood_score']:.2f} vs NN {nn['ood_score']:.2f} ({d['ood_vs_nn']:+.2f})"
             verdict = "BEATS NN" if d["beats_nn_ood"] else "TRAILS NN"
+            h = d["hli"]
             print(f"  ID={d['id_score']:.2f} vs NN {nn['id_score']:.2f} ({d['id_vs_nn']:+.2f}){ood_str} | [{verdict}]")
+            print(f"  HLI={h['hli']:.2f} [{h['grade']}] (Q={h['hli_q']:.1f} | P={h['hli_p']:.1f} | E={h['hli_e']:.1f}, LCU={h['lcu']:.2f})")
         sys.exit(0 if d["integrity"]["passed"] and not d["error"] else 1)
 
     if args.cmd == "diagnose":
@@ -81,27 +92,39 @@ def main() -> None:
     elif args.cmd == "autotune":
         res = autotune_params(args.task, args.solution, max_rounds=args.rounds, write_back=not args.dry_run)
         print(json.dumps(res, indent=2, ensure_ascii=False))
+    elif args.cmd == "learn":
+        res = run_audited_learning_session(
+            args.task,
+            args.solution,
+            llm_tokens=args.tokens,
+            mutation_rounds=args.rounds,
+            autotune_rounds=args.autotune_rounds,
+            write_ledger=not args.no_write_ledger,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
     elif args.cmd == "suite":
         res = evaluate_suite(args.dir, tier=args.tier, track=args.track, include_ood=not args.id_only)
-        print(f"{'TRACK':9s} | {'ARENA':16s} | {'CODE BYTES':>10s} | {'CODE ID/OOD':>15s} | {'PYTORCH NN ID/OOD':>17s} | {'OOD vs NN':>9s} | {'SIZE':>7s}")
-        print("-" * 98)
+        print(f"{'TRACK':9s} | {'ARENA':16s} | {'BYTES(ZLIB)':>12s} | {'CODE ID/OOD':>13s} | {'NN ID/OOD':>13s} | {'LCU':>5s} | {'HLI (Q/P/E)':>24s}")
+        print("-" * 108)
         for name, d in res["tasks"].items():
             nn = d["nn_opponent"]
-            cb = _fmt_bytes(d["integrity"]["code_bytes"])
-            win = "WIN" if d["beats_nn_ood"] else "---"
+            cb = f"{_fmt_bytes(d['integrity']['code_bytes'])}({d['integrity']['zlib_bytes']}B)"
+            h = d["hli"]
             print(
-                f"{d['track']:9s} | {name:16s} | {cb:>10s} | "
-                f"{d['id_score']:6.2f} / {d['ood_score']:6.2f} | "
-                f"{nn['id_score']:7.2f} / {nn['ood_score']:7.2f} | "
-                f"{d['ood_vs_nn']:+6.2f} {win} | {d['compression_x']:5.0f}x"
+                f"{d['track']:9s} | {name:16s} | {cb:>12s} | "
+                f"{d['id_score']:5.1f} / {d['ood_score']:5.1f} | "
+                f"{nn['id_score']:5.1f} / {nn['ood_score']:5.1f} | "
+                f"{h['lcu']:5.1f} | "
+                f"{h['hli']:5.2f}[{h['grade']:>2s}] ({h['hli_q']:4.1f}/{h['hli_p']:4.1f}/{h['hli_e']:4.1f})"
             )
-        print("-" * 98)
+        print("-" * 108)
         s = res["summary"]
         print(
-            f"OVERALL [{res['tier']:14s}] | {_fmt_bytes(s['mean_bytes']):>10s} | "
-            f"{s['mean_id']:6.2f} / {s['mean_ood']:6.2f} | "
-            f"{s['nn_mean_id']:7.2f} / {s['nn_mean_ood']:7.2f} | "
-            f"{s['ood_margin_vs_nn']:+6.2f} ({s['nn_ood_wins']}/{s['total_tasks']} OOD WINS, {s['compression_x']}x smaller!)"
+            f"OVERALL [{res['tier']:14s}] | {_fmt_bytes(s['mean_bytes']):>12s} | "
+            f"{s['mean_id']:5.1f} / {s['mean_ood']:5.1f} | "
+            f"{s['nn_mean_id']:5.1f} / {s['nn_mean_ood']:5.1f} | "
+            f"{s['mean_lcu']:5.1f} | "
+            f"HLI={s['mean_hli']:.2f} (Q={s['mean_hli_q']:.1f} P={s['mean_hli_p']:.1f} E={s['mean_hli_e']:.1f} | {s['nn_ood_wins']}/{s['total_tasks']} WINS, {s['compression_x']}x)"
         )
         if args.out:
             out_p = Path(args.out)
