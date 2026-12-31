@@ -1,6 +1,11 @@
 <div align="center">
 
-<h1>NanoHeuristic</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo_wordmark_dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo_wordmark_light.svg" />
+  <img alt="NanoHeuristic Logo" src="assets/brand/logo_wordmark_dark.svg" width="540" />
+</picture>
+
 <h3>基于 Heuristic Learning Index (HLI) 的「简单 · 实效 · 合规」启发式代码学习评估体系<br/><sub>16 项真实竞技场对决 8 大深度神经网络家族 · 统一综合评估「Learning 过程总消耗 × 程序大小代码量 × 最终盲测泛化效果」</sub></h3>
 
 <p>

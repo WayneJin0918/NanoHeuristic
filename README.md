@@ -1,6 +1,11 @@
 <div align="center">
 
-<h1>NanoHeuristic</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo_wordmark_dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo_wordmark_light.svg" />
+  <img alt="NanoHeuristic Logo" src="assets/brand/logo_wordmark_dark.svg" width="540" />
+</picture>
+
 <h3>Simple, Practical &amp; Compliant Heuristic Learning Evaluation via the Heuristic Learning Index (HLI)<br/><sub>16 Real Arenas vs. 8 Deep Learning Architecture Families · Jointly Evaluating Total Learning Cost (LCU) × Program Size (Bytes &amp; Zlib MDL) × Blind-OOD Effectiveness</sub></h3>
 
 <p>
