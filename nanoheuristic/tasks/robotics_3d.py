@@ -1,13 +1,15 @@
-"""Real 3D MuJoCo Whole-Body & Dexterous Robotics Arenas vs. Trained [256, 256] PyTorch Neural Policies (`track = "robotics"`).
+"""Real 3D MuJoCo Whole-Body, Household Arm & Dexterous Robotics Arenas vs. Trained [256, 256] PyTorch Neural Policies (`track = "robotics"`).
 
-7 Hardcore 3D MuJoCo Embodied Physics Benchmarks:
-1. `humanoid_run`    — 17-DoF 3D `Humanoid-v5` (348-D obs) bipedal walk-to-sprint under 25N 3D torso push OOD
-2. `cheetah_sprint`  — 6-DoF `HalfCheetah-v5` high-speed bounding gallop under +30% payload & slippery floor OOD
-3. `walker_biped`    — 6-DoF `Walker2d-v5` dynamic bipedal running under +30% payload & slippery floor OOD
-4. `adroit_door`     — 28-DoF 3D ShadowHand articulated latch twisting & door opening (`2.2x` stiff hinge/latch OOD)
-5. `adroit_hammer`   — 26-DoF 3D ShadowHand hammer pickup, power-grasp & nail driving (`1.4x` heavy hammer OOD)
-6. `adroit_relocate` — 30-DoF 3D ShadowHand 5-finger sphere caging & 3D goal relocation (`1.4x` heavy slippery ball OOD)
-7. `dactyl_tactile`  — 20-DoF OpenAI Dactyl ShadowHand + 92 tactile pads 3D cube rotation (`1.4x` heavy slippery cube OOD)
+9 Hardcore 3D MuJoCo Embodied Physics Benchmarks:
+1. `franka_kitchen`  — 9-DoF 3D Franka Emika Panda 3-Appliance Multi-Task Kitchen (`Microwave` + `Kettle` + `Slide Cabinet`)
+2. `ant_maze_nav`    — 8-DoF 3D Quadruped Walled-Labyrinth U-Maze Navigation (`AntMaze_UMazeDense-v5`, Cross-Wall U-Turn OOD)
+3. `humanoid_run`    — 17-DoF 3D `Humanoid-v5` (348-D obs) bipedal walk-to-sprint under 25N 3D torso push OOD
+4. `cheetah_sprint`  — 6-DoF `HalfCheetah-v5` high-speed bounding gallop under +30% payload & slippery floor OOD
+5. `walker_biped`    — 6-DoF `Walker2d-v5` dynamic bipedal running under +30% payload & slippery floor OOD
+6. `adroit_door`     — 28-DoF 3D ShadowHand articulated latch twisting & door opening (`2.2x` stiff hinge/latch OOD)
+7. `adroit_hammer`   — 26-DoF 3D ShadowHand hammer pickup, power-grasp & nail driving (`1.4x` heavy hammer OOD)
+8. `adroit_relocate` — 30-DoF 3D ShadowHand 5-finger sphere caging & 3D goal relocation (`1.4x` heavy slippery ball OOD)
+9. `dactyl_tactile`  — 20-DoF OpenAI Dactyl ShadowHand + 92 tactile pads 3D cube rotation (`1.4x` heavy slippery cube OOD)
 """
 
 from __future__ import annotations
@@ -38,8 +40,19 @@ def quat_angle_diff(q1: np.ndarray, q2: np.ndarray) -> float:
     return 2.0 * math.acos(dot)
 
 
+def get_mj_model_data(env: Any) -> tuple[Any, Any]:
+    """Extract underlying MuJoCo `(model, data)` across direct envs and hierarchical wrappers (`AntMaze`)."""
+    u = env.unwrapped
+    if hasattr(u, "model") and hasattr(u, "data"):
+        return u.model, u.data
+    au = u.ant_env.unwrapped
+    return au.model, au.data
+
+
 def flatten_obs(obs: Any) -> np.ndarray:
     if isinstance(obs, dict):
+        if isinstance(obs.get("achieved_goal"), dict):
+            return np.asarray(obs["observation"], dtype=np.float64)
         return np.concatenate([
             np.asarray(obs["observation"], dtype=np.float64),
             np.asarray(obs["achieved_goal"], dtype=np.float64),
@@ -49,11 +62,21 @@ def flatten_obs(obs: Any) -> np.ndarray:
 
 
 def apply_ood_physics(env: Any, task_name: str, seed: int) -> dict[str, float]:
-    """Apply deterministic blind-OOD 3D physical domain shifts; returns push metadata if any."""
+    """Apply deterministic blind-OOD 3D physical domain shifts; returns push/goal metadata if any."""
     rng = np.random.default_rng(seed + 77777)
-    m = env.unwrapped.model
+    m, _ = get_mj_model_data(env)
 
-    if task_name == "adroit_door":
+    if task_name == "franka_kitchen":
+        for jn in ("microwave", "slide_cabinet"):
+            dof = m.jnt_dofadr[m.joint(jn).id]
+            m.dof_damping[dof] *= float(rng.uniform(2.2, 2.9))
+            m.dof_frictionloss[dof] = max(0.5, float(m.dof_frictionloss[dof])) * float(rng.uniform(1.8, 2.5))
+        m.body_mass[m.body("kettle").id] *= float(rng.uniform(1.4, 1.8))
+    elif task_name == "ant_maze_nav":
+        m.body_mass[1] *= float(rng.uniform(1.18, 1.32))
+        for gid in range(m.ngeom):
+            m.geom_friction[gid, 0] *= float(rng.uniform(0.74, 0.85))
+    elif task_name == "adroit_door":
         for jname in ("door_hinge", "latch"):
             jid = m.joint(jname).id
             m.jnt_stiffness[jid] *= float(rng.uniform(1.8, 2.5))
@@ -89,9 +112,32 @@ def apply_ood_physics(env: Any, task_name: str, seed: int) -> dict[str, float]:
 
 
 def make_robotics_env(task_name: str, env_id: str, ood: bool, seed: int) -> tuple[Any, np.ndarray, dict[str, float]]:
-    env = gym.make(env_id)
+    if task_name == "franka_kitchen":
+        env = gym.make(env_id, tasks_to_complete=["microwave", "kettle", "slide cabinet"])
+    else:
+        env = gym.make(env_id)
     meta = apply_ood_physics(env, task_name, seed) if ood else {}
     raw_obs, _ = env.reset(seed=seed)
+    if task_name == "ant_maze_nav" and ood:
+        rng = np.random.default_rng(seed + 88888)
+        sy = float(raw_obs["achieved_goal"][1])
+        gx = float(rng.uniform(-4.2, -1.2))
+        gy = float(rng.uniform(-4.3, -3.5)) if sy >= 0.0 else float(rng.uniform(3.5, 4.3))
+        new_goal = np.array([gx, gy], dtype=np.float64)
+        env.unwrapped.goal = new_goal
+        raw_obs["desired_goal"] = new_goal.copy()
+        m, d_mj = get_mj_model_data(env)
+        for bid in range(m.nbody):
+            if "target" in (m.body(bid).name or ""):
+                m.body_pos[bid, 0], m.body_pos[bid, 1] = gx, gy
+        for sid in range(m.nsite):
+            if "target" in (m.site(sid).name or ""):
+                m.site_pos[sid, 0], m.site_pos[sid, 1] = gx, gy
+        for gid in range(m.ngeom):
+            if "target" in (m.geom(gid).name or ""):
+                m.geom_pos[gid, 0], m.geom_pos[gid, 1] = gx, gy
+        import mujoco
+        mujoco.mj_forward(m, d_mj)
     return env, flatten_obs(raw_obs), meta
 
 
@@ -106,8 +152,11 @@ def make_robotics_nn_policy(task_name: str) -> Any:
     w1, b1 = w[f"{task_name}_w1"], w[f"{task_name}_b1"]
     w2, b2 = w[f"{task_name}_w2"], w[f"{task_name}_b2"]
     w3, b3 = w[f"{task_name}_w3"], w[f"{task_name}_b3"]
-    max_st = {"adroit_door": 200, "adroit_hammer": 250, "adroit_relocate": 200, "dactyl_tactile": 100}.get(task_name, 400)
-    per = 6.0 if task_name == "cheetah_sprint" else (7.5 if task_name == "dactyl_tactile" else 22.0)
+    max_st = {
+        "franka_kitchen": 280, "ant_maze_nav": 700,
+        "adroit_door": 200, "adroit_hammer": 250, "adroit_relocate": 200, "dactyl_tactile": 100,
+    }.get(task_name, 400)
+    per = {"cheetah_sprint": 6.0, "dactyl_tactile": 7.5, "ant_maze_nav": 10.0}.get(task_name, 22.0)
     lim = 0.4 if task_name == "humanoid_run" else 1.0
 
     class _TrainedNNPolicy:
@@ -576,4 +625,154 @@ class DactylTactileTask(_MuJoCoRoboticsTask):
         return TaskEvalResult(
             self.name, split, float(np.mean(per_seed)), per_seed, (elapsed / max(steps, 1)) * 1000.0,
             {"success_rate": round(succs / len(seeds) * 100.0, 1), "mean_final_deg": round(float(np.mean(fin_degs)), 2)},
+        )
+
+
+@register_task
+class FrankaKitchenTask(_MuJoCoRoboticsTask):
+    name = "franka_kitchen"
+    env_id = "FrankaKitchen-v1"
+    domain = "9-DoF 3D Franka Panda 3-Appliance Multi-Task Kitchen vs 84K-Param Neural Policy"
+    max_steps = 300
+    act_dim = 9
+    target_latency_ms = 0.45
+    interface_hint = (
+        "Define `class Policy` with `reset(self, info)` and `act(self, obs: np.ndarray, step: int) -> np.ndarray` "
+        "of shape (9,) in [-1, 1] (`[dq_arm(7)/2.0, finger_1, finger_2]`). `obs` is (59,): `[panda_qpos(9), panda_qvel(9), "
+        "obj_qpos(21), obj_qvel(20)]` (`slide_cabinet = obs[28]`, `microwave = obs[31]`, `kettle_xy = obs[32:34]`). "
+        "Complete ALL 3 appliances (`microwave`, `kettle`, `slide cabinet`) in one continuous rollout under 2.5x stiff OOD hinges!"
+    )
+    kit = (
+        "HeuristicKit [9-DoF Franka Emika Panda — Analytical 7-DoF FK/Jacobian + 3-Appliance Contact Automaton]:\n"
+        "1. Use exact 7-DoF Panda Forward Kinematics & Damped-Least-Squares Jacobian `panda_dls_ik(q7, target_xyz)` with null-space posture.\n"
+        "2. Track the circular microwave handle arc `panda_microwave_handle(micro_q)` until `micro_q <= -0.74`, then lift & push "
+        "`kettle` to `(-0.23, 0.75)`, then slide the overhead cabinet `obs[28] >= 0.37` with closed-loop re-grasp on slip!"
+    )
+
+    def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+        if diag.get("mean_appliances_completed", 0) < 2.5:
+            return ["Fewer than 3 appliances completed: chain `microwave` circular hinge pull -> `kettle` grasp & burner slide -> `slide cabinet` via `panda_dls_ik` with re-grasp reflex on slip!"]
+        return []
+
+    def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+        cls, err = self.get_policy_cls(module)
+        if err:
+            err.split = split
+            return err
+        ood = split == "ood"
+        seeds = OOD_SEEDS if ood else ID_SEEDS
+        per_seed, done_counts = [], []
+        steps, elapsed = 0, 0.0
+        for seed in seeds:
+            env, obs, _ = make_robotics_env(self.name, self.env_id, ood=ood, seed=seed)
+            pol = cls()
+            if hasattr(pol, "reset"):
+                pol.reset({"nu": 9, "max_steps": self.max_steps})
+            best_m, best_k, best_s = 0.0, 0.0, 0.0
+            done_set: set[str] = set()
+            for step in range(self.max_steps):
+                t0 = time.perf_counter()
+                try:
+                    act = np.asarray(pol.act(obs.copy(), step), dtype=np.float64).reshape(-1)
+                except Exception as exc:
+                    env.close()
+                    return TaskEvalResult(self.name, split, error=f"Runtime error: {exc}")
+                elapsed += time.perf_counter() - t0
+                steps += 1
+                if act.shape != (9,):
+                    env.close()
+                    return TaskEvalResult(self.name, split, error=f"Expected (9,), got {act.shape}")
+                raw_obs, _, term, trunc, info = env.step(np.clip(act, -1.0, 1.0))
+                obs = flatten_obs(raw_obs)
+                for c in info.get("episode_task_completions", []):
+                    done_set.add(c)
+                best_m = max(best_m, min(1.0, max(0.0, -float(obs[31])) / 0.75))
+                best_k = max(best_k, max(0.0, 1.0 - max(0.0, float(np.linalg.norm(obs[32:34] - np.array([-0.23, 0.75]))) - 0.08) / 0.35))
+                best_s = max(best_s, min(1.0, max(0.0, float(obs[28])) / 0.37))
+                if len(done_set) == 3 or term or trunc:
+                    break
+            env.close()
+            sc = (55.0 / 3.0) * (best_m + best_k + best_s) + 15.0 * len(done_set)
+            per_seed.append(float(np.clip(sc, 0.0, 100.0)))
+            done_counts.append(len(done_set))
+        return TaskEvalResult(
+            self.name, split, float(np.mean(per_seed)), per_seed, (elapsed / max(steps, 1)) * 1000.0,
+            {"mean_appliances_completed": round(float(np.mean(done_counts)), 2), "full_3of3_rate": round(sum(c == 3 for c in done_counts) / len(seeds) * 100.0, 1)},
+        )
+
+
+@register_task
+class AntMazeNavTask(_MuJoCoRoboticsTask):
+    name = "ant_maze_nav"
+    env_id = "AntMaze_UMazeDense-v5"
+    domain = "8-DoF 3D Quadruped Walled-Labyrinth U-Maze vs 97K-Param Goal-Conditioned Policy"
+    max_steps = 700
+    act_dim = 8
+    target_latency_ms = 0.35
+    interface_hint = (
+        "Define `class Policy` with `reset(self, info)` and `act(self, obs: np.ndarray, step: int) -> np.ndarray` "
+        "of shape (8,) in [-1, 1]. `obs` is (109,): `[ant_obs(105), xy_pos(105:107), desired_goal_xy(107:109)]`. "
+        "Note `ant.xml` actuator order is `[Leg4(0:2), Leg1(2:4), Leg2(4:6), Leg3(6:8)]` while `obs[5:13]` starts at `Leg1`! "
+        "OOD places goals across the 3D center brick wall (`x in [-6, 2], y in [-2, 2]`) with +25% payload & slippery floor."
+    )
+    kit = (
+        "HeuristicKit [8-DoF 3D Quadruped Maze — Topological U-Corridor Waypoint Graph + Spot Posture Trot]:\n"
+        "1. Direct Euclidean goal-seeking slams into the 3D center wall (`x <= 2, |y| <= 2`); route monotonically along the "
+        "U-corridor centerline `(y=+4.1 -> x=+4.15 -> y=-4.1)` with inner-corner repulsion.\n"
+        "2. Drive `quadruped_holonomic_trot(obs[:105], vx_w, vy_w, step)` using quaternion body-frame tilt leveling (`R_zz = 1 - 2*(qx^2 + qy^2)`)."
+    )
+
+    def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+        if diag.get("success_rate", 0) < 85:
+            return ["Quadruped stalled against 3D U-maze wall or flipped: route via U-corridor waypoints `(-4,4.1)->(4.15,4.1)->(4.15,-4.1)->(-4,-4.1)` and cap torque `0.78` with quaternion tilt leveling!"]
+        return []
+
+    def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+        cls, err = self.get_policy_cls(module)
+        if err:
+            err.split = split
+            return err
+        ood = split == "ood"
+        seeds = OOD_SEEDS if ood else ID_SEEDS
+        per_seed, min_dists, succs = [], [], 0
+        steps, elapsed = 0, 0.0
+        for seed in seeds:
+            env, obs, _ = make_robotics_env(self.name, self.env_id, ood=ood, seed=seed)
+            goal = obs[107:109].copy()
+            init_d = max(1.5, float(np.linalg.norm(obs[105:107] - goal)))
+            pol = cls()
+            if hasattr(pol, "reset"):
+                pol.reset({"nu": 8, "max_steps": self.max_steps})
+            min_d, first_succ = init_d, None
+            for step in range(self.max_steps):
+                t0 = time.perf_counter()
+                try:
+                    act = np.asarray(pol.act(obs.copy(), step), dtype=np.float64).reshape(-1)
+                except Exception as exc:
+                    env.close()
+                    return TaskEvalResult(self.name, split, error=f"Runtime error: {exc}")
+                elapsed += time.perf_counter() - t0
+                steps += 1
+                if act.shape != (8,):
+                    env.close()
+                    return TaskEvalResult(self.name, split, error=f"Expected (8,), got {act.shape}")
+                raw_obs, _, term, trunc, _ = env.step(np.clip(act, -1.0, 1.0))
+                obs = flatten_obs(raw_obs)
+                obs[107:109] = goal
+                d = float(np.linalg.norm(obs[105:107] - goal))
+                min_d = min(min_d, d)
+                if d <= 0.65 and first_succ is None:
+                    first_succ = step + 1
+                    break
+                if term or trunc:
+                    break
+            env.close()
+            prog = 70.0 * max(0.0, 1.0 - max(0.0, min_d - 0.55) / init_d)
+            bonus = (20.0 + 10.0 * (1.0 - first_succ / float(self.max_steps))) if first_succ else 0.0
+            per_seed.append(float(np.clip(prog + bonus, 0.0, 100.0)))
+            min_dists.append(min_d)
+            succs += int(first_succ is not None)
+        return TaskEvalResult(
+            self.name, split, float(np.mean(per_seed)), per_seed, (elapsed / max(steps, 1)) * 1000.0,
+            {"success_rate": round(succs / len(seeds) * 100.0, 1), "mean_min_goal_dist_m": round(float(np.mean(min_dists)), 2)},
         )

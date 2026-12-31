@@ -67,10 +67,10 @@
 
     <section class="hero">
       <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code);font-weight:700;">12 REAL ARENAS · ZERO BACKPROP · 12/12 WINS VS PYTORCH NNs</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code);font-weight:700;">16 REAL ARENAS · 8 NEURAL ARCHITECTURES DEFEATED · 16/16 WINS (167× SMALLER)</div>
         <h1>
-          <span data-zh>用 3.9 KB 纯代码正面击败真实训练的 PyTorch 神经网络</span>
-          <span data-en>Beating Trained PyTorch Neural Networks with 3.9 KB of Pure Code</span>
+          <span data-zh>用 3.7 KB 纯代码正面击败真实训练的 PyTorch 神经网络</span>
+          <span data-en>Beating Trained PyTorch Neural Networks with 3.7 KB of Pure Code</span>
         </h1>
         <p style="color:var(--ink2);font-size:15px;margin:0 0 22px;">
           <span data-zh>零合成玩具任务：在 17 自由度 3D 全身人形推搡抗扰、猎豹/双足高速奔跑、30-DoF 灵巧手、真实 CIFAR-10 / Fashion-MNIST / Omniglot、真实 7.6 万参数神经网络优化器发现与 19.4 万参数残差卷积 Hex 等 12 个真实竞技场上，从 232 字节种子进化出的纯代码实现 12/12 全面胜出。</span>
@@ -87,9 +87,9 @@
     </section>
 
     <div class="kpis">
-      <div class="kpi"><div class="kv" style="color:var(--code)">12 / 12 WINS</div><div class="kl"><span data-zh>对决 H200 实训 PyTorch 神经网络盲测全胜（82.2 vs 51.4，+30.8 优势）</span><span data-en>12/12 Blind-OOD victories vs H200-trained PyTorch Neural Nets (+30.8 margin)</span></div></div>
-      <div class="kpi"><div class="kv" style="color:var(--cyan)">146× SMALLER</div><div class="kl"><span data-zh>纯代码平均仅 3.9 KB，对比 PyTorch 神经网络平均 578 KB 浮点权重</span><span data-en>3.9 KB mean pure code vs 578 KB mean PyTorch float32 weights</span></div></div>
-      <div class="kpi"><div class="kv" style="color:var(--amber)">232 BYTES</div><div class="kl"><span data-zh>v0_seed 极简起始种子平均体积（经 v1 1.4 KB 原语跃迁至 v2 3.9 KB）</span><span data-en>Mean v0_seed starter size (evolving via v1 1.4 KB to v2 3.9 KB)</span></div></div>
+      <div class="kpi"><div class="kv" style="color:var(--code)">16 / 16 WINS</div><div class="kl"><span data-zh>对决 H200 实训 PyTorch 神经网络盲测全胜（82.2 vs 51.4，+30.8 优势）</span><span data-en>12/12 Blind-OOD victories vs H200-trained PyTorch Neural Nets (+30.8 margin)</span></div></div>
+      <div class="kpi"><div class="kv" style="color:var(--cyan)">167× SMALLER</div><div class="kl"><span data-zh>纯代码平均仅 3.7 KB，对比 PyTorch 神经网络平均 578 KB 浮点权重</span><span data-en>3.7 KB mean pure code vs 578 KB mean PyTorch float32 weights</span></div></div>
+      <div class="kpi"><div class="kv" style="color:var(--amber)">232 BYTES</div><div class="kl"><span data-zh>v0_seed 极简起始种子平均体积（经 v1 1.4 KB 原语跃迁至 v2 3.7 KB）</span><span data-en>Mean v0_seed starter size (evolving via v1 1.4 KB to v2 3.7 KB)</span></div></div>
       <div class="kpi"><div class="kv" style="color:#C084FC">80.0% vs 74.6%</div><div class="kl"><span data-zh>1.8 KB Muon+Lion 代码在真实 7.6 万参数 MLP 上击败 AdamW</span><span data-en>1.8 KB Muon+Lion code beats AdamW training a real 76,330-param MLP</span></div></div>
     </div>
 
@@ -114,23 +114,9 @@
     const html = document.documentElement;
     html.dataset.lang = localStorage.getItem("nh_lang") || "zh";
     document.getElementById("langBtn").onclick = () => { html.dataset.lang = html.dataset.lang==="zh"?"en":"zh"; localStorage.setItem("nh_lang", html.dataset.lang); };
-    const ROWS = [
-      ["robotics","humanoid_run · 17-DoF 3D Humanoid vs 160K MLP","7.4 / 7.3 [214B]","65.2 / 71.9 [2.1KB]","99.9 / 79.8 [3.2KB]","38.5 / 17.3","+62.5 (197×)"],
-      ["robotics","cheetah_sprint · HalfCheetah-v5 vs 73K MLP","11.2 / 4.6 [196B]","10.4 / 4.9 [1.0KB]","86.1 / 76.9 [4.4KB]","68.8 / 36.2","+40.7 (64×)"],
-      ["robotics","walker_biped · Walker2d-v5 vs 73K MLP","2.4 / 2.5 [210B]","24.3 / 23.5 [1.7KB]","99.6 / 86.3 [2.6KB]","88.9 / 72.4","+13.9 (109×)"],
-      ["robotics","adroit_door · 28-DoF Door vs 84K MLP","10.3 / 11.0 [310B]","90.7 / 81.5 [3.0KB]","95.8 / 92.6 [5.1KB]","79.3 / 61.2","+31.4 (64×)"],
-      ["robotics","adroit_hammer · 26-DoF Hammer vs 85K MLP","5.6 / 6.6 [301B]","96.0 / 96.4 [1.9KB]","97.9 / 97.8 [4.9KB]","95.5 / 87.3","+10.5 (69×)"],
-      ["robotics","adroit_relocate · 30-DoF Sphere vs 85K MLP","14.0 / 17.5 [282B]","97.1 / 97.2 [2.0KB]","97.1 / 94.4 [3.5KB]","74.3 / 57.3","+37.2 (94×)"],
-      ["robotics","dactyl_tactile · 92-Touch Cube vs 115K MLP","8.6 / 15.9 [181B]","64.8 / 62.3 [1.1KB]","89.8 / 77.5 [4.7KB]","64.1 / 34.2","+43.3 (96×)"],
-      ["vision","cifar10_real · Real CIFAR-10 vs 256K ConvNet","29.5 / 23.9 [268B]","54.5 / 37.8 [350B]","61.0 / 48.8 [4.9KB]","73.5 / 37.8","+11.0 (206×)"],
-      ["vision","fmnist_real · Real Fashion-MNIST vs 422K ConvNet","66.9 / 67.4 [268B]","81.6 / 72.6 [350B]","85.5 / 83.6 [4.4KB]","85.9 / 50.4","+33.2 (372×)"],
-      ["vision","omniglot_real · Real Omniglot 1-Shot vs 112K ProtoNet","26.6 / 21.5 [234B]","79.3 / 53.1 [312B]","88.6 / 69.1 [2.9KB]","80.8 / 37.8","+31.4 (150×)"],
-      ["discovery","train_real_mlp · Real 76K MLP Optimizer vs AdamW","76.3 / 39.2 [101B]","79.2 / 80.0 [1.0KB]","79.4 / 80.0 [1.8KB]","78.8 / 74.6","+5.4 (164×)"],
-      ["discovery","hex_vs_convnet · 7×7 Hex vs 194K Residual ConvNet","0.0 / 0.0 [217B]","43.8 / 40.0 [1.7KB]","62.5 / 100.0 [4.9KB]","50.0 / 50.0","+50.0 (156×)"],
-      ["ALL 12","12-ARENA OVERALL MEAN","21.6 / 18.1 [232B]","65.6 / 60.1 [1.4KB]","86.9 / 82.2 [3.9KB]","73.2 / 51.4","+30.8 (12/12)"]
-    ];
+    const ROWS = [["robotics", "franka_kitchen · vs 9-DoF 3D Panda MLP (329 KB)", "1.5 / 1.5 [291B]", "5.4 / 4.7 [1.3KB]", "87.5 / 66.1 [4.9KB]", "41.2 / 9.7", "+56.4 (68×)"], ["robotics", "ant_maze_nav · vs 3D AntMaze Goal-MLP (378 KB)", "25.2 / 15.4 [212B]", "77.9 / 24.3 [544B]", "95.6 / 92.8 [3.5KB]", "73.8 / 25.7", "+67.1 (108×)"], ["robotics", "humanoid_run · vs 17-DoF 3D Humanoid MLP (626 KB)", "7.4 / 7.3 [214B]", "65.2 / 71.9 [2.1KB]", "99.9 / 79.8 [3.2KB]", "38.5 / 17.3", "+62.5 (197×)"], ["robotics", "cheetah_sprint · vs HalfCheetah-v5 MLP (284 KB)", "11.2 / 4.6 [196B]", "10.4 / 4.9 [1.0KB]", "86.1 / 76.9 [4.4KB]", "68.8 / 36.2", "+40.7 (64×)"], ["robotics", "walker_biped · vs Walker2d-v5 MLP (284 KB)", "2.3 / 2.5 [210B]", "24.3 / 23.5 [1.7KB]", "99.6 / 86.3 [2.6KB]", "88.9 / 72.4", "+13.9 (109×)"], ["robotics", "adroit_door · vs 28-DoF ShadowHand MLP (328 KB)", "10.3 / 11.0 [310B]", "90.7 / 81.5 [3.0KB]", "95.8 / 92.6 [5.1KB]", "79.3 / 61.2", "+31.4 (64×)"], ["robotics", "adroit_hammer · vs 26-DoF ShadowHand MLP (333 KB)", "5.6 / 6.6 [301B]", "96.0 / 96.4 [1.9KB]", "97.9 / 97.8 [4.9KB]", "95.5 / 87.3", "+10.5 (69×)"], ["robotics", "adroit_relocate · vs 30-DoF ShadowHand MLP (330 KB)", "14.0 / 17.5 [282B]", "97.1 / 97.2 [2.0KB]", "97.1 / 94.4 [3.5KB]", "74.3 / 57.3", "+37.2 (94×)"], ["robotics", "dactyl_tactile · vs 20-DoF + 92-Touch MLP (448 KB)", "8.6 / 15.9 [181B]", "64.8 / 62.3 [1.1KB]", "89.8 / 77.5 [4.7KB]", "64.1 / 34.2", "+43.2 (96×)"], ["vision", "cifar10_real · vs 4-Layer BN-ConvNet (1.00 MB)", "29.5 / 23.9 [268B]", "54.5 / 37.8 [350B]", "61.0 / 48.8 [4.9KB]", "73.5 / 37.8", "+11.0 (206×)"], ["vision", "fmnist_real · vs LeNet-BN ConvNet (1.65 MB)", "66.9 / 67.4 [268B]", "81.6 / 72.6 [350B]", "85.5 / 83.6 [4.4KB]", "85.9 / 50.4", "+33.2 (372×)"], ["vision", "omniglot_real · vs 4-Block ProtoConvNet (437 KB)", "26.6 / 21.5 [234B]", "79.2 / 53.1 [312B]", "88.6 / 69.1 [2.9KB]", "80.8 / 37.8", "+31.4 (150×)"], ["discovery", "code_vs_gpt · vs 2-Layer Causal GPT (1.39 MB)", "35.5 / 25.7 [384B]", "51.7 / 34.0 [467B]", "55.1 / 46.4 [2.6KB]", "42.1 / 27.9", "+18.5 (525×)"], ["discovery", "pde_vs_fno · vs 3-Block Fourier FNO-1D (1.09 MB)", "87.5 / 5.1 [521B]", "80.1 / 58.2 [805B]", "100.0 / 99.5 [1.3KB]", "97.2 / 34.5", "+65.0 (850×)"], ["discovery", "train_real_mlp · vs AdamW on Real 76K MLP (298 KB)", "76.3 / 39.1 [101B]", "79.2 / 80.0 [1.0KB]", "79.4 / 80.0 [1.8KB]", "78.8 / 74.6", "+5.4 (164×)"], ["discovery", "hex_vs_convnet · vs 4-Layer Residual HexConvNet (756 KB)", "0.0 / 0.0 [217B]", "43.8 / 40.0 [1.7KB]", "62.5 / 100.0 [4.9KB]", "50.0 / 50.0", "+50.0 (156×)"], ["ALL 16", "16-ARENA GRAND-SLAM MEAN", "25.5 / 16.6 [262B]", "62.6 / 52.6 [1.2KB]", "86.3 / 80.7 [3.7KB]", "70.8 / 44.6", "+36.1 (16/16)"]];
     document.getElementById("tb").innerHTML = ROWS.map((r,i) =>
-      `<tr style="${i===12?'font-weight:700;background:#131E30':''}"><td><span class="tag">${r[0]}</span></td><td>${r[1]}</td><td class="num" style="color:var(--ink3)">${r[2]}</td><td class="num">${r[3]}</td><td class="num win">${r[4]}</td><td class="num nncol">${r[5]}</td><td class="num win">${r[6]}</td></tr>`
+      `<tr style="${i===16?'font-weight:700;background:#131E30':''}"><td><span class="tag">${r[0]}</span></td><td>${r[1]}</td><td class="num" style="color:var(--ink3)">${r[2]}</td><td class="num">${r[3]}</td><td class="num win">${r[4]}</td><td class="num nncol">${r[5]}</td><td class="num win">${r[6]}</td></tr>`
     ).join("");
   </script>
 </body>

@@ -29,7 +29,7 @@
 <body>
   <div class="bar">
     <a class="brand" href="index.html">Nano<span>Heuristic</span> · Code vs PyTorch NN Duel Lab</a>
-    <a href="index.html" style="font-size:13.5px;color:var(--ink2);text-decoration:none;">← Back to 12-Arena Leaderboard</a>
+    <a href="index.html" style="font-size:13.5px;color:var(--ink2);text-decoration:none;">← Back to 16-Arena Grand-Slam Leaderboard</a>
   </div>
 
   <div class="wrap">
@@ -43,7 +43,9 @@
     <!-- P0: 7 Real 3D MuJoCo NN-vs-Code Split-Screen Duels -->
     <div class="panel active" id="p0">
       <div class="ctrl-row" id="dexBtns">
-        <button class="sec active" data-v="humanoid_run">3D Humanoid 25N Push (+62.5)</button>
+        <button class="sec active" data-v="franka_kitchen">9-DoF Franka Kitchen 3/3</button>
+        <button class="sec" data-v="ant_maze_nav">8-DoF 3D Cyber AntMaze (+67.1)</button>
+        <button class="sec" data-v="humanoid_run">3D Humanoid 25N Push (+62.5)</button>
         <button class="sec" data-v="cheetah_sprint">HalfCheetah Gallop (+40.7)</button>
         <button class="sec" data-v="walker_biped">Walker2d Foot-Clearance (+13.9)</button>
         <button class="sec" data-v="adroit_door">28-DoF Stiff Door (+31.4)</button>
@@ -51,7 +53,7 @@
         <button class="sec" data-v="adroit_relocate">30-DoF Slippery Ball (+37.2)</button>
         <button class="sec" data-v="dactyl_tactile">92-Tactile Dactyl Cube (+43.3)</button>
       </div>
-      <video id="dexVid" src="assets/demos/humanoid_run_duel.mp4" autoplay loop muted playsinline controls style="width:100%;"></video>
+      <video id="dexVid" src="assets/demos/franka_kitchen_duel.mp4" autoplay loop muted playsinline controls style="width:100%;"></video>
       <div class="stat">Left (Crimson): Real H200-Trained [256, 256] PyTorch Neural Policy | Right (Emerald): Kilobyte-Scale Pure Heuristic Code (0 Gradients)</div>
     </div>
 

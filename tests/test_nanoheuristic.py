@@ -1,4 +1,4 @@
-"""Unit tests for NanoHeuristic 2.0 (12 Real Code-vs-Neural-Net Arenas across 3 Tracks)."""
+"""Unit tests for NanoHeuristic 2.0 (16 Real Grand-Slam Code-vs-Neural-Net Arenas across 3 Tracks)."""
 
 from __future__ import annotations
 
@@ -18,11 +18,11 @@ BASELINE_DIR = ROOT / "nanoheuristic" / "solutions" / "baseline"
 BENCH_DIR = ROOT / "benchmarks"
 
 
-def test_12_arena_3_track_registry_with_nn_opponents() -> None:
-    assert len(TASK_REGISTRY) == 12
-    assert len(tasks_for_track("robotics")) == 7
+def test_16_arena_3_track_registry_with_nn_opponents() -> None:
+    assert len(TASK_REGISTRY) == 16
+    assert len(tasks_for_track("robotics")) == 9
     assert len(tasks_for_track("vision")) == 3
-    assert len(tasks_for_track("discovery")) == 2
+    assert len(tasks_for_track("discovery")) == 4
     for name, task in TASK_REGISTRY.items():
         nn = task.nn_opponent
         assert nn["params"] > 50000 and nn["weight_bytes"] > 200000, f"Invalid NN opponent for {name}"
@@ -36,9 +36,9 @@ def test_integrity_guard_blocks_neural_gd_and_measures_bytes() -> None:
     assert rep.passed and rep.code_bytes > 10 and rep.parsimony_score == 100.0
 
 
-def test_seed_baseline_12arena_duel_and_failure_slicer() -> None:
+def test_seed_baseline_16arena_duel_and_failure_slicer() -> None:
     suite = evaluate_suite(BASELINE_DIR, tier="v0_seed", track="all", include_ood=True)
-    assert len(suite["tasks"]) == 12
+    assert len(suite["tasks"]) == 16
     assert suite["summary"]["mean_bytes"] <= 350
     for name, d in suite["tasks"].items():
         assert d["integrity"]["passed"] and d["error"] is None
@@ -48,6 +48,8 @@ def test_seed_baseline_12arena_duel_and_failure_slicer() -> None:
 
 
 def test_saved_benchmarks_pass_verifier() -> None:
-    for p in sorted(BENCH_DIR.glob("v4*.json")):
+    paths = sorted(BENCH_DIR.glob("v5*.json"))
+    assert len(paths) == 3
+    for p in paths:
         ok, msg = verify_submission(p)
         assert ok, msg

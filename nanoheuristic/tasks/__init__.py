@@ -1,4 +1,4 @@
-"""12-Arena Code-vs-Neural-Net Heuristic Learning Suite across 3 Real Tracks (`robotics`, `vision`, `discovery`)."""
+"""16-Arena Grand-Slam Code-vs-Neural-Net Heuristic Learning Suite across 3 Real Tracks (`robotics`, `vision`, `discovery`)."""
 
 from nanoheuristic.tasks import discovery_real as _disc
 from nanoheuristic.tasks import robotics_3d as _rob

@@ -1,8 +1,8 @@
 """Studio-Grade Real-3D MuJoCo GPU-EGL Duel Renderer (`Trained PyTorch Neural Policy` vs `Pure Heuristic Code`).
 
-Supports all 7 Real-3D MuJoCo Robotics Arenas (`humanoid_run` 17-DoF 3D Humanoid, `cheetah_sprint`
-HalfCheetah-v5, `walker_biped` Walker2d-v5, `adroit_door`, `adroit_hammer`, `adroit_relocate`, `dactyl_tactile`),
-including `--vs-nn` split-screen duels rolling out the real `[256, 256]` PyTorch Neural Network Policy!
+Supports all 9 Real-3D MuJoCo Robotics Arenas (`franka_kitchen` 9-DoF 3D Panda Kitchen, `ant_maze_nav` 8-DoF 3D
+Quadruped Cyber-Labyrinth, `humanoid_run` 17-DoF 3D Humanoid, `cheetah_sprint`, `walker_biped`, `adroit_door`,
+`adroit_hammer`, `adroit_relocate`, `dactyl_tactile`), including `--vs-nn` split-screen duels!
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from nanoheuristic.eval import load_solution_module
 from nanoheuristic.tasks import TASK_REGISTRY, get_nn_opponent
 from nanoheuristic.tasks.robotics_3d import (
     flatten_obs,
+    get_mj_model_data,
     make_robotics_env,
     make_robotics_nn_policy,
     quat_angle_diff,
@@ -31,6 +32,14 @@ _FONT_SANS = _REPO_ROOT / "assets" / "fonts" / "HankenGrotesk.ttf"
 _FONT_MONO = _REPO_ROOT / "assets" / "fonts" / "JetBrainsMono.ttf"
 
 _CAM_PRESETS: dict[str, dict[str, Any]] = {
+    "franka_kitchen": {
+        "main": {"lookat": (-0.22, 0.44, 2.05), "distance": 2.02, "azimuth": 126.0, "elevation": -19.0},
+        "pip": {"lookat": (-0.30, 0.56, 1.88), "distance": 0.92, "azimuth": 88.0, "elevation": -16.0},
+    },
+    "ant_maze_nav": {
+        "main": {"lookat": (0.0, -0.25, 0.40), "distance": 15.2, "azimuth": 90.0, "elevation": -58.0},
+        "pip": {"lookat": (0.0, 0.0, 0.55), "distance": 3.4, "azimuth": 115.0, "elevation": -36.0},
+    },
     "humanoid_run": {
         "main": {"lookat": (0.0, 0.0, 1.05), "distance": 3.25, "azimuth": 122.0, "elevation": -15.0},
         "pip": {"lookat": (0.0, 0.0, 0.55), "distance": 1.65, "azimuth": 88.0, "elevation": -12.0},
@@ -77,6 +86,26 @@ def _apply_studio_visuals(model: Any, task_name: str) -> None:
             rgba = model.geom_rgba[gid]
             if model.geom_type[gid] == mujoco.mjtGeom.mjGEOM_PLANE or (rgba[1] > 0.70 and rgba[1] > rgba[0] + 0.15):
                 model.geom_rgba[gid] = (0.07, 0.10, 0.16, 1.0)
+    elif task_name == "ant_maze_nav":
+        for gid in range(model.ngeom):
+            nm = model.geom(gid).name or ""
+            if "block" in nm:
+                model.geom_rgba[gid] = (0.13, 0.19, 0.30, 1.0)
+            elif model.geom_type[gid] == mujoco.mjtGeom.mjGEOM_PLANE:
+                model.geom_rgba[gid] = (0.06, 0.09, 0.14, 1.0)
+            elif "target" in nm:
+                model.geom_rgba[gid] = (0.06, 0.92, 0.68, 1.0)
+        for sid in range(model.nsite):
+            if "target" in (model.site(sid).name or ""):
+                model.site_rgba[sid] = (0.06, 0.92, 0.68, 0.95)
+    elif task_name == "franka_kitchen":
+        for gid in range(model.ngeom):
+            rgba = model.geom_rgba[gid]
+            bname = model.body(model.geom_bodyid[gid]).name or ""
+            if model.geom_type[gid] == mujoco.mjtGeom.mjGEOM_PLANE or (
+                rgba[0] > 0.80 and rgba[1] > 0.80 and rgba[2] > 0.82 and "panda" not in bname and "kettle" not in bname
+            ):
+                model.geom_rgba[gid] = (0.09, 0.13, 0.20, 1.0)
 
 
 def _replace_void_with_obsidian_gradient(rgb: np.ndarray) -> np.ndarray:
@@ -107,17 +136,24 @@ def _make_mj_camera(cfg: dict[str, Any]) -> mujoco.MjvCamera:
     return cam
 
 
-def _pip_focus_target(task_name: str, u: Any, obs: np.ndarray) -> np.ndarray:
+def _pip_focus_target(task_name: str, u: Any, mj_data: Any, obs: np.ndarray) -> np.ndarray:
+    if task_name == "franka_kitchen":
+        if float(obs[31]) > -0.74:
+            return np.array([-0.64, 0.50, 1.80], dtype=np.float64)
+        if float(np.linalg.norm(obs[32:34] - np.array([-0.23, 0.75]))) > 0.07:
+            return np.array([float(obs[32]), float(obs[33]), 1.78], dtype=np.float64)
+        return np.array([0.08, 0.60, 2.55], dtype=np.float64)
+    if task_name == "ant_maze_nav":
+        return np.array([float(obs[105]), float(obs[106]), 0.55], dtype=np.float64)
     if task_name == "adroit_door":
         return np.asarray(obs[32:35], dtype=np.float64)
     if task_name == "adroit_hammer":
-        return 0.5 * (u.data.site_xpos[u.tool_site_id].ravel() + u.data.site_xpos[u.target_obj_site_id].ravel())
+        return 0.5 * (mj_data.site_xpos[u.tool_site_id].ravel() + mj_data.site_xpos[u.target_obj_site_id].ravel())
     if task_name == "adroit_relocate":
-        return u.data.xpos[u.obj_body_id].ravel().copy()
+        return mj_data.xpos[u.obj_body_id].ravel().copy()
     if task_name == "dactyl_tactile":
         return np.asarray(obs[153:156], dtype=np.float64)
-    # Whole-body 3D locomotion: track torso/pelvis center
-    pos = u.data.xpos[1].ravel().copy()
+    pos = mj_data.xpos[1].ravel().copy()
     pos[2] = max(0.35, pos[2] * 0.6)
     return pos
 
@@ -235,12 +271,13 @@ def rollout_3d_frames(
 
     env, obs, meta = make_robotics_env(task_name, env_id, ood=ood, seed=seed)
     u = env.unwrapped
-    _apply_studio_visuals(u.model, task_name)
+    mj_model, mj_data = get_mj_model_data(env)
+    _apply_studio_visuals(mj_model, task_name)
     if hasattr(policy, "reset"):
-        policy.reset({"nu": u.model.nu, "max_steps": max_steps})
+        policy.reset({"nu": mj_model.nu, "max_steps": max_steps})
 
-    renderer = mujoco.Renderer(u.model, height=height, width=width)
-    pip_renderer = None if clean_plate else mujoco.Renderer(u.model, height=180, width=240)
+    renderer = mujoco.Renderer(mj_model, height=height, width=width)
+    pip_renderer = None if clean_plate else mujoco.Renderer(mj_model, height=180, width=240)
 
     preset = _CAM_PRESETS[task_name]
     cam_main = _make_mj_camera(preset["main"])
@@ -248,8 +285,11 @@ def rollout_3d_frames(
     pip_look = np.array(preset["pip"]["lookat"], dtype=np.float64)
     base_az = preset["main"]["azimuth"]
 
-    init_nail_d = float(np.linalg.norm(u.data.site_xpos[u.target_obj_site_id] - u.data.site_xpos[u.goal_site_id])) if task_name == "adroit_hammer" else 0.09
+    init_nail_d = float(np.linalg.norm(mj_data.site_xpos[u.target_obj_site_id] - mj_data.site_xpos[u.goal_site_id])) if task_name == "adroit_hammer" else 0.09
     init_rot = max(0.25, quat_angle_diff(obs[156:160], obs[163:167])) if task_name == "dactyl_tactile" else 1.0
+    fixed_goal = obs[107:109].copy() if task_name == "ant_maze_nav" else None
+    init_maze_d = max(1.5, float(np.linalg.norm(obs[105:107] - fixed_goal))) if fixed_goal is not None else 1.0
+    kitchen_done: set[str] = set()
 
     frames: list[np.ndarray] = []
     tot_rew, ever_ok, toppled = 0.0, False, False
@@ -258,51 +298,72 @@ def rollout_3d_frames(
         push_now = False
         if task_name == "humanoid_run" and ood:
             if 80 <= step <= 100 or 210 <= step <= 230:
-                u.data.xfrc_applied[1, 0] = meta["push_mag"] * math.cos(meta["push_ang"])
-                u.data.xfrc_applied[1, 1] = meta["push_mag"] * math.sin(meta["push_ang"])
+                mj_data.xfrc_applied[1, 0] = meta["push_mag"] * math.cos(meta["push_ang"])
+                mj_data.xfrc_applied[1, 1] = meta["push_mag"] * math.sin(meta["push_ang"])
                 push_now = True
             else:
-                u.data.xfrc_applied[1, :3] = 0.0
+                mj_data.xfrc_applied[1, :3] = 0.0
 
         act = np.clip(np.asarray(policy.act(obs.copy(), step), dtype=np.float64).reshape(-1), -act_lim, act_lim)
         raw_obs, rew, term, trunc, info = env.step(act)
         obs = flatten_obs(raw_obs)
+        if fixed_goal is not None:
+            obs[107:109] = fixed_goal
+        if task_name == "franka_kitchen":
+            for c_task in info.get("episode_task_completions", []):
+                kitchen_done.add(c_task)
         tot_rew += float(rew)
 
         if task_name in ("humanoid_run", "cheetah_sprint", "walker_biped"):
-            torso_xyz = u.data.xpos[1].ravel()
+            torso_xyz = mj_data.xpos[1].ravel()
             cam_main.lookat[0] = float(torso_xyz[0]) + 0.15
             if task_name == "humanoid_run":
                 cam_main.lookat[1] = float(torso_xyz[1])
         if orbit_deg != 0.0:
             cam_main.azimuth = base_az + orbit_deg * (step / max(max_steps - 1, 1) - 0.5)
 
-        pip_look = 0.78 * pip_look + 0.22 * _pip_focus_target(task_name, u, obs)
+        pip_look = 0.78 * pip_look + 0.22 * _pip_focus_target(task_name, u, mj_data, obs)
         cam_pip.lookat[:] = pip_look
 
         ok_now = bool(info.get("success", False) or float(info.get("is_success", 0.0)) > 0.5)
         if task_name == "dactyl_tactile":
             ok_now = ok_now or (quat_angle_diff(obs[156:160], obs[163:167]) < 0.12)
+        elif task_name == "franka_kitchen":
+            ok_now = len(kitchen_done) >= 3
+        elif task_name == "ant_maze_nav" and fixed_goal is not None:
+            ok_now = ever_ok or (float(np.linalg.norm(obs[105:107] - fixed_goal)) <= 0.65)
         elif task_name in ("humanoid_run", "cheetah_sprint", "walker_biped"):
             ok_now = not term and step > 60
         ever_ok = ever_ok or ok_now
 
         if step % stride == 0 or term or step == max_steps - 1:
-            renderer.update_scene(u.data, camera=cam_main)
+            renderer.update_scene(mj_data, camera=cam_main)
             main_img = renderer.render().copy()
             if clean_plate:
                 frames.append(_replace_void_with_obsidian_gradient(main_img))
             else:
                 assert pip_renderer is not None
-                pip_renderer.update_scene(u.data, camera=cam_pip)
+                pip_renderer.update_scene(mj_data, camera=cam_pip)
                 pip_img = pip_renderer.render().copy()
-                if task_name == "adroit_door":
-                    val = float(u.data.qpos[u.door_hinge_addrs])
+                if task_name == "franka_kitchen":
+                    m_ok = "+M" if "microwave" in kitchen_done else "-M"
+                    k_ok = "+K" if "kettle" in kitchen_done else "-K"
+                    s_ok = "+C" if "slide cabinet" in kitchen_done else "-C"
+                    prog = max(0.03, min(1.0, len(kitchen_done) / 3.0))
+                    ok_d = len(kitchen_done) == 3
+                    metric = f"{len(kitchen_done)}/3 [{m_ok} {k_ok} {s_ok}]" + (" [ALL DONE]" if ok_d else "")
+                elif task_name == "ant_maze_nav" and fixed_goal is not None:
+                    gd = float(np.linalg.norm(obs[105:107] - fixed_goal))
+                    prog = max(0.03, min(1.0, 1.0 - max(0.0, gd - 0.55) / init_maze_d))
+                    ok_d = ever_ok
+                    metric = f"goal dist {gd:4.2f} m" + (" [REACHED]" if ok_d else "")
+                elif task_name == "adroit_door":
+                    val = float(mj_data.qpos[u.door_hinge_addrs])
                     prog = max(0.0, min(1.0, val / 1.35))
                     ok_d = ok_now or val >= 1.35
                     metric = f"hinge {val:.2f}/1.35 rad" + (" [OPEN]" if ok_d else "")
                 elif task_name == "adroit_hammer":
-                    val = float(np.linalg.norm(u.data.site_xpos[u.target_obj_site_id] - u.data.site_xpos[u.goal_site_id])) * 1000.0
+                    val = float(np.linalg.norm(mj_data.site_xpos[u.target_obj_site_id] - mj_data.site_xpos[u.goal_site_id])) * 1000.0
                     prog = max(0.0, min(1.0, 1.0 - max(0.0, val / 1000.0 - 0.008) / max(init_nail_d - 0.008, 1e-4)))
                     ok_d = ever_ok or val <= 9.5
                     metric = f"nail gap {val:.1f} mm" + (" [DRIVEN]" if ok_d else "")
@@ -320,7 +381,7 @@ def rollout_3d_frames(
                     norm_r = getattr(task, "norm_return", 2000.0)
                     prog = max(0.0, min(1.0, tot_rew / norm_r))
                     ok_d = not term
-                    dist_x = float(u.data.xpos[1][0])
+                    dist_x = float(mj_data.xpos[1][0])
                     metric = f"return {tot_rew:6.0f} | x={dist_x:4.1f}m" + (" [FELL]" if term else "")
                 frames.append(_draw_hud(main_img, pip_img, title, metric, ok_d, prog, is_nn=use_nn, push_active=push_now))
 
@@ -349,12 +410,14 @@ def render_nn_vs_code_duel(
     ood: bool = True,
     width: int = 528,
     height: int = 384,
-    stride: int = 2,
+    stride: int | None = None,
 ) -> Path:
     """Render synchronized 3D MuJoCo Split-Screen Duel: `Trained PyTorch Neural Net` (Left) vs `Pure Code` (Right)."""
-    f_nn = rollout_3d_frames(task_name, use_nn=True, seed=seed, ood=ood, width=width, height=height, stride=stride)
-    f_code = rollout_3d_frames(task_name, solution_path=code_sol, use_nn=False, seed=seed, ood=ood, width=width, height=height, stride=stride)
-    n = min(max(len(f_nn), len(f_code)), 140)
+    max_st = getattr(TASK_REGISTRY[task_name], "max_steps", 200)
+    eff_stride = stride if stride is not None else max(2, math.ceil(max_st / 145))
+    f_nn = rollout_3d_frames(task_name, use_nn=True, seed=seed, ood=ood, width=width, height=height, stride=eff_stride)
+    f_code = rollout_3d_frames(task_name, solution_path=code_sol, use_nn=False, seed=seed, ood=ood, width=width, height=height, stride=eff_stride)
+    n = min(max(len(f_nn), len(f_code)), 155)
     sep = np.full((height, 2, 3), (30, 41, 59), dtype=np.uint8)
     merged = [
         np.concatenate([f_nn[min(i, len(f_nn) - 1)], sep, f_code[min(i, len(f_code) - 1)]], axis=1)

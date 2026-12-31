@@ -94,5 +94,37 @@
     "id_score": 50.0,
     "ood_score": 50.0,
     "latency_ms": 0.42
+  },
+  "code_vs_gpt": {
+    "arch": "2-Layer Causal Self-Attention GPT (4-Head, d=128, AdamW)",
+    "params": 355584,
+    "weight_bytes": 1422336,
+    "id_score": 42.14,
+    "ood_score": 27.92,
+    "latency_ms": 0.0087
+  },
+  "pde_vs_fno": {
+    "arch": "3-Block 1D Fourier Neural Operator (FNO-1D, k=14, width=56)",
+    "params": 278793,
+    "weight_bytes": 1115172,
+    "id_score": 97.2,
+    "ood_score": 34.51,
+    "latency_ms": 0.0393
+  },
+  "franka_kitchen": {
+    "arch": "[256, 256] Visuomotor-State MLP Policy (Multi-Task Kitchen DAgger)",
+    "params": 84233,
+    "weight_bytes": 336932,
+    "id_score": 41.19,
+    "ood_score": 9.72,
+    "latency_ms": 0.0335
+  },
+  "ant_maze_nav": {
+    "arch": "[256, 256] Goal-Conditioned MLP Policy (Quadruped Maze BC)",
+    "params": 96776,
+    "weight_bytes": 387104,
+    "id_score": 73.85,
+    "ood_score": 25.7,
+    "latency_ms": 0.0265
   }
 }

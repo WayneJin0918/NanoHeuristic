@@ -8,7 +8,7 @@ lightweight models can focus on high-level composition & derivative-free `AutoTu
 from __future__ import annotations
 
 import math
-from collections import deque
+from collections import defaultdict, deque
 from typing import Any
 
 import numpy as np
@@ -689,3 +689,202 @@ def zca_patch_krr_predict(X: np.ndarray, model: dict[str, Any]) -> np.ndarray:
     K = (F @ model["F_tr"].T).astype(np.float32)
     K = K * ((np.float32(1.0) + K) ** int(model["power"]))
     return (K @ model["alpha"]).argmax(1)
+
+
+# ---------------------------------------------------------------------------
+# 8. 7-DoF Franka Panda FK/IK, 3D Quadruped Trot, PPM Copy-Pointer & Spectral PDE
+# ---------------------------------------------------------------------------
+
+
+def _quat_rot(q: tuple[float, float, float, float]) -> np.ndarray:
+    w, x, y, z = q
+    return np.array([
+        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - w * z), 2.0 * (x * z + w * y)],
+        [2.0 * (x * y + w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - w * x)],
+        [2.0 * (x * z - w * y), 2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y)],
+    ], dtype=np.float64)
+
+
+def panda_rot_z(theta: float) -> np.ndarray:
+    c, s = math.cos(theta), math.sin(theta)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+
+
+_PANDA_LINKS = (
+    (np.array([0.0, 0.0, 1.8]), _quat_rot((0.70738827, 0.0, 0.0, 0.70682518))),
+    (np.array([0.0, 0.0, 0.0]), np.eye(3)),
+    (np.array([0.0, 0.0, 0.333]), np.eye(3)),
+    (np.array([0.0, 0.0, 0.0]), _quat_rot((0.70710678, -0.70710678, 0.0, 0.0))),
+    (np.array([0.0, -0.316, 0.0]), _quat_rot((0.70710678, 0.70710678, 0.0, 0.0))),
+    (np.array([0.0825, 0.0, 0.0]), _quat_rot((0.70710678, 0.70710678, 0.0, 0.0))),
+    (np.array([-0.0825, 0.384, 0.0]), _quat_rot((0.70710678, -0.70710678, 0.0, 0.0))),
+    (np.array([0.0, 0.0, 0.0]), _quat_rot((0.5004, 0.5, -0.4996, 0.5))),
+    (np.array([0.088, 0.0, 0.0]), _quat_rot((0.6535, 0.653, -0.2705, 0.2707))),
+)
+_PANDA_EE_LOC = np.array([0.0, 0.0, 0.21], dtype=np.float64)
+_PANDA_Q_NOM = np.array([0.15, -1.77, 1.84, -2.48, 0.26, 0.71, 1.60], dtype=np.float64)
+_MICRO_ANCHOR = np.array([-1.1276, 0.4549, 1.792], dtype=np.float64)
+_MICRO_RADIUS = np.array([0.4857, 0.0377, 0.0], dtype=np.float64)
+
+
+def panda_fk_jacobian(q7: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """0.29mm-exact analytical 7-DoF Franka Emika Panda forward kinematics & 3x7 Jacobian."""
+    p = _PANDA_LINKS[0][0] + _PANDA_LINKS[0][1] @ _PANDA_LINKS[1][0]
+    R = _PANDA_LINKS[0][1] @ _PANDA_LINKS[1][1]
+    origins, axes = [], []
+    for j in range(7):
+        p = p + R @ _PANDA_LINKS[j + 2][0]
+        R_pre = R @ _PANDA_LINKS[j + 2][1]
+        origins.append(p.copy())
+        axes.append(R_pre[:, 2].copy())
+        R = R_pre @ panda_rot_z(float(q7[j]))
+    ee = p + R @ _PANDA_EE_LOC
+    J = np.column_stack([np.cross(axes[j], ee - origins[j]) for j in range(7)])
+    return ee, J
+
+
+def panda_dls_ik(
+    q7: np.ndarray, target_xyz: np.ndarray, gain: float = 9.2, damp: float = 0.010, null_gain: float = 0.35,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Damped-Least-Squares 7-DoF Panda differential IK returning `(ee_xyz, norm_joint_cmd_7)`."""
+    ee, J = panda_fk_jacobian(q7)
+    J_pinv = J.T @ np.linalg.inv(J @ J.T + damp * np.eye(3))
+    dq = gain * (J_pinv @ (target_xyz - ee)) + null_gain * (np.eye(7) - J_pinv @ J) @ (_PANDA_Q_NOM - q7)
+    return ee, np.clip(dq / 2.0, -1.0, 1.0)
+
+
+def panda_microwave_handle(micro_q: float) -> np.ndarray:
+    """Exact 3D circular hinge trajectory of the `FrankaKitchen-v1` microwave door handle."""
+    return _MICRO_ANCHOR + panda_rot_z(micro_q) @ _MICRO_RADIUS
+
+
+_ANT_PHIS = (math.pi / 4.0, 3.0 * math.pi / 4.0, -3.0 * math.pi / 4.0, -math.pi / 4.0)
+_ANT_ANK_SGN = (1.0, -1.0, -1.0, 1.0)
+_ANT_ACT_MAP = (2, 4, 6, 0)
+
+
+def quadruped_holonomic_trot(
+    obs_ant: np.ndarray, vx_w: float, vy_w: float, step: int,
+    kp_h: float = 3.8, kp_a: float = 4.2, kd: float = 0.24, cap: float = 0.78, period: int = 10,
+) -> np.ndarray:
+    """360-degree holonomic 3D quadruped diagonal trot with quaternion tilt leveling (`Ant-v5`)."""
+    w, qx, qy, qz = (float(v) for v in obs_ant[1:5])
+    r_zz = 1.0 - 2.0 * (qx * qx + qy * qy)
+    if r_zz < 0.20:
+        return np.array([1, 1, -1, -1, -1, 1, 1, -1] if (step % 16) < 8 else [-1, -1, 1, 1, 1, -1, -1, 1], dtype=np.float64)
+    yaw = math.atan2(2.0 * (w * qz + qx * qy), 1.0 - 2.0 * (qy * qy + qz * qz))
+    up_bx, up_by = 2.0 * (qx * qz - w * qy), 2.0 * (qy * qz + w * qx)
+    ang = math.atan2(vy_w, vx_w) - yaw
+    psi = math.atan2(math.sin(ang), math.cos(ang))
+    dx_b, dy_b = math.cos(psi), math.sin(psi)
+    q_j, dq_j = obs_ant[5:13], obs_ant[19:27]
+    ph = 2.0 * math.pi * (step % period) / float(period)
+    act = np.zeros(8, dtype=np.float64)
+    for k in range(4):
+        ap = ph if k in (0, 2) else (ph + math.pi)
+        s_ph, c_ph = math.sin(ap), math.cos(ap)
+        rx, ry = math.cos(_ANT_PHIS[k]), math.sin(_ANT_PHIS[k])
+        tang, rad = dx_b * (-ry) + dy_b * rx, dx_b * rx + dy_b * ry
+        tilt_ext = -0.35 * (rx * up_bx + ry * up_by)
+        ai = _ANT_ACT_MAP[k]
+        act[ai] = kp_h * (0.40 * tang * c_ph - float(q_j[2 * k])) - kd * float(dq_j[2 * k])
+        act[ai + 1] = kp_a * (_ANT_ANK_SGN[k] * (0.85 + tilt_ext + 0.28 * max(0.0, s_ph) - 0.28 * max(0.0, -s_ph) - 0.23 * rad * c_ph) - float(q_j[2 * k + 1])) - kd * float(dq_j[2 * k + 1])
+    return np.clip(act, -cap, cap)
+
+
+def kneser_ney_ppm_fit(train_bytes: np.ndarray, max_order: int = 7) -> dict[str, Any]:
+    """Build a zero-NN Variable-Order Kneser-Ney PPM Suffix Trie over raw byte sequences."""
+    counts: list[dict[bytes, dict[int, int]]] = [defaultdict(dict) for _ in range(max_order + 1)]
+    b = bytes(train_bytes.tolist())
+    uni: dict[int, int] = defaultdict(int)
+    for i, ch in enumerate(b):
+        uni[ch] += 1
+        for k in range(1, min(max_order, i) + 1):
+            d = counts[k][b[i - k : i]]
+            d[ch] = d.get(ch, 0) + 1
+    p0 = np.full(128, 1e-6, dtype=np.float64)
+    tot = float(sum(uni.values()))
+    for ch, c in uni.items():
+        if ch < 128:
+            p0[ch] = c / tot
+    p0 /= p0.sum()
+    return {"max_order": max_order, "p0": p0, "tables": counts}
+
+
+def kneser_ney_ppm_copy_predict(
+    contexts: np.ndarray, model: dict[str, Any], disc: float = 0.72, use_copy: bool = True, use_indent: bool = True,
+) -> np.ndarray:
+    """Interpolated Kneser-Ney PPM + Live 64-Byte Recency Copy-Pointer + Python Indent Automaton."""
+    out = np.empty(len(contexts), dtype=np.uint8)
+    max_ord = int(model["max_order"])
+    p0 = model["p0"]
+    tables = model["tables"]
+    for idx, row in enumerate(contexts):
+        ctx_b = bytes(row.tolist())
+        p = p0.copy()
+        for k in range(1, max_ord + 1):
+            d = tables[k].get(ctx_b[-k:])
+            if not d:
+                break
+            tot = float(sum(d.values()))
+            p *= (disc * len(d)) / tot
+            inv = 1.0 / tot
+            for ch, c in d.items():
+                if ch < 128:
+                    p[ch] += max(0.0, c - disc) * inv
+        if use_copy:
+            for L in range(min(14, len(ctx_b) - 1), 1, -1):
+                pos = ctx_b[:-1].rfind(ctx_b[-L:])
+                if pos != -1:
+                    nxt = ctx_b[pos + L]
+                    rec_w = 0.45 * (1.55 ** min(L, 7)) * (0.65 + 0.35 * (pos / 64.0))
+                    if nxt < 128:
+                        p[nxt] += rec_w
+                    pos2 = ctx_b[:pos].rfind(ctx_b[-L:])
+                    if pos2 != -1 and ctx_b[pos2 + L] < 128:
+                        p[ctx_b[pos2 + L]] += 0.5 * rec_w
+                    if L >= 4:
+                        break
+        if use_indent:
+            if ctx_b[-1] == 10:
+                pl = ctx_b[:-1].split(b"\n")[-1]
+                if len(pl) - len(pl.lstrip(b" ")) + (4 if pl.rstrip(b" ").endswith(b":") else 0) > 0:
+                    p[32] += 2.2
+            elif ctx_b.endswith((b"\n ", b"\n  ", b"\n   ")):
+                nl = ctx_b.rfind(b"\n")
+                cur_sp = len(ctx_b) - 1 - nl
+                pls = ctx_b[:nl].split(b"\n")
+                if pls:
+                    pl = pls[-1]
+                    tgt_sp = len(pl) - len(pl.lstrip(b" ")) + (4 if pl.rstrip(b" ").endswith(b":") else 0)
+                    if cur_sp < tgt_sp and (cur_sp % 4) != 0:
+                        p[32] += 4.5
+        out[idx] = int(np.argmax(p))
+    return out
+
+
+def spectral_etd_rk4_burgers(
+    u0_batch: np.ndarray, nu_batch: np.ndarray, T: float = 0.85, M: int = 192, steps: int = 160,
+) -> np.ndarray:
+    """2/3-Dealiased Integrating-Factor Spectral RK4 solver for Nonlinear Viscous Burgers Shockwave PDE."""
+    N = u0_batch.shape[1]
+    uh_c = np.fft.rfft(u0_batch.astype(np.float64), axis=1)
+    uh = np.zeros((len(u0_batch), M // 2 + 1), dtype=np.complex128)
+    uh[:, : uh_c.shape[1]] = uh_c * (M / N)
+    k = np.fft.rfftfreq(M, d=1.0 / M)[None, :]
+    dt = T / float(steps)
+    E = np.exp(-nu_batch[:, None].astype(np.float64) * (k * k) * (dt / 2.0))
+    E2 = E * E
+    mask = (k <= (M // 3)).astype(np.float64)
+
+    def nl(u_hat: np.ndarray) -> np.ndarray:
+        up = np.fft.irfft(u_hat * mask, n=M, axis=1)
+        return (-0.5j * k) * np.fft.rfft(up * up, axis=1) * mask
+
+    for _ in range(steps):
+        a = nl(uh)
+        b = nl(E * (uh + 0.5 * dt * a))
+        c = nl(E * uh + 0.5 * dt * b)
+        d = nl(E2 * uh + dt * E * c)
+        uh = E2 * uh + (dt / 6.0) * (E2 * a + 2.0 * E * (b + c) + d)
+    return np.fft.irfft(uh[:, : uh_c.shape[1]] * (N / M), n=N, axis=1).astype(np.float32)

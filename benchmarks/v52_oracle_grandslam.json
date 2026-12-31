@@ -6,7 +6,7 @@
     "train_real_mlp": {
       "task_name": "train_real_mlp",
       "track": "discovery",
-      "solution_path": "nanoheuristic/solutions/oracle/train_real_mlp.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/train_real_mlp.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -32,11 +32,11 @@
       "beats_nn_mean": true,
       "compression_x": 163.9,
       "gen_gap": -0.629,
-      "speed_score": 33.86,
+      "speed_score": 34.16,
       "parsimony_score": 100.0,
-      "nh_score": 77.176,
-      "id_latency_ms": 3.9459,
-      "ood_latency_ms": 3.9253,
+      "nh_score": 77.206,
+      "id_latency_ms": 3.7726,
+      "ood_latency_ms": 3.8839,
       "id_diagnostics": {
         "val_accuracy": 79.38,
         "diverge_rate": 0.0
@@ -68,7 +68,7 @@
     "hex_vs_convnet": {
       "task_name": "hex_vs_convnet",
       "track": "discovery",
-      "solution_path": "nanoheuristic/solutions/oracle/hex_vs_convnet.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/hex_vs_convnet.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -94,11 +94,11 @@
       "beats_nn_mean": true,
       "compression_x": 155.5,
       "gen_gap": -37.5,
-      "speed_score": 44.98,
+      "speed_score": 44.6,
       "parsimony_score": 95.99,
-      "nh_score": 80.972,
-      "id_latency_ms": 18.4849,
-      "ood_latency_ms": 17.2308,
+      "nh_score": 80.934,
+      "id_latency_ms": 19.618,
+      "ood_latency_ms": 17.4221,
       "id_diagnostics": {
         "win_rate_vs_convnet": 62.5,
         "illegal_moves": 0
@@ -149,10 +149,136 @@
       ],
       "error": null
     },
+    "code_vs_gpt": {
+      "task_name": "code_vs_gpt",
+      "track": "discovery",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/code_vs_gpt.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 69,
+        "code_bytes": 2709,
+        "ast_nodes": 833,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 55.141,
+      "ood_score": 46.421,
+      "nn_opponent": {
+        "arch": "2-Layer Causal Self-Attention GPT (4-Head, d=128, AdamW)",
+        "params": 355584,
+        "weight_bytes": 1422336,
+        "id_score": 42.14,
+        "ood_score": 27.92,
+        "latency_ms": 0.0087
+      },
+      "id_vs_nn": 13.0,
+      "ood_vs_nn": 18.5,
+      "beats_nn_ood": true,
+      "beats_nn_mean": true,
+      "compression_x": 525.0,
+      "gen_gap": 8.72,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 60.189,
+      "id_latency_ms": 0.0993,
+      "ood_latency_ms": 0.0841,
+      "id_diagnostics": {
+        "top1_byte_accuracy": 55.14,
+        "identifier_char_accuracy": 45.16
+      },
+      "ood_diagnostics": {
+        "top1_byte_accuracy": 46.42,
+        "identifier_char_accuracy": 34.98
+      },
+      "id_per_seed": [
+        65.7258064516129,
+        45.564516129032256,
+        47.58064516129032,
+        60.483870967741936,
+        62.5,
+        49.193548387096776,
+        54.435483870967744,
+        55.645161290322584
+      ],
+      "ood_per_seed": [
+        47.17741935483871,
+        43.145161290322584,
+        47.58064516129032,
+        36.29032258064516,
+        35.08064516129032,
+        50.806451612903224,
+        57.25806451612903,
+        54.03225806451613
+      ],
+      "error": null
+    },
+    "pde_vs_fno": {
+      "task_name": "pde_vs_fno",
+      "track": "discovery",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/pde_vs_fno.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 28,
+        "code_bytes": 1312,
+        "ast_nodes": 453,
+        "max_literal_container": 3,
+        "parsimony_score": 100.0
+      },
+      "id_score": 100.0,
+      "ood_score": 99.507,
+      "nn_opponent": {
+        "arch": "3-Block 1D Fourier Neural Operator (FNO-1D, k=14, width=56)",
+        "params": 278793,
+        "weight_bytes": 1115172,
+        "id_score": 97.2,
+        "ood_score": 34.51,
+        "latency_ms": 0.0393
+      },
+      "id_vs_nn": 2.8,
+      "ood_vs_nn": 65.0,
+      "beats_nn_ood": true,
+      "beats_nn_mean": true,
+      "compression_x": 850.0,
+      "gen_gap": 0.493,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 99.778,
+      "id_latency_ms": 1.1448,
+      "ood_latency_ms": 1.1373,
+      "id_diagnostics": {
+        "mean_rel_l2_pct": 0.0
+      },
+      "ood_diagnostics": {
+        "mean_rel_l2_pct": 0.141
+      },
+      "id_per_seed": [
+        99.99998106160159,
+        99.99993022873454,
+        99.99995342672196,
+        99.99998580513461,
+        99.99998363384557,
+        99.99997040494601,
+        99.99998497673853,
+        99.99998200932184
+      ],
+      "ood_per_seed": [
+        99.6256459060239,
+        99.51624236708622,
+        99.5261369132009,
+        99.50219985154504,
+        99.57815262266867,
+        99.26562930655642,
+        99.47748786854957,
+        99.56303154351332
+      ],
+      "error": null
+    },
     "humanoid_run": {
       "task_name": "humanoid_run",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/humanoid_run.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/humanoid_run.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -181,8 +307,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 90.88,
-      "id_latency_ms": 0.1513,
-      "ood_latency_ms": 0.1503,
+      "id_latency_ms": 0.1516,
+      "ood_latency_ms": 0.1523,
       "id_diagnostics": {
         "mean_raw_return": 3519.5,
         "mean_survival_steps": 400.0
@@ -220,7 +346,7 @@
     "cheetah_sprint": {
       "task_name": "cheetah_sprint",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/cheetah_sprint.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/cheetah_sprint.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -249,8 +375,8 @@
       "speed_score": 100.0,
       "parsimony_score": 99.53,
       "nh_score": 84.713,
-      "id_latency_ms": 0.0093,
-      "ood_latency_ms": 0.0093,
+      "id_latency_ms": 0.0095,
+      "ood_latency_ms": 0.0094,
       "id_diagnostics": {
         "mean_raw_return": 1061.4,
         "mean_survival_steps": 400.0
@@ -288,7 +414,7 @@
     "walker_biped": {
       "task_name": "walker_biped",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/walker_biped.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/walker_biped.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -317,8 +443,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 93.682,
-      "id_latency_ms": 0.1338,
-      "ood_latency_ms": 0.134,
+      "id_latency_ms": 0.1354,
+      "ood_latency_ms": 0.136,
       "id_diagnostics": {
         "mean_raw_return": 2396.4,
         "mean_survival_steps": 400.0
@@ -356,7 +482,7 @@
     "adroit_door": {
       "task_name": "adroit_door",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/adroit_door.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/adroit_door.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -385,8 +511,8 @@
       "speed_score": 100.0,
       "parsimony_score": 93.67,
       "nh_score": 94.55,
-      "id_latency_ms": 0.0224,
-      "ood_latency_ms": 0.0226,
+      "id_latency_ms": 0.0235,
+      "ood_latency_ms": 0.0234,
       "id_diagnostics": {
         "success_rate": 100.0,
         "mean_door_rad": 1.597,
@@ -426,7 +552,7 @@
     "adroit_hammer": {
       "task_name": "adroit_hammer",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/adroit_hammer.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/adroit_hammer.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -455,8 +581,8 @@
       "speed_score": 100.0,
       "parsimony_score": 96.06,
       "nh_score": 97.894,
-      "id_latency_ms": 0.0214,
-      "ood_latency_ms": 0.0213,
+      "id_latency_ms": 0.0217,
+      "ood_latency_ms": 0.0218,
       "id_diagnostics": {
         "success_rate": 100.0
       },
@@ -492,7 +618,7 @@
     "adroit_relocate": {
       "task_name": "adroit_relocate",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/adroit_relocate.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/adroit_relocate.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -521,8 +647,8 @@
       "speed_score": 100.0,
       "parsimony_score": 100.0,
       "nh_score": 96.472,
-      "id_latency_ms": 0.0301,
-      "ood_latency_ms": 0.029,
+      "id_latency_ms": 0.0309,
+      "ood_latency_ms": 0.0304,
       "id_diagnostics": {
         "success_rate": 100.0
       },
@@ -558,7 +684,7 @@
     "dactyl_tactile": {
       "task_name": "dactyl_tactile",
       "track": "robotics",
-      "solution_path": "nanoheuristic/solutions/oracle/dactyl_tactile.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/dactyl_tactile.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -587,8 +713,8 @@
       "speed_score": 100.0,
       "parsimony_score": 97.68,
       "nh_score": 86.053,
-      "id_latency_ms": 0.0231,
-      "ood_latency_ms": 0.024,
+      "id_latency_ms": 0.0233,
+      "ood_latency_ms": 0.0256,
       "id_diagnostics": {
         "success_rate": 62.5,
         "mean_final_deg": 1.2
@@ -623,10 +749,146 @@
       ],
       "error": null
     },
+    "franka_kitchen": {
+      "task_name": "franka_kitchen",
+      "track": "robotics",
+      "solution_path": "nanoheuristic/solutions/oracle/franka_kitchen.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 108,
+        "code_bytes": 4989,
+        "ast_nodes": 1764,
+        "max_literal_container": 9,
+        "parsimony_score": 95.92
+      },
+      "id_score": 87.53,
+      "ood_score": 66.077,
+      "nn_opponent": {
+        "arch": "[256, 256] Visuomotor-State MLP Policy (Multi-Task Kitchen DAgger)",
+        "params": 84233,
+        "weight_bytes": 336932,
+        "id_score": 41.19,
+        "ood_score": 9.72,
+        "latency_ms": 0.0335
+      },
+      "id_vs_nn": 46.34,
+      "ood_vs_nn": 56.36,
+      "beats_nn_ood": true,
+      "beats_nn_mean": true,
+      "compression_x": 67.5,
+      "gen_gap": 21.453,
+      "speed_score": 100.0,
+      "parsimony_score": 95.92,
+      "nh_score": 79.963,
+      "id_latency_ms": 0.2742,
+      "ood_latency_ms": 0.2667,
+      "id_diagnostics": {
+        "mean_appliances_completed": 3.0,
+        "full_3of3_rate": 100.0
+      },
+      "ood_diagnostics": {
+        "mean_appliances_completed": 2.0,
+        "full_3of3_rate": 0.0
+      },
+      "id_per_seed": [
+        87.78448296221168,
+        88.09599749827345,
+        87.63318616037606,
+        85.01978282899483,
+        88.25637282527472,
+        87.75610514845323,
+        87.93541819866425,
+        87.758798968058
+      ],
+      "ood_per_seed": [
+        66.30601304129985,
+        66.13345392966127,
+        64.31118817595166,
+        67.054085831051,
+        64.97988387805952,
+        66.99676401056476,
+        66.07034749341395,
+        66.31575967730495,
+        66.31259164874858,
+        64.47284114191106,
+        66.89636942645996,
+        67.07775341331524
+      ],
+      "error": null
+    },
+    "ant_maze_nav": {
+      "task_name": "ant_maze_nav",
+      "track": "robotics",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/ant_maze_nav.py",
+      "integrity": {
+        "passed": true,
+        "violations": [],
+        "sloc": 75,
+        "code_bytes": 3591,
+        "ast_nodes": 1437,
+        "max_literal_container": 8,
+        "parsimony_score": 100.0
+      },
+      "id_score": 95.56,
+      "ood_score": 92.843,
+      "nn_opponent": {
+        "arch": "[256, 256] Goal-Conditioned MLP Policy (Quadruped Maze BC)",
+        "params": 96776,
+        "weight_bytes": 387104,
+        "id_score": 73.85,
+        "ood_score": 25.7,
+        "latency_ms": 0.0265
+      },
+      "id_vs_nn": 21.71,
+      "ood_vs_nn": 67.14,
+      "beats_nn_ood": true,
+      "beats_nn_mean": true,
+      "compression_x": 107.8,
+      "gen_gap": 2.717,
+      "speed_score": 100.0,
+      "parsimony_score": 100.0,
+      "nh_score": 95.225,
+      "id_latency_ms": 0.0237,
+      "ood_latency_ms": 0.0236,
+      "id_diagnostics": {
+        "success_rate": 100.0,
+        "mean_min_goal_dist_m": 0.62
+      },
+      "ood_diagnostics": {
+        "success_rate": 100.0,
+        "mean_min_goal_dist_m": 0.63
+      },
+      "id_per_seed": [
+        96.53153040992974,
+        95.90914327234222,
+        96.31963247245098,
+        96.97969997209803,
+        98.19058456173003,
+        91.83977520248615,
+        96.9438177139086,
+        91.76776560468794
+      ],
+      "ood_per_seed": [
+        94.89581757060488,
+        92.24200134062843,
+        94.53829631965772,
+        93.84579588313076,
+        92.68916599646306,
+        91.56939120213411,
+        94.73290407330599,
+        92.9440282288818,
+        93.11592337315616,
+        90.65402449200405,
+        92.10897328836813,
+        90.7785074069981
+      ],
+      "error": null
+    },
     "cifar10_real": {
       "task_name": "cifar10_real",
       "track": "vision",
-      "solution_path": "nanoheuristic/solutions/oracle/cifar10_real.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/cifar10_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -652,11 +914,11 @@
       "beats_nn_mean": false,
       "compression_x": 206.2,
       "gen_gap": 12.2,
-      "speed_score": 67.38,
+      "speed_score": 74.76,
       "parsimony_score": 96.06,
-      "nh_score": 59.654,
-      "id_latency_ms": 7.5943,
-      "ood_latency_ms": 4.9206,
+      "nh_score": 60.391,
+      "id_latency_ms": 7.7259,
+      "ood_latency_ms": 4.1884,
       "id_diagnostics": {
         "accuracy": 61.0,
         "worst_class": "cat",
@@ -710,7 +972,7 @@
     "fmnist_real": {
       "task_name": "fmnist_real",
       "track": "vision",
-      "solution_path": "nanoheuristic/solutions/oracle/fmnist_real.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/fmnist_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -736,11 +998,11 @@
       "beats_nn_mean": true,
       "compression_x": 372.0,
       "gen_gap": 1.9,
-      "speed_score": 86.73,
+      "speed_score": 88.39,
       "parsimony_score": 99.7,
-      "nh_score": 86.188,
-      "id_latency_ms": 3.2434,
-      "ood_latency_ms": 2.6119,
+      "nh_score": 86.354,
+      "id_latency_ms": 9.5216,
+      "ood_latency_ms": 2.5254,
       "id_diagnostics": {
         "accuracy": 85.5,
         "worst_class": "shirt",
@@ -770,7 +1032,7 @@
     "omniglot_real": {
       "task_name": "omniglot_real",
       "track": "vision",
-      "solution_path": "nanoheuristic/solutions/oracle/omniglot_real.py",
+      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/oracle/omniglot_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -796,11 +1058,11 @@
       "beats_nn_mean": true,
       "compression_x": 150.2,
       "gen_gap": 19.5,
-      "speed_score": 94.99,
+      "speed_score": 94.33,
       "parsimony_score": 100.0,
-      "nh_score": 81.624,
-      "id_latency_ms": 2.4607,
-      "ood_latency_ms": 2.4321,
+      "nh_score": 81.558,
+      "id_latency_ms": 2.4695,
+      "ood_latency_ms": 2.4644,
       "id_diagnostics": {
         "episode_mean_acc": 88.62,
         "worst_3_episodes": [
@@ -866,20 +1128,20 @@
   },
   "track_summaries": {
     "robotics": {
-      "mean_id": 95.16,
-      "mean_ood": 86.48,
-      "nn_mean_id": 72.75,
-      "nn_mean_ood": 52.26,
-      "ood_margin_vs_nn": 34.21,
-      "mean_nh": 92.03,
-      "mean_gen_gap": 8.69,
-      "mean_sloc": 85.7,
-      "mean_bytes": 4156,
-      "mean_nn_bytes": 385246,
-      "compression_x": 92.7,
-      "nn_ood_wins": 7,
-      "nn_mean_wins": 7,
-      "total_tasks": 7
+      "mean_id": 94.36,
+      "mean_ood": 84.92,
+      "nn_mean_id": 69.37,
+      "nn_mean_ood": 44.59,
+      "ood_margin_vs_nn": 40.33,
+      "mean_nh": 91.05,
+      "mean_gen_gap": 9.44,
+      "mean_sloc": 87.0,
+      "mean_bytes": 4185,
+      "mean_nn_bytes": 380084,
+      "compression_x": 90.8,
+      "nn_ood_wins": 9,
+      "nn_mean_wins": 9,
+      "total_tasks": 9
     },
     "vision": {
       "mean_id": 78.38,
@@ -887,7 +1149,7 @@
       "nn_mean_id": 80.05,
       "nn_mean_ood": 41.98,
       "ood_margin_vs_nn": 25.19,
-      "mean_nh": 75.82,
+      "mean_nh": 76.1,
       "mean_gen_gap": 11.2,
       "mean_sloc": 75.7,
       "mean_bytes": 4163,
@@ -898,36 +1160,36 @@
       "total_tasks": 3
     },
     "discovery": {
-      "mean_id": 70.94,
-      "mean_ood": 90.01,
-      "nn_mean_id": 64.41,
-      "nn_mean_ood": 62.28,
-      "ood_margin_vs_nn": 27.72,
-      "mean_nh": 79.07,
-      "mean_gen_gap": -19.07,
-      "mean_sloc": 76.0,
-      "mean_bytes": 3422,
-      "mean_nn_bytes": 539896,
-      "compression_x": 157.8,
-      "nn_ood_wins": 2,
-      "nn_mean_wins": 2,
-      "total_tasks": 2
+      "mean_id": 74.26,
+      "mean_ood": 81.49,
+      "nn_mean_id": 67.04,
+      "nn_mean_ood": 46.75,
+      "ood_margin_vs_nn": 34.74,
+      "mean_nh": 79.53,
+      "mean_gen_gap": -7.23,
+      "mean_sloc": 62.2,
+      "mean_bytes": 2716,
+      "mean_nn_bytes": 904325,
+      "compression_x": 332.9,
+      "nn_ood_wins": 4,
+      "nn_mean_wins": 4,
+      "total_tasks": 4
     }
   },
   "summary": {
-    "mean_id": 86.93,
-    "mean_ood": 82.24,
-    "nn_mean_id": 73.19,
-    "nn_mean_ood": 51.36,
-    "ood_margin_vs_nn": 30.88,
-    "mean_nh": 85.82,
-    "mean_gen_gap": 4.69,
-    "mean_sloc": 81.6,
-    "mean_bytes": 4035,
-    "mean_nn_bytes": 578087,
-    "compression_x": 143.3,
-    "nn_ood_wins": 12,
-    "nn_mean_wins": 11,
-    "total_tasks": 12
+    "mean_id": 86.34,
+    "mean_ood": 80.73,
+    "nn_mean_id": 70.79,
+    "nn_mean_ood": 44.64,
+    "ood_margin_vs_nn": 36.09,
+    "mean_nh": 85.37,
+    "mean_gen_gap": 5.6,
+    "mean_sloc": 78.7,
+    "mean_bytes": 3814,
+    "mean_nn_bytes": 637412,
+    "compression_x": 167.1,
+    "nn_ood_wins": 16,
+    "nn_mean_wins": 15,
+    "total_tasks": 16
   }
 }

@@ -1,11 +1,12 @@
-"""Algorithmic Discovery Arena vs. Real Neural Solvers (`track = "discovery"`, 2 Benchmarks).
+"""Algorithmic Discovery Arena vs. Real Neural Solvers (`track = "discovery"`, 4 Benchmarks).
 
-1. `train_real_mlp` — Pure-Code Optimizer Update-Rule Discovery (`Muon` / `Lion`) training a REAL
-                      76,330-Parameter 2-Layer ReLU Neural Network (`784 -> 96 -> 10`) via exact
-                      forward + backprop on REAL Fashion-MNIST mini-batches (90 steps), pitted
-                      head-to-head against `AdamW` (`beta=(0.9, 0.999), wd=0.01`) under both Clean
-                      batches (ID) and Corrupted/Scaled Distributed Worker batches (OOD)!
-2. `hex_vs_convnet` — Pure-Code Topological Search vs. a REAL Trained 193,618-Parameter 4-Layer
+1. `code_vs_gpt`    — Pure-Code Variable-Order PPM Suffix Trie + Copy-Pointer vs. a REAL Trained 355,584-Parameter
+                      2-Layer Causal Self-Attention `GPT` Transformer on REAL Python Source Code Next-Byte Prediction!
+2. `pde_vs_fno`     — Pure-Code Dealiased Spectral ETD-RK4 Shockwave Solver vs. a REAL Trained 278,793-Parameter
+                      3-Block 1D Fourier Neural Operator (`FNO-1D`) on Nonlinear Viscous Burgers Shockwave PDEs!
+3. `train_real_mlp` — Pure-Code Optimizer Update-Rule Discovery (`Muon` / `Lion`) training a REAL
+                      76,330-Parameter 2-Layer ReLU Neural Network (`784 -> 96 -> 10`) on REAL Fashion-MNIST vs `AdamW`!
+4. `hex_vs_convnet` — Pure-Code Topological Search vs. a REAL Trained 193,618-Parameter 4-Layer
                       Residual Convolutional Policy-Value Network (`HexConvNet`, `756 KB` weights)!
 """
 
@@ -23,6 +24,7 @@ from nanoheuristic.tasks._base import BaseTask, TaskEvalResult, register_task
 _DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 _FM_OPT_CACHE: dict[str, np.ndarray] | None = None
 _HEX_NN_CACHE: dict[str, np.ndarray] | None = None
+_FRONTIER_CACHE: dict[str, np.ndarray] | None = None
 
 HEX_DIRS = ((-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0))
 
@@ -335,4 +337,130 @@ class HexVsConvNetTask(BaseTask):
         return TaskEvalResult(
             self.name, split, float(np.mean(per_seed)), per_seed, (elapsed / max(moves, 1)) * 1000.0,
             {"win_rate_vs_convnet": round(wins / len(seeds) * 100.0, 1), "illegal_moves": illegal},
+        )
+
+
+# ---------------------------------------------------------------------------
+# 3. `code_vs_gpt` — Pure Code vs. 355,584-Param Causal Self-Attention GPT on Real Python Code
+# ---------------------------------------------------------------------------
+def _frontier_data() -> dict[str, np.ndarray]:
+    global _FRONTIER_CACHE
+    if _FRONTIER_CACHE is None:
+        with np.load(_DATA_DIR / "frontier_packs.npz") as z:
+            _FRONTIER_CACHE = {k: z[k] for k in z.files}
+    return _FRONTIER_CACHE
+
+
+@register_task
+class CodeVsGptTask(BaseTask):
+    name = "code_vs_gpt"
+    track = "discovery"
+    domain = "Real Python Next-Byte Prediction vs 356K-Param Causal GPT Transformer"
+    policy_class = "SequencePredictor"
+    target_latency_ms = 0.20
+    interface_hint = (
+        "Define `class SequencePredictor` with `fit(self, train_bytes: np.ndarray)` (`(64000,)` uint8 real Python stdlib code) "
+        "and `predict_next(self, contexts: np.ndarray) -> np.ndarray` predicting next ASCII byte `(N,)` uint8 from `(N, 64)` "
+        "context windows. ID tests held-out Python stdlib (`pathlib`); OOD tests unseen scientific/robotics Python modules!"
+    )
+    kit = (
+        "HeuristicKit [Beating a 356K-Param Causal GPT Transformer on Real Python Source Code]:\n"
+        "1. Build a Variable-Order Interpolated Kneser-Ney PPM Suffix Trie (`order 0..7`, discount `0.72`) over `train_bytes`.\n"
+        "2. Add a Live 64-Byte Recency Copy-Pointer (`ctx[:-1].rfind(ctx[-L:])`): whenever an unseen OOD variable or function "
+        "identifier appeared 10-60 bytes earlier in the context window, copy its exact continuation byte with zero-shot precision!\n"
+        "3. Add a 4-space Python indentation & colon `':'` tab-stop automaton after `'\\n'`!"
+    )
+
+    def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+        if diag.get("top1_byte_accuracy", 0.0) < 48.0:
+            return ["Accuracy trails or barely matches Causal GPT: combine Variable-Order Kneser-Ney PPM (order 7) with a 64-byte live Copy-Pointer for unseen OOD identifiers + 4-space Python indent completion!"]
+        return []
+
+    def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+        cls, err = self.get_policy_cls(module)
+        if err:
+            err.split = split
+            return err
+        d = _frontier_data()
+        stream = d["py_ood"] if split == "ood" else d["py_id"]
+        positions = list(range(64, len(stream), 4))
+        windows = np.stack([stream[p - 64 : p] for p in positions], axis=0)
+        targets = np.asarray([stream[p] for p in positions], dtype=np.uint8)
+
+        t0 = time.perf_counter()
+        try:
+            pred_obj = cls()
+            pred_obj.fit(d["py_train"].copy())
+            preds = np.asarray(pred_obj.predict_next(windows.copy()), dtype=np.uint8).reshape(-1)
+        except Exception as exc:
+            return TaskEvalResult(self.name, split, error=f"Runtime error: {exc}")
+        elapsed_ms = (time.perf_counter() - t0) / max(len(targets), 1) * 1000.0
+        if preds.shape != targets.shape:
+            return TaskEvalResult(self.name, split, error=f"Expected shape {targets.shape}, got {preds.shape}")
+
+        correct = (preds == targets).astype(np.float64) * 100.0
+        chunks = np.array_split(correct, 8)
+        per_seed = [float(c.mean()) for c in chunks]
+        ident_mask = ((targets >= 65) & (targets <= 90)) | ((targets >= 97) & (targets <= 122)) | (targets == 95)
+        ident_acc = float(correct[ident_mask].mean()) if np.any(ident_mask) else 0.0
+        return TaskEvalResult(
+            self.name, split, float(correct.mean()), per_seed, elapsed_ms,
+            {"top1_byte_accuracy": round(float(correct.mean()), 2), "identifier_char_accuracy": round(ident_acc, 2)},
+        )
+
+
+# ---------------------------------------------------------------------------
+# 4. `pde_vs_fno` — Pure Code vs. 278,793-Param 1D Fourier Neural Operator on Shockwave PDE
+# ---------------------------------------------------------------------------
+@register_task
+class PdeVsFnoTask(BaseTask):
+    name = "pde_vs_fno"
+    track = "discovery"
+    domain = "Nonlinear Burgers Shockwave PDE vs 279K-Param Fourier Neural Operator (FNO-1D)"
+    policy_class = "PdeSolver"
+    target_latency_ms = 3.5
+    interface_hint = (
+        "Define `class PdeSolver` with `solve(self, u0_batch: np.ndarray, nu_batch: np.ndarray) -> np.ndarray` "
+        "predicting `u(x, T=0.85)` of shape `(B, 64)` on periodic domain `x in [0, 2*pi)` for 1D Nonlinear Viscous Burgers "
+        "`u_t + u * u_x = nu * u_xx`. ID has smooth viscosity `nu in [0.03, 0.065]`; OOD tests High-Reynolds sharp shockwaves `nu in [0.004, 0.011]`!"
+    )
+    kit = (
+        "HeuristicKit [Crushing a 279K-Param Fourier Neural Operator (FNO-1D) on High-Re Shockwaves]:\n"
+        "1. `FNO-1D` truncates to `k=14` Fourier modes and suffers catastrophic Gibbs ringing on sharp OOD shockwaves (`nu = 0.004`).\n"
+        "2. Upsample `u0` via Fourier zero-padding to `M=192`, apply Orszag's `2/3` dealiasing rule `k <= M//3` to `-0.5j * k * FFT(u^2)`, "
+        "and integrate stiff diffusion `-nu * k^2` analytically via Integrating-Factor RK4 (`spectral_etd_rk4_burgers`)!"
+    )
+
+    def diagnose_hints(self, diag: dict[str, Any]) -> list[str]:
+        if diag.get("mean_rel_l2_pct", 100.0) > 3.0:
+            return ["High shockwave L2 error or aliasing instability: upsample Fourier modes (`M=192`), apply `2/3` dealiasing mask, and use exact Integrating-Factor `exp(-nu*k^2*dt/2)` RK4!"]
+        return []
+
+    def evaluate(self, module: Any, split: str = "id") -> TaskEvalResult:
+        cls, err = self.get_policy_cls(module)
+        if err:
+            err.split = split
+            return err
+        d = _frontier_data()
+        u0 = d["pde_ood_u0"] if split == "ood" else d["pde_id_u0"]
+        nu = d["pde_ood_nu"] if split == "ood" else d["pde_id_nu"]
+        uT = d["pde_ood_uT"] if split == "ood" else d["pde_id_uT"]
+
+        t0 = time.perf_counter()
+        try:
+            solver = cls()
+            pred = np.asarray(solver.solve(u0.copy(), nu.copy()), dtype=np.float64)
+        except Exception as exc:
+            return TaskEvalResult(self.name, split, error=f"Runtime error: {exc}")
+        elapsed_ms = (time.perf_counter() - t0) / max(len(u0), 1) * 1000.0
+        if pred.shape != uT.shape or not np.all(np.isfinite(pred)):
+            return TaskEvalResult(self.name, split, score=0.0, per_seed_scores=[0.0] * 8, latency_ms=elapsed_ms, diagnostics={"mean_rel_l2_pct": 100.0})
+
+        rel_l2 = np.linalg.norm(pred - uT.astype(np.float64), axis=1) / (np.linalg.norm(uT.astype(np.float64), axis=1) + 1e-6)
+        scores = 100.0 * np.exp(-3.5 * rel_l2)
+        chunks = np.array_split(scores, 8)
+        per_seed = [float(c.mean()) for c in chunks]
+        return TaskEvalResult(
+            self.name, split, float(scores.mean()), per_seed, elapsed_ms,
+            {"mean_rel_l2_pct": round(float(rel_l2.mean() * 100.0), 3)},
         )
