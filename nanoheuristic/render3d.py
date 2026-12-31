@@ -29,7 +29,9 @@ from nanoheuristic.tasks.robotics_3d import (
 )
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
-_FONT_SANS = _REPO_ROOT / "assets" / "fonts" / "HankenGrotesk.ttf"
+_FONT_REG = _REPO_ROOT / "assets" / "fonts" / "Roboto-Regular.ttf"
+_FONT_MED = _REPO_ROOT / "assets" / "fonts" / "Roboto-Medium.ttf"
+_FONT_BOLD = _REPO_ROOT / "assets" / "fonts" / "Roboto-Bold.ttf"
 
 SHOWCASE_SEEDS: dict[str, int] = {
     "franka_kitchen": 1000,
@@ -69,14 +71,10 @@ _CAM_PRESETS: dict[str, dict[str, Any]] = {
 
 
 def _sans(size: int, weight: int = 540) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    if not _FONT_SANS.exists():
+    fp = _FONT_BOLD if weight >= 640 else (_FONT_MED if weight >= 500 else _FONT_REG)
+    if not fp.exists():
         return ImageFont.load_default()
-    f = ImageFont.truetype(str(_FONT_SANS), size=size)
-    try:
-        f.set_variation_by_axes([weight])
-    except Exception:
-        pass
-    return f
+    return ImageFont.truetype(str(fp), size=size)
 
 
 def _apply_studio_visuals(model: Any, task_name: str) -> None:
@@ -218,11 +216,11 @@ def _draw_minimalist_hud(
     ov = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
 
-    f_role_b = _sans(12 * S, 600)
-    f_role_m = _sans(12 * S, 460)
-    f_ctx = _sans(11 * S, 480)
-    f_met_b = _sans(13 * S, 600)
-    f_met_m = _sans(12 * S, 480)
+    f_role_b = _sans(13 * S, 700)
+    f_role_m = _sans(13 * S, 500)
+    f_ctx = _sans(12 * S, 500)
+    f_met_b = _sans(14 * S, 700)
+    f_met_m = _sans(13 * S, 500)
 
     # Top-left frosted capsule (neutral dark glass + 1px 10%-white specular rim, NO neon borders)
     bb1 = od.textbbox((0, 0), role_primary, font=f_role_b)
@@ -230,8 +228,8 @@ def _draw_minimalist_hud(
     w1, h1 = bb1[2] - bb1[0], bb1[3] - bb1[1]
     w2 = bb2[2] - bb2[0]
     px, py = 14 * S, 13 * S
-    pill_w = 24 * S + w1 + w2 + 13 * S
-    pill_h = 27 * S
+    pill_w = 25 * S + w1 + w2 + 14 * S
+    pill_h = 28 * S
 
     # Frosted blur behind capsule
     crop_box = (px // S, py // S, min(w, (px + pill_w) // S + 2), min(h, (py + pill_h) // S + 2))
@@ -257,12 +255,12 @@ def _draw_minimalist_hud(
     od.ellipse([dcx - dr, dcy - dr, dcx + dr, dcy + dr], fill=dot_col)
 
     ty = py + (pill_h - h1) // 2 - bb1[1]
-    od.text((px + 23 * S, ty), role_primary, fill=(245, 245, 247, 250), font=f_role_b)
-    od.text((px + 23 * S + w1, ty), role_secondary, fill=(142, 142, 147, 245), font=f_role_m)
+    od.text((px + 23 * S, ty), role_primary, fill=(245, 245, 247, 252), font=f_role_b)
+    od.text((px + 23 * S + w1, ty), role_secondary, fill=(184, 184, 192, 248), font=f_role_m)
 
     # Top-right quiet context text (or transient impulse tag)
     ctx_txt = "25N Impulse Active" if impulse_now else right_context
-    ctx_col = (228, 148, 152, 245) if impulse_now else (142, 142, 147, 225)
+    ctx_col = (238, 158, 162, 250) if impulse_now else (190, 190, 198, 238)
     if ctx_txt:
         bbc = od.textbbox((0, 0), ctx_txt, font=f_ctx)
         cw = bbc[2] - bbc[0]
@@ -308,11 +306,33 @@ def save_mp4(frames: list[np.ndarray], out_path: str | Path, fps: int = 25) -> N
         )
 
 
-def save_gif(frames: list[np.ndarray], out_path: str | Path, fps: int = 18) -> None:
+def save_gif(frames: list[np.ndarray], out_path: str | Path, fps: int = 18, max_width: int = 960) -> None:
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    imgs = [Image.fromarray(f).quantize(colors=224, dither=Image.Dither.FLOYDSTEINBERG) for f in frames]
-    imgs[0].save(str(out_p), save_all=True, append_images=imgs[1:], duration=int(1000 / fps), loop=0, optimize=True)
+    h0, w0 = frames[0].shape[:2]
+    scale_flt = f"scale={max_width}:-2:flags=lanczos," if w0 > max_width else ""
+    with tempfile.TemporaryDirectory() as td:
+        for idx, fr in enumerate(frames):
+            Image.fromarray(fr).save(f"{td}/f_{idx:04d}.png")
+        pal = f"{td}/palette.png"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
+                "-i", f"{td}/f_%04d.png",
+                "-vf", f"{scale_flt}palettegen=max_colors=256:stats_mode=full",
+                pal,
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps),
+                "-i", f"{td}/f_%04d.png", "-i", pal,
+                "-lavfi", f"{scale_flt}paletteuse=dither=bayer:bayer_scale=5",
+                str(out_p),
+            ],
+            check=True,
+        )
 
 
 def rollout_3d_frames(

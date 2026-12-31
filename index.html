@@ -2,13 +2,19 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta property="og:image" content="assets/brand/social_preview.png" />
-  <title>NanoHeuristic — 3.7 KB Pure Code Outperforming 16 Trained Neural Networks</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=5" />
+  <meta property="og:image" content="assets/brand/social_preview.png?v=5" />
+  <title>NanoHeuristic - 3.7 KB Pure Code Outperforming 16 Trained Neural Networks</title>
   <style>
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Regular.ttf?v=5") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Medium.ttf?v=5") format("truetype"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Bold.ttf?v=5") format("truetype"); font-weight: 600 700; font-display: swap; }
+    @font-face { font-family: "NH Mono"; src: url("assets/fonts/JetBrainsMono.ttf?v=5") format("truetype"); font-weight: 400 600; font-display: swap; }
     :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "NH Sans", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+      --font-mono: "SF Mono", "NH Mono", ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace;
       --bg: #000000;
       --surface: #111113;
       --surface-2: #18181B;
@@ -27,7 +33,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-family: var(--font-sans);
       background: radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.045), transparent), var(--bg);
       color: var(--ink);
       line-height: 1.6;
@@ -38,7 +44,7 @@
     [data-en] { display: none; }
     html[data-lang="en"] [data-zh] { display: none; }
     html[data-lang="en"] [data-en] { display: revert; }
-    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+    .mono { font-family: var(--font-mono); }
     .tabular { font-variant-numeric: tabular-nums; }
 
     /* Apple Frosted Navigation Bar */
@@ -355,11 +361,11 @@
         <span>NanoHeuristic</span>
       </a>
       <nav class="nav-links">
-        <a class="active" href="index.html"><span data-zh>研究导读</span><span data-en>Overview</span></a>
-        <a href="demo.html"><span data-zh>交互实验室</span><span data-en>Interactive Lab</span></a>
-        <a href="#benchmarks"><span data-zh>评测基准</span><span data-en>Benchmarks</span></a>
+        <a class="active" href="index.html"><span data-zh>&#x7814;&#x7A76;&#x5BFC;&#x8BFB;</span><span data-en>Overview</span></a>
+        <a href="demo.html"><span data-zh>&#x4EA4;&#x4E92;&#x5B9E;&#x9A8C;&#x5BA4;</span><span data-en>Interactive Lab</span></a>
+        <a href="#benchmarks"><span data-zh>&#x8BC4;&#x6D4B;&#x57FA;&#x51C6;</span><span data-en>Benchmarks</span></a>
         <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub</a>
-        <button class="lang-pill" id="langBtn">EN / 中文</button>
+        <button class="lang-pill" id="langBtn">EN / &#x4E2D;&#x6587;</button>
       </nav>
     </div>
   </header>
@@ -368,24 +374,24 @@
     <!-- Hero -->
     <section class="hero">
       <div class="eyebrow">
-        <span data-zh>启发式程序进化  ·  十六项盲测基准</span>
-        <span data-en>Heuristic Program Evolution  ·  16 Blind-OOD Benchmarks</span>
+        <span data-zh>&#x542F;&#x53D1;&#x5F0F;&#x7A0B;&#x5E8F;&#x8FDB;&#x5316;  &#xB7;  &#x5341;&#x516D;&#x9879;&#x76F2;&#x6D4B;&#x57FA;&#x51C6;</span>
+        <span data-en>Heuristic Program Evolution  &#xB7;  16 Blind-OOD Benchmarks</span>
       </div>
       <h1>
-        <span data-zh><span class="muted">622 KB 神经网络权重。</span><br/>被 3.7 KB 纯代码超越。</span>
+        <span data-zh><span class="muted">622 KB &#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x6743;&#x91CD;&#x3002;</span><br/>&#x88AB; 3.7 KB &#x7EAF;&#x4EE3;&#x7801;&#x8D85;&#x8D8A;&#x3002;</span>
         <span data-en><span class="muted">622 KB of neural weights.</span><br/>Outperformed by 3.7 KB of code.</span>
       </h1>
       <p>
-        <span data-zh>在三维具身机器人控制、真实图像识别、非线性偏微分方程与神经网络优化器发现等 16 项基准上，从 262 字节种子演化而来的可解释代码，在未知分布偏移下全面超越实训 PyTorch 神经网络。</span>
+        <span data-zh>&#x5728;&#x4E09;&#x7EF4;&#x5177;&#x8EAB;&#x673A;&#x5668;&#x4EBA;&#x63A7;&#x5236;&#x3001;&#x771F;&#x5B9E;&#x56FE;&#x50CF;&#x8BC6;&#x522B;&#x3001;&#x975E;&#x7EBF;&#x6027;&#x504F;&#x5FAE;&#x5206;&#x65B9;&#x7A0B;&#x4E0E;&#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x4F18;&#x5316;&#x5668;&#x53D1;&#x73B0;&#x7B49; 16 &#x9879;&#x57FA;&#x51C6;&#x4E0A;&#xFF0C;&#x4ECE; 262 &#x5B57;&#x8282;&#x79CD;&#x5B50;&#x6F14;&#x5316;&#x800C;&#x6765;&#x7684;&#x53EF;&#x89E3;&#x91CA;&#x4EE3;&#x7801;&#xFF0C;&#x5728;&#x672A;&#x77E5;&#x5206;&#x5E03;&#x504F;&#x79FB;&#x4E0B;&#x5168;&#x9762;&#x8D85;&#x8D8A;&#x5B9E;&#x8BAD; PyTorch &#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x3002;</span>
         <span data-en>Across 3D embodied robotics, visual recognition, nonlinear shockwave PDEs, and neural optimizer discovery, transparent Python programs evolved from 262-byte seeds outperform trained PyTorch models out of distribution.</span>
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="demo.html">
-          <span data-zh>进入五大交互实验室</span>
+          <span data-zh>&#x8FDB;&#x5165;&#x4E94;&#x5927;&#x4EA4;&#x4E92;&#x5B9E;&#x9A8C;&#x5BA4;</span>
           <span data-en>Explore Interactive Lab</span>
         </a>
         <a class="btn-secondary" href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">
-          <span data-zh>浏览代码仓库</span>
+          <span data-zh>&#x6D4F;&#x89C8;&#x4EE3;&#x7801;&#x4ED3;&#x5E93;</span>
           <span data-en>View Repository</span>
         </a>
       </div>
@@ -393,46 +399,46 @@
 
     <!-- 10s Launch Film -->
     <div class="film-frame">
-      <video src="assets/nanoheuristic_10s_hero.mp4" poster="assets/nanoheuristic_10s_hero.gif" autoplay loop muted playsinline controls></video>
+      <video src="assets/nanoheuristic_10s_hero.mp4?v=5" poster="assets/nanoheuristic_10s_hero.gif?v=5" autoplay loop muted playsinline controls></video>
     </div>
     <div class="tribute-line">
-      <span data-zh>灵感源自 Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>) 的开创性实验 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a></span>
+      <span data-zh>&#x7075;&#x611F;&#x6E90;&#x81EA; Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>) &#x7684;&#x5F00;&#x521B;&#x6027;&#x5B9E;&#x9A8C; <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a></span>
       <span data-en>Inspired by Jiayi Weng (<a href="https://github.com/Trinkle23897" target="_blank">@trinkle23897</a>) and <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a></span>
     </div>
 
     <!-- Bento Summary Metrics -->
     <section class="bento-stats tabular">
       <div class="bento-card">
-        <div class="stat-label"><span data-zh>盲测分布偏移对决</span><span data-en>Blind-OOD Duels</span></div>
+        <div class="stat-label"><span data-zh>&#x76F2;&#x6D4B;&#x5206;&#x5E03;&#x504F;&#x79FB;&#x5BF9;&#x51B3;</span><span data-en>Blind-OOD Duels</span></div>
         <div class="stat-num">16 / 16</div>
-        <div class="stat-desc"><span data-zh>平均得分 80.7，领先实训 PyTorch 网络（44.6）达 36.1 分。</span><span data-en>Mean score of 80.7 versus 44.6 across trained PyTorch baselines.</span></div>
+        <div class="stat-desc"><span data-zh>&#x5E73;&#x5747;&#x5F97;&#x5206; 80.7&#xFF0C;&#x9886;&#x5148;&#x5B9E;&#x8BAD; PyTorch &#x7F51;&#x7EDC;&#xFF08;44.6&#xFF09;&#x8FBE; 36.1 &#x5206;&#x3002;</span><span data-en>Mean score of 80.7 versus 44.6 across trained PyTorch baselines.</span></div>
       </div>
       <div class="bento-card">
-        <div class="stat-label"><span data-zh>启发式学习指数 (HLI)</span><span data-en>Heuristic Learning Index</span></div>
+        <div class="stat-label"><span data-zh>&#x542F;&#x53D1;&#x5F0F;&#x5B66;&#x4E60;&#x6307;&#x6570; (HLI)</span><span data-en>Heuristic Learning Index</span></div>
         <div class="stat-num mint">77.95</div>
-        <div class="stat-desc"><span data-zh>S 级综合效能评级，涵盖泛化表现、代码熵与搜索预算审计。</span><span data-en>Grade S composite of OOD quality, code parsimony, and learning cost.</span></div>
+        <div class="stat-desc"><span data-zh>S &#x7EA7;&#x7EFC;&#x5408;&#x6548;&#x80FD;&#x8BC4;&#x7EA7;&#xFF0C;&#x6DB5;&#x76D6;&#x6CDB;&#x5316;&#x8868;&#x73B0;&#x3001;&#x4EE3;&#x7801;&#x71B5;&#x4E0E;&#x641C;&#x7D22;&#x9884;&#x7B97;&#x5BA1;&#x8BA1;&#x3002;</span><span data-en>Grade S composite of OOD quality, code parsimony, and learning cost.</span></div>
       </div>
       <div class="bento-card">
-        <div class="stat-label"><span data-zh>体积压缩比</span><span data-en>Footprint Compression</span></div>
-        <div class="stat-num">167×</div>
-        <div class="stat-desc"><span data-zh>平均仅 3.7 KB 可读源码（79 行），对照 622 KB 浮点权重张量。</span><span data-en>3.7 KB mean readable Python (79 SLOC) vs. 622 KB float32 weights.</span></div>
+        <div class="stat-label"><span data-zh>&#x4F53;&#x79EF;&#x538B;&#x7F29;&#x6BD4;</span><span data-en>Footprint Compression</span></div>
+        <div class="stat-num">167&#xD7;</div>
+        <div class="stat-desc"><span data-zh>&#x5E73;&#x5747;&#x4EC5; 3.7 KB &#x53EF;&#x8BFB;&#x6E90;&#x7801;&#xFF08;79 &#x884C;&#xFF09;&#xFF0C;&#x5BF9;&#x7167; 622 KB &#x6D6E;&#x70B9;&#x6743;&#x91CD;&#x5F20;&#x91CF;&#x3002;</span><span data-en>3.7 KB mean readable Python (79 SLOC) vs. 622 KB float32 weights.</span></div>
       </div>
       <div class="bento-card">
-        <div class="stat-label"><span data-zh>覆盖深度架构谱系</span><span data-en>Neural Families Tested</span></div>
+        <div class="stat-label"><span data-zh>&#x8986;&#x76D6;&#x6DF1;&#x5EA6;&#x67B6;&#x6784;&#x8C31;&#x7CFB;</span><span data-en>Neural Families Tested</span></div>
         <div class="stat-num">8</div>
-        <div class="stat-desc"><span data-zh>涵盖 GPT、FNO-1D、ConvNet、ProtoNet、ResNet、AdamW 与 RL 策略。</span><span data-en>Spanning Causal GPT, FNO-1D, ConvNet, ProtoNet, ResNet, AdamW, and RL.</span></div>
+        <div class="stat-desc"><span data-zh>&#x6DB5;&#x76D6; GPT&#x3001;FNO-1D&#x3001;ConvNet&#x3001;ProtoNet&#x3001;ResNet&#x3001;AdamW &#x4E0E; RL &#x7B56;&#x7565;&#x3002;</span><span data-en>Spanning Causal GPT, FNO-1D, ConvNet, ProtoNet, ResNet, AdamW, and RL.</span></div>
       </div>
     </section>
 
     <!-- 4 Signature Case Studies -->
     <div class="section-head">
-      <div class="eyebrow"><span data-zh>核心机制实证</span><span data-en>Architectural Studies</span></div>
+      <div class="eyebrow"><span data-zh>&#x6838;&#x5FC3;&#x673A;&#x5236;&#x5B9E;&#x8BC1;</span><span data-en>Architectural Studies</span></div>
       <h2>
-        <span data-zh><span class="muted">当表层统计失效，</span>物理与符号不变量依然成立。</span>
+        <span data-zh><span class="muted">&#x5F53;&#x8868;&#x5C42;&#x7EDF;&#x8BA1;&#x5931;&#x6548;&#xFF0C;</span>&#x7269;&#x7406;&#x4E0E;&#x7B26;&#x53F7;&#x4E0D;&#x53D8;&#x91CF;&#x4F9D;&#x7136;&#x6210;&#x7ACB;&#x3002;</span>
         <span data-en><span class="muted">When surface correlations break,</span> structural invariants hold.</span>
       </h2>
       <p>
-        <span data-zh>点击任一研究切片，直接打开对应的实时参数沙盒与三阶演化源码。</span>
+        <span data-zh>&#x70B9;&#x51FB;&#x4EFB;&#x4E00;&#x7814;&#x7A76;&#x5207;&#x7247;&#xFF0C;&#x76F4;&#x63A5;&#x6253;&#x5F00;&#x5BF9;&#x5E94;&#x7684;&#x5B9E;&#x65F6;&#x53C2;&#x6570;&#x6C99;&#x76D2;&#x4E0E;&#x4E09;&#x9636;&#x6F14;&#x5316;&#x6E90;&#x7801;&#x3002;</span>
         <span data-en>Select any study below to open its live interactive sandbox and three-stage Python source evolution.</span>
       </p>
     </div>
@@ -440,77 +446,77 @@
     <section class="case-grid">
       <a class="case-card" href="demo.html#lab2">
         <div>
-          <div class="case-meta"><span data-zh>科学计算  ·  非线性 Burgers 方程</span><span data-en>Scientific PDE  ·  High-Reynolds Burgers</span></div>
+          <div class="case-meta"><span data-zh>&#x79D1;&#x5B66;&#x8BA1;&#x7B97;  &#xB7;  &#x975E;&#x7EBF;&#x6027; Burgers &#x65B9;&#x7A0B;</span><span data-en>Scientific PDE  &#xB7;  High-Reynolds Burgers</span></div>
           <h3>
-            <span data-zh>激波陡崖。<span class="muted">零吉布斯振铃。</span></span>
+            <span data-zh>&#x6FC0;&#x6CE2;&#x9661;&#x5D16;&#x3002;<span class="muted">&#x96F6;&#x5409;&#x5E03;&#x65AF;&#x632F;&#x94C3;&#x3002;</span></span>
             <span data-en>The shock cliff. <span class="muted">Zero Gibbs ringing.</span></span>
           </h3>
           <p>
-            <span data-zh>粘性系数跨越十倍量级降至 0.0065 时，1.09 MB 傅里叶神经算子受限于 14 阶低频截断，在激波间断处产生高频假震荡（盲测 34.5）。36 行 Orszag 2/3 去混叠积分因子谱方法以 1/850 体积精确贴合解析激波（99.5）。</span>
+            <span data-zh>&#x7C98;&#x6027;&#x7CFB;&#x6570;&#x8DE8;&#x8D8A;&#x5341;&#x500D;&#x91CF;&#x7EA7;&#x964D;&#x81F3; 0.0065 &#x65F6;&#xFF0C;1.09 MB &#x5085;&#x91CC;&#x53F6;&#x795E;&#x7ECF;&#x7B97;&#x5B50;&#x53D7;&#x9650;&#x4E8E; 14 &#x9636;&#x4F4E;&#x9891;&#x622A;&#x65AD;&#xFF0C;&#x5728;&#x6FC0;&#x6CE2;&#x95F4;&#x65AD;&#x5904;&#x4EA7;&#x751F;&#x9AD8;&#x9891;&#x5047;&#x9707;&#x8361;&#xFF08;&#x76F2;&#x6D4B; 34.5&#xFF09;&#x3002;36 &#x884C; Orszag 2/3 &#x53BB;&#x6DF7;&#x53E0;&#x79EF;&#x5206;&#x56E0;&#x5B50;&#x8C31;&#x65B9;&#x6CD5;&#x4EE5; 1/850 &#x4F53;&#x79EF;&#x7CBE;&#x786E;&#x8D34;&#x5408;&#x89E3;&#x6790;&#x6FC0;&#x6CE2;&#xFF08;99.5&#xFF09;&#x3002;</span>
             <span data-en>When viscosity drops tenfold to 0.0065, a 1.09 MB FNO-1D model truncated to 14 modes erupts into Gibbs oscillations (34.5 OOD). A 36-line Orszag 2/3-dealiased spectral RK4 solver resolves the shock front at 99.5 OOD.</span>
           </p>
         </div>
         <div class="code-line mono">dealias = (k &lt;= M // 3); uh = E2 * uh + dt / 6 * (E2 * a + 2 * E * (b + c) + d)</div>
         <div class="case-footer tabular">
-          <span class="case-metric">1.3 KB vs. 1.09 MB (850×)</span>
-          <span class="case-link"><span data-zh>打开激波物理沙盒 →</span><span data-en>Open PDE Sandbox →</span></span>
+          <span class="case-metric">1.3 KB vs. 1.09 MB (850&#xD7;)</span>
+          <span class="case-link"><span data-zh>&#x6253;&#x5F00;&#x6FC0;&#x6CE2;&#x7269;&#x7406;&#x6C99;&#x76D2; &#x2192;</span><span data-en>Open PDE Sandbox &#x2192;</span></span>
         </div>
       </a>
 
       <a class="case-card" href="demo.html#lab1">
         <div>
-          <div class="case-meta"><span data-zh>具身动力学  ·  九项三维 MuJoCo 控制</span><span data-en>Embodied Control  ·  9 MuJoCo 3D Domains</span></div>
+          <div class="case-meta"><span data-zh>&#x5177;&#x8EAB;&#x52A8;&#x529B;&#x5B66;  &#xB7;  &#x4E5D;&#x9879;&#x4E09;&#x7EF4; MuJoCo &#x63A7;&#x5236;</span><span data-en>Embodied Control  &#xB7;  9 MuJoCo 3D Domains</span></div>
           <h3>
-            <span data-zh>25 牛顿侧向冲击。<span class="muted">毫厘不乱。</span></span>
+            <span data-zh>25 &#x725B;&#x987F;&#x4FA7;&#x5411;&#x51B2;&#x51FB;&#x3002;<span class="muted">&#x6BEB;&#x5398;&#x4E0D;&#x4E71;&#x3002;</span></span>
             <span data-en>25N lateral impulse. <span class="muted">Unshaken stride.</span></span>
           </h3>
           <p>
-            <span data-zh>未知外力与高阻尼接触打破模仿学习分布时，实训神经网络策略于 1.5 米处倾覆，或在 2.2 倍刚度门锁表面滑脱。千字节代码依托牛顿第三定律承重髋反作用分配与阻尼雅可比闭环，保持平稳执行。</span>
-            <span data-en>Under unseen lateral impulses and 2.2× stiffer door latches, neural policies topple at 1.5 m or slip at 0°. Kilobyte controllers allocate Newton-reaction hip torques and closed-loop Jacobian velocities to sustain control.</span>
+            <span data-zh>&#x672A;&#x77E5;&#x5916;&#x529B;&#x4E0E;&#x9AD8;&#x963B;&#x5C3C;&#x63A5;&#x89E6;&#x6253;&#x7834;&#x6A21;&#x4EFF;&#x5B66;&#x4E60;&#x5206;&#x5E03;&#x65F6;&#xFF0C;&#x5B9E;&#x8BAD;&#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x7B56;&#x7565;&#x4E8E; 1.5 &#x7C73;&#x5904;&#x503E;&#x8986;&#xFF0C;&#x6216;&#x5728; 2.2 &#x500D;&#x521A;&#x5EA6;&#x95E8;&#x9501;&#x8868;&#x9762;&#x6ED1;&#x8131;&#x3002;&#x5343;&#x5B57;&#x8282;&#x4EE3;&#x7801;&#x4F9D;&#x6258;&#x725B;&#x987F;&#x7B2C;&#x4E09;&#x5B9A;&#x5F8B;&#x627F;&#x91CD;&#x9ACB;&#x53CD;&#x4F5C;&#x7528;&#x5206;&#x914D;&#x4E0E;&#x963B;&#x5C3C;&#x96C5;&#x53EF;&#x6BD4;&#x95ED;&#x73AF;&#xFF0C;&#x4FDD;&#x6301;&#x5E73;&#x7A33;&#x6267;&#x884C;&#x3002;</span>
+            <span data-en>Under unseen lateral impulses and 2.2&#xD7; stiffer door latches, neural policies topple at 1.5 m or slip at 0&#xB0;. Kilobyte controllers allocate Newton-reaction hip torques and closed-loop Jacobian velocities to sustain control.</span>
           </p>
         </div>
         <div class="code-line mono">tq = servo + stance_w * (newton_rxn - servo.sum()); dq = J_pinv @ (tgt - ee)</div>
         <div class="case-footer tabular">
-          <span class="case-metric">3.3 KB vs. 626 KB (197×)</span>
-          <span class="case-link"><span data-zh>观看三维分屏与源码 →</span><span data-en>View 3D Duels &amp; Code →</span></span>
+          <span class="case-metric">3.3 KB vs. 626 KB (197&#xD7;)</span>
+          <span class="case-link"><span data-zh>&#x89C2;&#x770B;&#x4E09;&#x7EF4;&#x5206;&#x5C4F;&#x4E0E;&#x6E90;&#x7801; &#x2192;</span><span data-en>View 3D Duels &amp; Code &#x2192;</span></span>
         </div>
       </a>
 
       <a class="case-card" href="demo.html#lab3">
         <div>
-          <div class="case-meta"><span data-zh>零梯度视觉  ·  光照与传感器偏移</span><span data-en>Zero-Gradient Vision  ·  Illumination Shift</span></div>
+          <div class="case-meta"><span data-zh>&#x96F6;&#x68AF;&#x5EA6;&#x89C6;&#x89C9;  &#xB7;  &#x5149;&#x7167;&#x4E0E;&#x4F20;&#x611F;&#x5668;&#x504F;&#x79FB;</span><span data-en>Zero-Gradient Vision  &#xB7;  Illumination Shift</span></div>
           <h3>
-            <span data-zh>剥离侧向强光。<span class="muted">还原纯粹几何。</span></span>
+            <span data-zh>&#x5265;&#x79BB;&#x4FA7;&#x5411;&#x5F3A;&#x5149;&#x3002;<span class="muted">&#x8FD8;&#x539F;&#x7EAF;&#x7CB9;&#x51E0;&#x4F55;&#x3002;</span></span>
             <span data-en>Strip illumination ramps. <span class="muted">Preserve geometry.</span></span>
           </h3>
           <p>
-            <span data-zh>叠加二维线性光照斜面后，1.65 MB 批归一化卷积网络将背景亮度梯度误判为前景纹理，准确率跌至 50.4%。4.5 KB 代码自外圈两像素边框最小二乘拟合并减去光照平面，结合伪逆局部块核回归稳定在 83.6%。</span>
+            <span data-zh>&#x53E0;&#x52A0;&#x4E8C;&#x7EF4;&#x7EBF;&#x6027;&#x5149;&#x7167;&#x659C;&#x9762;&#x540E;&#xFF0C;1.65 MB &#x6279;&#x5F52;&#x4E00;&#x5316;&#x5377;&#x79EF;&#x7F51;&#x7EDC;&#x5C06;&#x80CC;&#x666F;&#x4EAE;&#x5EA6;&#x68AF;&#x5EA6;&#x8BEF;&#x5224;&#x4E3A;&#x524D;&#x666F;&#x7EB9;&#x7406;&#xFF0C;&#x51C6;&#x786E;&#x7387;&#x8DCC;&#x81F3; 50.4%&#x3002;4.5 KB &#x4EE3;&#x7801;&#x81EA;&#x5916;&#x5708;&#x4E24;&#x50CF;&#x7D20;&#x8FB9;&#x6846;&#x6700;&#x5C0F;&#x4E8C;&#x4E58;&#x62DF;&#x5408;&#x5E76;&#x51CF;&#x53BB;&#x5149;&#x7167;&#x5E73;&#x9762;&#xFF0C;&#x7ED3;&#x5408;&#x4F2A;&#x9006;&#x5C40;&#x90E8;&#x5757;&#x6838;&#x56DE;&#x5F52;&#x7A33;&#x5B9A;&#x5728; 83.6%&#x3002;</span>
             <span data-en>Directional 2D lighting ramps cause a 1.65 MB BatchNorm ConvNet to drop to 50.4% OOD. Fitting and subtracting a least-squares border illumination plane before pinverse patch kernel regression preserves 83.6% accuracy.</span>
           </p>
         </div>
         <div class="code-line mono">Fc = median3(X) - fit_border_plane_2px(X); W = pinv(patches_4x4)</div>
         <div class="case-footer tabular">
           <span class="case-metric">83.6% vs. 50.4% OOD</span>
-          <span class="case-link"><span data-zh>打开视觉光照显微镜 →</span><span data-en>Open Vision Microscope →</span></span>
+          <span class="case-link"><span data-zh>&#x6253;&#x5F00;&#x89C6;&#x89C9;&#x5149;&#x7167;&#x663E;&#x5FAE;&#x955C; &#x2192;</span><span data-en>Open Vision Microscope &#x2192;</span></span>
         </div>
       </a>
 
       <a class="case-card" href="demo.html#lab4">
         <div>
-          <div class="case-meta"><span data-zh>符号与优化发现  ·  Hex 电路 / 复制指针 / Muon</span><span data-en>Symbolic &amp; Optimizer Discovery</span></div>
+          <div class="case-meta"><span data-zh>&#x7B26;&#x53F7;&#x4E0E;&#x4F18;&#x5316;&#x53D1;&#x73B0;  &#xB7;  Hex &#x7535;&#x8DEF; / &#x590D;&#x5236;&#x6307;&#x9488; / Muon</span><span data-en>Symbolic &amp; Optimizer Discovery</span></div>
           <h3>
-            <span data-zh>全局拓扑与矩阵正交。<span class="muted">超越局部近似。</span></span>
+            <span data-zh>&#x5168;&#x5C40;&#x62D3;&#x6251;&#x4E0E;&#x77E9;&#x9635;&#x6B63;&#x4EA4;&#x3002;<span class="muted">&#x8D85;&#x8D8A;&#x5C40;&#x90E8;&#x8FD1;&#x4F3C;&#x3002;</span></span>
             <span data-en>Global topology &amp; orthogonality. <span class="muted">Beyond local priors.</span></span>
           </h3>
           <p>
-            <span data-zh>4.9 KB 双距离调和电势与双桥护桥在 7×7 Hex 上全胜 19.4 万参数残差网络；2.7 KB 最近邻复制指针零样本拷贝新变量名超越 356K GPT；1.8 KB Newton-Schulz 正交化在 7.6 万参数 MLP 上超越 AdamW。</span>
+            <span data-zh>4.9 KB &#x53CC;&#x8DDD;&#x79BB;&#x8C03;&#x548C;&#x7535;&#x52BF;&#x4E0E;&#x53CC;&#x6865;&#x62A4;&#x6865;&#x5728; 7&#xD7;7 Hex &#x4E0A;&#x5168;&#x80DC; 19.4 &#x4E07;&#x53C2;&#x6570;&#x6B8B;&#x5DEE;&#x7F51;&#x7EDC;&#xFF1B;2.7 KB &#x6700;&#x8FD1;&#x90BB;&#x590D;&#x5236;&#x6307;&#x9488;&#x96F6;&#x6837;&#x672C;&#x62F7;&#x8D1D;&#x65B0;&#x53D8;&#x91CF;&#x540D;&#x8D85;&#x8D8A; 356K GPT&#xFF1B;1.8 KB Newton-Schulz &#x6B63;&#x4EA4;&#x5316;&#x5728; 7.6 &#x4E07;&#x53C2;&#x6570; MLP &#x4E0A;&#x8D85;&#x8D8A; AdamW&#x3002;</span>
             <span data-en>4.9 KB harmonic circuit potential sweeps a 194K Residual ConvNet at Hex; a 64-byte recency copy-pointer outperforms a 356K GPT on novel Python identifiers; 1.8 KB Newton-Schulz orthogonalization beats AdamW on a 76K MLP.</span>
           </p>
         </div>
         <div class="code-line mono">for _ in range(3): X = 1.5 * X - 0.5 * (X @ X.T @ X)  # Newton-Schulz</div>
         <div class="case-footer tabular">
-          <span class="case-metric">100% Hex · 80.0% MLP</span>
-          <span class="case-link"><span data-zh>对弈电路 AI 与正交谱 →</span><span data-en>Play Hex &amp; Inspect SVD →</span></span>
+          <span class="case-metric">100% Hex &#xB7; 80.0% MLP</span>
+          <span class="case-link"><span data-zh>&#x5BF9;&#x5F08;&#x7535;&#x8DEF; AI &#x4E0E;&#x6B63;&#x4EA4;&#x8C31; &#x2192;</span><span data-en>Play Hex &amp; Inspect SVD &#x2192;</span></span>
         </div>
       </a>
     </section>
@@ -518,21 +524,21 @@
     <!-- HLI Evaluation Architecture -->
     <section class="hli-panel">
       <div>
-        <div class="eyebrow"><span data-zh>评估协议  ·  Heuristic Learning Index</span><span data-en>Evaluation Protocol  ·  Heuristic Learning Index</span></div>
+        <div class="eyebrow"><span data-zh>&#x8BC4;&#x4F30;&#x534F;&#x8BAE;  &#xB7;  Heuristic Learning Index</span><span data-en>Evaluation Protocol  &#xB7;  Heuristic Learning Index</span></div>
         <h3>
-          <span data-zh>综合审计最终泛化、程序信息熵与学习总消耗。</span>
+          <span data-zh>&#x7EFC;&#x5408;&#x5BA1;&#x8BA1;&#x6700;&#x7EC8;&#x6CDB;&#x5316;&#x3001;&#x7A0B;&#x5E8F;&#x4FE1;&#x606F;&#x71B5;&#x4E0E;&#x5B66;&#x4E60;&#x603B;&#x6D88;&#x8017;&#x3002;</span>
           <span data-en>Auditing generalization, program entropy, and learning economy.</span>
         </h3>
         <p>
-          <span data-zh>为杜绝硬编码张量偷渡（Weight Smuggling）与无上限暴力搜索，HLI 通过抽象语法树字面量红线与香农熵门控实施合规校验，并以 SHA-256 账本计量演化过程消耗的 Token 与沙盒评估次数（全程零盲测集访问）。</span>
+          <span data-zh>&#x4E3A;&#x675C;&#x7EDD;&#x786C;&#x7F16;&#x7801;&#x5F20;&#x91CF;&#x5077;&#x6E21;&#xFF08;Weight Smuggling&#xFF09;&#x4E0E;&#x65E0;&#x4E0A;&#x9650;&#x66B4;&#x529B;&#x641C;&#x7D22;&#xFF0C;HLI &#x901A;&#x8FC7;&#x62BD;&#x8C61;&#x8BED;&#x6CD5;&#x6811;&#x5B57;&#x9762;&#x91CF;&#x7EA2;&#x7EBF;&#x4E0E;&#x9999;&#x519C;&#x71B5;&#x95E8;&#x63A7;&#x5B9E;&#x65BD;&#x5408;&#x89C4;&#x6821;&#x9A8C;&#xFF0C;&#x5E76;&#x4EE5; SHA-256 &#x8D26;&#x672C;&#x8BA1;&#x91CF;&#x6F14;&#x5316;&#x8FC7;&#x7A0B;&#x6D88;&#x8017;&#x7684; Token &#x4E0E;&#x6C99;&#x76D2;&#x8BC4;&#x4F30;&#x6B21;&#x6570;&#xFF08;&#x5168;&#x7A0B;&#x96F6;&#x76F2;&#x6D4B;&#x96C6;&#x8BBF;&#x95EE;&#xFF09;&#x3002;</span>
           <span data-en>To prevent weight smuggling and unbounded search, HLI enforces AST literal and Shannon-entropy compliance gates alongside a SHA-256 ledger tracking LLM tokens, mutation rounds, and in-distribution sandbox evaluations.</span>
         </p>
       </div>
       <div class="hli-formula mono tabular">
-        HLI = G_comp · [ 0.55·Q + min(1, Q/45)·(0.25·P + 0.20·E) ]<br/>
-        <span style="color:var(--ink-muted)">v0 Seed (262 B · 0.21 LCU)</span> &nbsp;&nbsp;&nbsp;&nbsp;36.53 [D]<br/>
-        <span style="color:var(--ink-2)">v1 Harness (1.2 KB · 2.76 LCU)</span> &nbsp;69.57 [A]<br/>
-        <span style="color:var(--accent)">v2 Oracle (3.7 KB · 7.98 LCU) &nbsp;&nbsp;77.95 [S]</span>
+        HLI = G_comp &#xB7; [ 0.55&#xB7;Q + min(1, Q/45)&#xB7;(0.25&#xB7;P + 0.20&#xB7;E) ]<br/>
+        <span style="color:var(--ink-muted)">v0 Seed (262 B &#xB7; 0.21 LCU)</span> &nbsp;&nbsp;&nbsp;&nbsp;36.53 [D]<br/>
+        <span style="color:var(--ink-2)">v1 Harness (1.2 KB &#xB7; 2.76 LCU)</span> &nbsp;69.57 [A]<br/>
+        <span style="color:var(--accent)">v2 Oracle (3.7 KB &#xB7; 7.98 LCU) &nbsp;&nbsp;77.95 [S]</span>
       </div>
     </section>
 
@@ -540,17 +546,17 @@
     <section id="benchmarks">
       <div class="table-header">
         <div>
-          <div class="eyebrow"><span data-zh>全量实测基准</span><span data-en>Complete Empirical Suite</span></div>
+          <div class="eyebrow"><span data-zh>&#x5168;&#x91CF;&#x5B9E;&#x6D4B;&#x57FA;&#x51C6;</span><span data-en>Complete Empirical Suite</span></div>
           <h2 style="margin:6px 0 0;font-size:26px;font-weight:600;letter-spacing:-0.028em;">
-            <span data-zh>十六项基准三阶演化对决记录</span>
+            <span data-zh>&#x5341;&#x516D;&#x9879;&#x57FA;&#x51C6;&#x4E09;&#x9636;&#x6F14;&#x5316;&#x5BF9;&#x51B3;&#x8BB0;&#x5F55;</span>
             <span data-en>16-Arena Evolution &amp; Neural Comparison</span>
           </h2>
         </div>
         <div class="segmented" id="fltRow">
-          <button class="seg-btn active" data-trk="all"><span data-zh>全部 (16)</span><span data-en>All (16)</span></button>
-          <button class="seg-btn" data-trk="robotics"><span data-zh>具身控制 (9)</span><span data-en>Robotics (9)</span></button>
-          <button class="seg-btn" data-trk="vision"><span data-zh>视觉识别 (3)</span><span data-en>Vision (3)</span></button>
-          <button class="seg-btn" data-trk="discovery"><span data-zh>算子与发现 (4)</span><span data-en>Discovery (4)</span></button>
+          <button class="seg-btn active" data-trk="all"><span data-zh>&#x5168;&#x90E8; (16)</span><span data-en>All (16)</span></button>
+          <button class="seg-btn" data-trk="robotics"><span data-zh>&#x5177;&#x8EAB;&#x63A7;&#x5236; (9)</span><span data-en>Robotics (9)</span></button>
+          <button class="seg-btn" data-trk="vision"><span data-zh>&#x89C6;&#x89C9;&#x8BC6;&#x522B; (3)</span><span data-en>Vision (3)</span></button>
+          <button class="seg-btn" data-trk="discovery"><span data-zh>&#x7B97;&#x5B50;&#x4E0E;&#x53D1;&#x73B0; (4)</span><span data-en>Discovery (4)</span></button>
         </div>
       </div>
 
@@ -558,13 +564,13 @@
         <table>
           <thead>
             <tr>
-              <th><span data-zh>领域</span><span data-en>Domain</span></th>
-              <th><span data-zh>评测任务与神经网络基线</span><span data-en>Arena &amp; Neural Baseline</span></th>
+              <th><span data-zh>&#x9886;&#x57DF;</span><span data-en>Domain</span></th>
+              <th><span data-zh>&#x8BC4;&#x6D4B;&#x4EFB;&#x52A1;&#x4E0E;&#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x57FA;&#x7EBF;</span><span data-en>Arena &amp; Neural Baseline</span></th>
               <th class="num">v0 Seed</th>
               <th class="num">v1 Harness</th>
               <th class="num">v2 Code [ID / OOD]</th>
               <th class="num">PyTorch NN [ID / OOD]</th>
-              <th class="num"><span data-zh>盲测增益 · 压缩比</span><span data-en>OOD Delta · Size</span></th>
+              <th class="num"><span data-zh>&#x76F2;&#x6D4B;&#x589E;&#x76CA; &#xB7; &#x538B;&#x7F29;&#x6BD4;</span><span data-en>OOD Delta &#xB7; Size</span></th>
             </tr>
           </thead>
           <tbody id="tb"></tbody>
@@ -587,26 +593,26 @@
       hex_vs_convnet: "lab4", code_vs_gpt: "lab5", train_real_mlp: "lab5"
     };
 
-    const TRK_ZH = { robotics: "具身控制", vision: "视觉识别", discovery: "算子发现" };
+    const TRK_ZH = { robotics: "\u5177\u8eab\u63a7\u5236", vision: "\u89c6\u89c9\u8bc6\u522b", discovery: "\u7b97\u5b50\u53d1\u73b0" };
     const TRK_EN = { robotics: "Robotics", vision: "Vision", discovery: "Discovery" };
 
     const ROWS = [
-      ["pde_vs_fno","discovery","非线性激波 PDE  ·  对照 279K FNO-1D (1.09 MB)","Burgers Shockwave PDE  ·  vs. 279K FNO-1D (1.09 MB)","60.1 · 521 B","81.5 · 805 B","93.3 [SS]  (100 / 99.5)","97.2 / 34.5","+65.0  ·  850×"],
-      ["humanoid_run","robotics","17-DoF 全身人形抗扰  ·  对照 160K MLP (626 KB)","17-DoF Humanoid Impulse  ·  vs. 160K MLP (626 KB)","22.8 · 214 B","79.9 · 2.1 KB","80.9 [S]  (99.9 / 79.8)","38.5 / 17.3","+62.5  ·  197×"],
-      ["ant_maze_nav","robotics","8-DoF 四足 U 型迷宫  ·  对照 97K Goal-MLP (378 KB)","8-DoF Quadruped U-Maze  ·  vs. 97K Goal-MLP (378 KB)","39.2 · 212 B","70.6 · 544 B","83.1 [S]  (95.6 / 92.8)","73.8 / 25.7","+67.1  ·  108×"],
-      ["franka_kitchen","robotics","9-DoF 机械臂三阶段操控  ·  对照 84K MLP (329 KB)","9-DoF Franka 3-Appliance  ·  vs. 84K MLP (329 KB)","11.0 · 291 B","18.1 · 1.3 KB","72.9 [A]  (87.5 / 66.1)","41.2 / 9.7","+56.4  ·  68×"],
-      ["adroit_door","robotics","28-DoF 灵巧手高刚度门锁  ·  对照 84K MLP (328 KB)","28-DoF Stiff Door Unlatch  ·  vs. 84K MLP (328 KB)","23.7 · 310 B","83.2 · 3.0 KB","80.5 [S]  (95.8 / 92.6)","79.3 / 61.2","+31.4  ·  64×"],
-      ["adroit_relocate","robotics","30-DoF 灵巧手低摩擦搬运  ·  对照 85K MLP (330 KB)","30-DoF Sphere Relocation  ·  vs. 85K MLP (330 KB)","32.1 · 282 B","92.7 · 2.0 KB","83.9 [S]  (97.1 / 94.4)","74.3 / 57.3","+37.2  ·  94×"],
-      ["dactyl_tactile","robotics","20-DoF 触觉手九十二触点转姿  ·  对照 115K MLP (448 KB)","20-DoF 92-Sensor Cube  ·  vs. 115K MLP (448 KB)","29.7 · 181 B","81.2 · 1.1 KB","75.5 [A]  (89.8 / 77.5)","64.1 / 34.2","+43.3  ·  96×"],
-      ["adroit_hammer","robotics","26-DoF 灵巧手重锤敲击  ·  对照 85K MLP (333 KB)","26-DoF Heavy Hammer  ·  vs. 85K MLP (333 KB)","16.4 · 301 B","90.1 · 1.9 KB","80.1 [S]  (97.9 / 97.8)","95.5 / 87.3","+10.5  ·  69×"],
-      ["cheetah_sprint","robotics","6-DoF 猎豹重载奔跑  ·  对照 73K MLP (284 KB)","6-DoF HalfCheetah Stride  ·  vs. 73K MLP (284 KB)","18.9 · 196 B","18.1 · 1.0 KB","75.7 [A]  (86.1 / 76.9)","68.8 / 36.2","+40.7  ·  64×"],
-      ["walker_biped","robotics","6-DoF 双足动态步态  ·  对照 73K MLP (284 KB)","6-DoF Walker2d Gait  ·  vs. 73K MLP (284 KB)","11.2 · 210 B","38.8 · 1.7 KB","82.7 [S]  (99.6 / 86.3)","88.9 / 72.4","+13.9  ·  109×"],
-      ["fmnist_real","vision","Fashion-MNIST 侧向光照  ·  对照 422K ConvNet (1.65 MB)","Fashion-MNIST Illumination  ·  vs. 422K ConvNet (1.65 MB)","83.4 · 268 B","86.0 · 350 B","77.1 [A]  (85.5 / 83.6)","85.9 / 50.4","+33.2  ·  372×"],
-      ["omniglot_real","vision","Omniglot 单样本世界文字  ·  对照 112K ProtoNet (437 KB)","Omniglot 1-Shot Scripts  ·  vs. 112K ProtoNet (437 KB)","44.3 · 234 B","80.7 · 312 B","77.5 [A]  (88.6 / 69.1)","80.8 / 37.8","+31.4  ·  150×"],
-      ["cifar10_real","vision","CIFAR-10 自然图像色偏  ·  对照 256K ConvNet (1.00 MB)","CIFAR-10 Natural Photos  ·  vs. 256K ConvNet (1.00 MB)","48.9 · 268 B","70.0 · 350 B","61.2 [B]  (61.0 / 48.8)","73.5 / 37.8","+11.0  ·  206×"],
-      ["hex_vs_convnet","discovery","7×7 Hex 全局博弈  ·  对照 194K 残差网络 (756 KB)","7x7 Hex Strategy  ·  vs. 194K Residual ConvNet (756 KB)","7.7 · 217 B","66.1 · 1.7 KB","76.6 [A]  (62.5 / 100.0)","50.0 / 50.0","+50.0  ·  156×"],
-      ["code_vs_gpt","discovery","Python 源码流预测  ·  对照 356K 自回归 GPT (1.39 MB)","Python Next-Byte Stream  ·  vs. 356K Causal GPT (1.39 MB)","60.9 · 384 B","71.4 · 467 B","67.6 [B]  (55.1 / 46.4)","42.1 / 27.9","+18.5  ·  525×"],
-      ["train_real_mlp","discovery","7.6 万参数网络优化器  ·  对照 PyTorch AdamW (298 KB)","76K-Param MLP Optimizer  ·  vs. PyTorch AdamW (298 KB)","74.2 · 101 B","84.9 · 1.0 KB","78.7 [S]  (79.4 / 80.0)","78.8 / 74.6","+5.4  ·  164×"]
+      ["pde_vs_fno","discovery","\u975e\u7ebf\u6027\u6fc0\u6ce2 PDE  \u00b7  \u5bf9\u7167 279K FNO-1D (1.09 MB)","Burgers Shockwave PDE  \u00b7  vs. 279K FNO-1D (1.09 MB)","60.1 \u00b7 521 B","81.5 \u00b7 805 B","93.3 [SS]  (100 / 99.5)","97.2 / 34.5","+65.0  \u00b7  850\u00d7"],
+      ["humanoid_run","robotics","17-DoF \u5168\u8eab\u4eba\u5f62\u6297\u6270  \u00b7  \u5bf9\u7167 160K MLP (626 KB)","17-DoF Humanoid Impulse  \u00b7  vs. 160K MLP (626 KB)","22.8 \u00b7 214 B","79.9 \u00b7 2.1 KB","80.9 [S]  (99.9 / 79.8)","38.5 / 17.3","+62.5  \u00b7  197\u00d7"],
+      ["ant_maze_nav","robotics","8-DoF \u56db\u8db3 U \u578b\u8ff7\u5bab  \u00b7  \u5bf9\u7167 97K Goal-MLP (378 KB)","8-DoF Quadruped U-Maze  \u00b7  vs. 97K Goal-MLP (378 KB)","39.2 \u00b7 212 B","70.6 \u00b7 544 B","83.1 [S]  (95.6 / 92.8)","73.8 / 25.7","+67.1  \u00b7  108\u00d7"],
+      ["franka_kitchen","robotics","9-DoF \u673a\u68b0\u81c2\u4e09\u9636\u6bb5\u64cd\u63a7  \u00b7  \u5bf9\u7167 84K MLP (329 KB)","9-DoF Franka 3-Appliance  \u00b7  vs. 84K MLP (329 KB)","11.0 \u00b7 291 B","18.1 \u00b7 1.3 KB","72.9 [A]  (87.5 / 66.1)","41.2 / 9.7","+56.4  \u00b7  68\u00d7"],
+      ["adroit_door","robotics","28-DoF \u7075\u5de7\u624b\u9ad8\u521a\u5ea6\u95e8\u9501  \u00b7  \u5bf9\u7167 84K MLP (328 KB)","28-DoF Stiff Door Unlatch  \u00b7  vs. 84K MLP (328 KB)","23.7 \u00b7 310 B","83.2 \u00b7 3.0 KB","80.5 [S]  (95.8 / 92.6)","79.3 / 61.2","+31.4  \u00b7  64\u00d7"],
+      ["adroit_relocate","robotics","30-DoF \u7075\u5de7\u624b\u4f4e\u6469\u64e6\u642c\u8fd0  \u00b7  \u5bf9\u7167 85K MLP (330 KB)","30-DoF Sphere Relocation  \u00b7  vs. 85K MLP (330 KB)","32.1 \u00b7 282 B","92.7 \u00b7 2.0 KB","83.9 [S]  (97.1 / 94.4)","74.3 / 57.3","+37.2  \u00b7  94\u00d7"],
+      ["dactyl_tactile","robotics","20-DoF \u89e6\u89c9\u624b\u4e5d\u5341\u4e8c\u89e6\u70b9\u8f6c\u59ff  \u00b7  \u5bf9\u7167 115K MLP (448 KB)","20-DoF 92-Sensor Cube  \u00b7  vs. 115K MLP (448 KB)","29.7 \u00b7 181 B","81.2 \u00b7 1.1 KB","75.5 [A]  (89.8 / 77.5)","64.1 / 34.2","+43.3  \u00b7  96\u00d7"],
+      ["adroit_hammer","robotics","26-DoF \u7075\u5de7\u624b\u91cd\u9524\u6572\u51fb  \u00b7  \u5bf9\u7167 85K MLP (333 KB)","26-DoF Heavy Hammer  \u00b7  vs. 85K MLP (333 KB)","16.4 \u00b7 301 B","90.1 \u00b7 1.9 KB","80.1 [S]  (97.9 / 97.8)","95.5 / 87.3","+10.5  \u00b7  69\u00d7"],
+      ["cheetah_sprint","robotics","6-DoF \u730e\u8c79\u91cd\u8f7d\u5954\u8dd1  \u00b7  \u5bf9\u7167 73K MLP (284 KB)","6-DoF HalfCheetah Stride  \u00b7  vs. 73K MLP (284 KB)","18.9 \u00b7 196 B","18.1 \u00b7 1.0 KB","75.7 [A]  (86.1 / 76.9)","68.8 / 36.2","+40.7  \u00b7  64\u00d7"],
+      ["walker_biped","robotics","6-DoF \u53cc\u8db3\u52a8\u6001\u6b65\u6001  \u00b7  \u5bf9\u7167 73K MLP (284 KB)","6-DoF Walker2d Gait  \u00b7  vs. 73K MLP (284 KB)","11.2 \u00b7 210 B","38.8 \u00b7 1.7 KB","82.7 [S]  (99.6 / 86.3)","88.9 / 72.4","+13.9  \u00b7  109\u00d7"],
+      ["fmnist_real","vision","Fashion-MNIST \u4fa7\u5411\u5149\u7167  \u00b7  \u5bf9\u7167 422K ConvNet (1.65 MB)","Fashion-MNIST Illumination  \u00b7  vs. 422K ConvNet (1.65 MB)","83.4 \u00b7 268 B","86.0 \u00b7 350 B","77.1 [A]  (85.5 / 83.6)","85.9 / 50.4","+33.2  \u00b7  372\u00d7"],
+      ["omniglot_real","vision","Omniglot \u5355\u6837\u672c\u4e16\u754c\u6587\u5b57  \u00b7  \u5bf9\u7167 112K ProtoNet (437 KB)","Omniglot 1-Shot Scripts  \u00b7  vs. 112K ProtoNet (437 KB)","44.3 \u00b7 234 B","80.7 \u00b7 312 B","77.5 [A]  (88.6 / 69.1)","80.8 / 37.8","+31.4  \u00b7  150\u00d7"],
+      ["cifar10_real","vision","CIFAR-10 \u81ea\u7136\u56fe\u50cf\u8272\u504f  \u00b7  \u5bf9\u7167 256K ConvNet (1.00 MB)","CIFAR-10 Natural Photos  \u00b7  vs. 256K ConvNet (1.00 MB)","48.9 \u00b7 268 B","70.0 \u00b7 350 B","61.2 [B]  (61.0 / 48.8)","73.5 / 37.8","+11.0  \u00b7  206\u00d7"],
+      ["hex_vs_convnet","discovery","7\u00d77 Hex \u5168\u5c40\u535a\u5f08  \u00b7  \u5bf9\u7167 194K \u6b8b\u5dee\u7f51\u7edc (756 KB)","7x7 Hex Strategy  \u00b7  vs. 194K Residual ConvNet (756 KB)","7.7 \u00b7 217 B","66.1 \u00b7 1.7 KB","76.6 [A]  (62.5 / 100.0)","50.0 / 50.0","+50.0  \u00b7  156\u00d7"],
+      ["code_vs_gpt","discovery","Python \u6e90\u7801\u6d41\u9884\u6d4b  \u00b7  \u5bf9\u7167 356K \u81ea\u56de\u5f52 GPT (1.39 MB)","Python Next-Byte Stream  \u00b7  vs. 356K Causal GPT (1.39 MB)","60.9 \u00b7 384 B","71.4 \u00b7 467 B","67.6 [B]  (55.1 / 46.4)","42.1 / 27.9","+18.5  \u00b7  525\u00d7"],
+      ["train_real_mlp","discovery","7.6 \u4e07\u53c2\u6570\u7f51\u7edc\u4f18\u5316\u5668  \u00b7  \u5bf9\u7167 PyTorch AdamW (298 KB)","76K-Param MLP Optimizer  \u00b7  vs. PyTorch AdamW (298 KB)","74.2 \u00b7 101 B","84.9 \u00b7 1.0 KB","78.7 [S]  (79.4 / 80.0)","78.8 / 74.6","+5.4  \u00b7  164\u00d7"]
     ];
 
     let curTrk = "all";
@@ -637,12 +643,12 @@
       if (curTrk === "all") {
         out += `<tr onclick="window.location.href='demo.html'" style="background:rgba(255,255,255,0.03);font-weight:600;">
           <td><span class="domain-pill" style="color:var(--ink);background:rgba(255,255,255,0.1);">16 / 16</span></td>
-          <td class="col-hero">${zh ? "十六项基准算术均值（全部通过 HLI 合规审计）" : "16-Arena Arithmetic Mean (100% HLI Compliant)"}</td>
-          <td class="num col-muted">36.53 · 262 B</td>
-          <td class="num col-muted">69.57 · 1.2 KB</td>
+          <td class="col-hero">${zh ? "\u5341\u516d\u9879\u57fa\u51c6\u7b97\u672f\u5747\u503c\uff08\u5168\u90e8\u901a\u8fc7 HLI \u5408\u89c4\u5ba1\u8ba1\uff09" : "16-Arena Arithmetic Mean (100% HLI Compliant)"}</td>
+          <td class="num col-muted">36.53 \u00b7 262 B</td>
+          <td class="num col-muted">69.57 \u00b7 1.2 KB</td>
           <td class="num col-hero">77.95 [S]  (86.3 / 80.7)</td>
           <td class="num col-muted">70.8 / 44.6</td>
-          <td class="num col-mint">+36.1  ·  167×</td>
+          <td class="num col-mint">+36.1  \u00b7  167\u00d7</td>
         </tr>`;
       }
       document.getElementById("tb").innerHTML = out;

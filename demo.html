@@ -2,13 +2,19 @@
 <html lang="zh-CN" data-lang="zh">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta property="og:image" content="assets/brand/social_preview.png" />
-  <title>NanoHeuristic — Interactive Empirical Lab</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=5" />
+  <meta property="og:image" content="assets/brand/social_preview.png?v=5" />
+  <title>NanoHeuristic - Interactive Empirical Lab</title>
   <style>
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Regular.ttf?v=5") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Medium.ttf?v=5") format("truetype"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "NH Sans"; src: url("assets/fonts/Roboto-Bold.ttf?v=5") format("truetype"); font-weight: 600 700; font-display: swap; }
+    @font-face { font-family: "NH Mono"; src: url("assets/fonts/JetBrainsMono.ttf?v=5") format("truetype"); font-weight: 400 600; font-display: swap; }
     :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "NH Sans", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+      --font-mono: "SF Mono", "NH Mono", ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace;
       --bg: #000000;
       --surface: #111113;
       --surface-2: #18181B;
@@ -26,7 +32,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-family: var(--font-sans);
       background: radial-gradient(ellipse 80% 40% at 50% -6%, rgba(255, 255, 255, 0.04), transparent), var(--bg);
       color: var(--ink);
       line-height: 1.6;
@@ -37,7 +43,7 @@
     [data-en] { display: none; }
     html[data-lang="en"] [data-zh] { display: none; }
     html[data-lang="en"] [data-en] { display: revert; }
-    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+    .mono { font-family: var(--font-mono); }
     .tabular { font-variant-numeric: tabular-nums; }
 
     /* Frosted Navigation */
@@ -308,11 +314,11 @@
         <span>NanoHeuristic</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html"><span data-zh>研究导读</span><span data-en>Overview</span></a>
-        <a class="active" href="demo.html"><span data-zh>交互实验室</span><span data-en>Interactive Lab</span></a>
-        <a href="index.html#benchmarks"><span data-zh>评测基准</span><span data-en>Benchmarks</span></a>
+        <a href="index.html"><span data-zh>&#x7814;&#x7A76;&#x5BFC;&#x8BFB;</span><span data-en>Overview</span></a>
+        <a class="active" href="demo.html"><span data-zh>&#x4EA4;&#x4E92;&#x5B9E;&#x9A8C;&#x5BA4;</span><span data-en>Interactive Lab</span></a>
+        <a href="index.html#benchmarks"><span data-zh>&#x8BC4;&#x6D4B;&#x57FA;&#x51C6;</span><span data-en>Benchmarks</span></a>
         <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub</a>
-        <button class="lang-pill" id="langBtn">EN / 中文</button>
+        <button class="lang-pill" id="langBtn">EN / &#x4E2D;&#x6587;</button>
       </nav>
     </div>
   </header>
@@ -320,15 +326,15 @@
   <main class="container">
     <section class="page-head">
       <div class="eyebrow">
-        <span data-zh>实证交互实验室  ·  全部基于真实权重与代码评测数据</span>
-        <span data-en>Empirical Interactive Lab  ·  Real Neural Weights &amp; Executable Code</span>
+        <span data-zh>&#x5B9E;&#x8BC1;&#x4EA4;&#x4E92;&#x5B9E;&#x9A8C;&#x5BA4;  &#xB7;  &#x5168;&#x90E8;&#x57FA;&#x4E8E;&#x771F;&#x5B9E;&#x6743;&#x91CD;&#x4E0E;&#x4EE3;&#x7801;&#x8BC4;&#x6D4B;&#x6570;&#x636E;</span>
+        <span data-en>Empirical Interactive Lab  &#xB7;  Real Neural Weights &amp; Executable Code</span>
       </div>
       <h1>
-        <span data-zh><span class="muted">分布之外，</span>见证结构不变量。</span>
+        <span data-zh><span class="muted">&#x5206;&#x5E03;&#x4E4B;&#x5916;&#xFF0C;</span>&#x89C1;&#x8BC1;&#x7ED3;&#x6784;&#x4E0D;&#x53D8;&#x91CF;&#x3002;</span>
         <span data-en><span class="muted">Out of distribution,</span> structural invariants endure.</span>
       </h1>
       <p>
-        <span data-zh>亲自调节激波粘性、滑动侧向光照梯度、在六边形电路棋盘上落子对弈，并逐级审阅从百字节种子到千字节代码的演化路径。</span>
+        <span data-zh>&#x4EB2;&#x81EA;&#x8C03;&#x8282;&#x6FC0;&#x6CE2;&#x7C98;&#x6027;&#x3001;&#x6ED1;&#x52A8;&#x4FA7;&#x5411;&#x5149;&#x7167;&#x68AF;&#x5EA6;&#x3001;&#x5728;&#x516D;&#x8FB9;&#x5F62;&#x7535;&#x8DEF;&#x68CB;&#x76D8;&#x4E0A;&#x843D;&#x5B50;&#x5BF9;&#x5F08;&#xFF0C;&#x5E76;&#x9010;&#x7EA7;&#x5BA1;&#x9605;&#x4ECE;&#x767E;&#x5B57;&#x8282;&#x79CD;&#x5B50;&#x5230;&#x5343;&#x5B57;&#x8282;&#x4EE3;&#x7801;&#x7684;&#x6F14;&#x5316;&#x8DEF;&#x5F84;&#x3002;</span>
         <span data-en>Modulate shockwave viscosity, scrub directional illumination gradients, challenge a 4.9 KB circuit-potential Hex solver, and inspect three-stage Python evolution.</span>
       </p>
     </section>
@@ -336,11 +342,11 @@
     <!-- Apple Sliding Segmented Control -->
     <div class="seg-wrap">
       <div class="seg-track">
-        <button class="lab-tab active" data-p="lab1"><span data-zh>具身与灵巧控制</span><span data-en>3D Embodied Control</span></button>
-        <button class="lab-tab" data-p="lab2"><span data-zh>高雷诺数激波方程</span><span data-en>Shockwave PDE</span></button>
-        <button class="lab-tab" data-p="lab3"><span data-zh>视觉光照偏移显微镜</span><span data-en>Vision Illumination</span></button>
-        <button class="lab-tab" data-p="lab4"><span data-zh>Hex 调和电势棋盘</span><span data-en>Playable Hex Circuit</span></button>
-        <button class="lab-tab" data-p="lab5"><span data-zh>代码复制流与优化器谱</span><span data-en>Copy Stream &amp; Muon SVD</span></button>
+        <button class="lab-tab active" data-p="lab1"><span data-zh>&#x5177;&#x8EAB;&#x4E0E;&#x7075;&#x5DE7;&#x63A7;&#x5236;</span><span data-en>3D Embodied Control</span></button>
+        <button class="lab-tab" data-p="lab2"><span data-zh>&#x9AD8;&#x96F7;&#x8BFA;&#x6570;&#x6FC0;&#x6CE2;&#x65B9;&#x7A0B;</span><span data-en>Shockwave PDE</span></button>
+        <button class="lab-tab" data-p="lab3"><span data-zh>&#x89C6;&#x89C9;&#x5149;&#x7167;&#x504F;&#x79FB;&#x663E;&#x5FAE;&#x955C;</span><span data-en>Vision Illumination</span></button>
+        <button class="lab-tab" data-p="lab4"><span data-zh>Hex &#x8C03;&#x548C;&#x7535;&#x52BF;&#x68CB;&#x76D8;</span><span data-en>Playable Hex Circuit</span></button>
+        <button class="lab-tab" data-p="lab5"><span data-zh>&#x4EE3;&#x7801;&#x590D;&#x5236;&#x6D41;&#x4E0E;&#x4F18;&#x5316;&#x5668;&#x8C31;</span><span data-en>Copy Stream &amp; Muon SVD</span></button>
       </div>
     </div>
 
@@ -350,14 +356,14 @@
     <section class="panel active" id="lab1">
       <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>三维物理仿真  ·  MuJoCo 盲测对比</span><span data-en>3D Physics Simulation  ·  Blind-OOD Comparison</span></div>
+          <div class="eyebrow"><span data-zh>&#x4E09;&#x7EF4;&#x7269;&#x7406;&#x4EFF;&#x771F;  &#xB7;  MuJoCo &#x76F2;&#x6D4B;&#x5BF9;&#x6BD4;</span><span data-en>3D Physics Simulation  &#xB7;  Blind-OOD Comparison</span></div>
           <h2>
-            <span data-zh>具身机械臂、灵巧手与全身动力学。<span class="muted">几何与力学的确定性。</span></span>
+            <span data-zh>&#x5177;&#x8EAB;&#x673A;&#x68B0;&#x81C2;&#x3001;&#x7075;&#x5DE7;&#x624B;&#x4E0E;&#x5168;&#x8EAB;&#x52A8;&#x529B;&#x5B66;&#x3002;<span class="muted">&#x51E0;&#x4F55;&#x4E0E;&#x529B;&#x5B66;&#x7684;&#x786E;&#x5B9A;&#x6027;&#x3002;</span></span>
             <span data-en>Dexterous hands and whole-body control. <span class="muted">Grounded in mechanics.</span></span>
           </h2>
           <p>
-            <span data-zh>左侧为实训神经网络策略，右侧为千字节纯代码控制器。切换不同物理场景，下方同步呈现偏移机制解析与三阶演化源码。</span>
-            <span data-en>Left shows the trained PyTorch neural policy; right shows the kilobyte heuristic controller. Switch domains below to inspect failure mechanics and v0→v2 Python source.</span>
+            <span data-zh>&#x5DE6;&#x4FA7;&#x4E3A;&#x5B9E;&#x8BAD;&#x795E;&#x7ECF;&#x7F51;&#x7EDC;&#x7B56;&#x7565;&#xFF0C;&#x53F3;&#x4FA7;&#x4E3A;&#x5343;&#x5B57;&#x8282;&#x7EAF;&#x4EE3;&#x7801;&#x63A7;&#x5236;&#x5668;&#x3002;&#x5207;&#x6362;&#x4E0D;&#x540C;&#x7269;&#x7406;&#x573A;&#x666F;&#xFF0C;&#x4E0B;&#x65B9;&#x540C;&#x6B65;&#x5448;&#x73B0;&#x504F;&#x79FB;&#x673A;&#x5236;&#x89E3;&#x6790;&#x4E0E;&#x4E09;&#x9636;&#x6F14;&#x5316;&#x6E90;&#x7801;&#x3002;</span>
+            <span data-en>Left shows the trained PyTorch neural policy; right shows the kilobyte heuristic controller. Switch domains below to inspect failure mechanics and v0&#x2192;v2 Python source.</span>
           </p>
         </div>
       </div>
@@ -365,7 +371,7 @@
       <div class="pill-row" id="robChips"></div>
 
       <div class="telemetry-bar tabular" id="robTelemetry"></div>
-      <video id="dexVid" src="assets/demos/adroit_door_duel.mp4" autoplay loop muted playsinline controls style="width:100%;max-height:440px;object-fit:contain;"></video>
+      <video id="dexVid" src="assets/demos/adroit_door_duel.mp4?v=5" autoplay loop muted playsinline controls style="width:100%;max-height:440px;object-fit:contain;"></video>
 
       <div class="bento-3" id="robDiag"></div>
 
@@ -391,14 +397,14 @@
     <section class="panel" id="lab2">
       <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>非线性偏微分方程  ·  HLI 93.3 [SS]</span><span data-en>Nonlinear Viscous Burgers PDE  ·  HLI 93.3 [SS]</span></div>
+          <div class="eyebrow"><span data-zh>&#x975E;&#x7EBF;&#x6027;&#x504F;&#x5FAE;&#x5206;&#x65B9;&#x7A0B;  &#xB7;  HLI 93.3 [SS]</span><span data-en>Nonlinear Viscous Burgers PDE  &#xB7;  HLI 93.3 [SS]</span></div>
           <h2>
-            <span data-zh>激波陡崖。<span class="muted">36 行谱方法对照 27.9 万参数神经算子。</span></span>
+            <span data-zh>&#x6FC0;&#x6CE2;&#x9661;&#x5D16;&#x3002;<span class="muted">36 &#x884C;&#x8C31;&#x65B9;&#x6CD5;&#x5BF9;&#x7167; 27.9 &#x4E07;&#x53C2;&#x6570;&#x795E;&#x7ECF;&#x7B97;&#x5B50;&#x3002;</span></span>
             <span data-en>The shock cliff. <span class="muted">36-line spectral RK4 vs. 279K FNO-1D.</span></span>
           </h2>
           <p>
-            <span data-zh>拖动粘性滑块或在波形区域直接手绘初始场。进入微粘性高雷诺数区间后，14 阶模态截断引发吉布斯振铃，而 Orszag 2/3 去混叠积分因子谱方法保持平滑收敛。</span>
-            <span data-en>Adjust viscosity ν or drag directly on the canvas to sculpt an initial wave. In the low-viscosity regime, 14-mode neural truncation induces Gibbs oscillations while 2/3-dealiased EtD-RK4 remains exact.</span>
+            <span data-zh>&#x62D6;&#x52A8;&#x7C98;&#x6027;&#x6ED1;&#x5757;&#x6216;&#x5728;&#x6CE2;&#x5F62;&#x533A;&#x57DF;&#x76F4;&#x63A5;&#x624B;&#x7ED8;&#x521D;&#x59CB;&#x573A;&#x3002;&#x8FDB;&#x5165;&#x5FAE;&#x7C98;&#x6027;&#x9AD8;&#x96F7;&#x8BFA;&#x6570;&#x533A;&#x95F4;&#x540E;&#xFF0C;14 &#x9636;&#x6A21;&#x6001;&#x622A;&#x65AD;&#x5F15;&#x53D1;&#x5409;&#x5E03;&#x65AF;&#x632F;&#x94C3;&#xFF0C;&#x800C; Orszag 2/3 &#x53BB;&#x6DF7;&#x53E0;&#x79EF;&#x5206;&#x56E0;&#x5B50;&#x8C31;&#x65B9;&#x6CD5;&#x4FDD;&#x6301;&#x5E73;&#x6ED1;&#x6536;&#x655B;&#x3002;</span>
+            <span data-en>Adjust viscosity &#x3BD; or drag directly on the canvas to sculpt an initial wave. In the low-viscosity regime, 14-mode neural truncation induces Gibbs oscillations while 2/3-dealiased EtD-RK4 remains exact.</span>
           </p>
         </div>
       </div>
@@ -407,13 +413,13 @@
 
       <div class="control-strip tabular">
         <label style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
-          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>粘性系数 ν</span><span data-en>Viscosity ν</span></span>
+          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>&#x7C98;&#x6027;&#x7CFB;&#x6570; &#x3BD;</span><span data-en>Viscosity &#x3BD;</span></span>
           <input id="nuSlider" type="range" min="4" max="55" value="7" style="flex:1;" />
           <span id="nuReadout" style="font-size:13px;color:var(--ink);font-weight:500;min-width:190px;"></span>
         </label>
         <div class="mini-seg">
-          <button class="mseg-btn active" id="pdeEmpBtn"><span data-zh>实测权重输出</span><span data-en>Empirical FNO</span></button>
-          <button class="mseg-btn" id="pdeDrawBtn"><span data-zh>实时手绘求解</span><span data-en>Live Sculpting</span></button>
+          <button class="mseg-btn active" id="pdeEmpBtn"><span data-zh>&#x5B9E;&#x6D4B;&#x6743;&#x91CD;&#x8F93;&#x51FA;</span><span data-en>Empirical FNO</span></button>
+          <button class="mseg-btn" id="pdeDrawBtn"><span data-zh>&#x5B9E;&#x65F6;&#x624B;&#x7ED8;&#x6C42;&#x89E3;</span><span data-en>Live Sculpting</span></button>
         </div>
       </div>
 
@@ -428,13 +434,13 @@
     <section class="panel" id="lab3">
       <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>零梯度视觉识别  ·  二维光照平面剥离</span><span data-en>Zero-Gradient Vision  ·  Border Illumination Removal</span></div>
+          <div class="eyebrow"><span data-zh>&#x96F6;&#x68AF;&#x5EA6;&#x89C6;&#x89C9;&#x8BC6;&#x522B;  &#xB7;  &#x4E8C;&#x7EF4;&#x5149;&#x7167;&#x5E73;&#x9762;&#x5265;&#x79BB;</span><span data-en>Zero-Gradient Vision  &#xB7;  Border Illumination Removal</span></div>
           <h2>
-            <span data-zh>视觉偏移显微镜。<span class="muted">从混合亮度场中分离几何结构。</span></span>
+            <span data-zh>&#x89C6;&#x89C9;&#x504F;&#x79FB;&#x663E;&#x5FAE;&#x955C;&#x3002;<span class="muted">&#x4ECE;&#x6DF7;&#x5408;&#x4EAE;&#x5EA6;&#x573A;&#x4E2D;&#x5206;&#x79BB;&#x51E0;&#x4F55;&#x7ED3;&#x6784;&#x3002;</span></span>
             <span data-en>Illumination microscope. <span class="muted">Separating lighting from silhouette.</span></span>
           </h2>
           <p>
-            <span data-zh>滑动偏移强度观察真实测试集样本：批归一化卷积网络随侧向亮度斜面发生类别翻转；4.5 KB 代码通过外圈两像素边框拟合背景平面并予以消除。</span>
+            <span data-zh>&#x6ED1;&#x52A8;&#x504F;&#x79FB;&#x5F3A;&#x5EA6;&#x89C2;&#x5BDF;&#x771F;&#x5B9E;&#x6D4B;&#x8BD5;&#x96C6;&#x6837;&#x672C;&#xFF1A;&#x6279;&#x5F52;&#x4E00;&#x5316;&#x5377;&#x79EF;&#x7F51;&#x7EDC;&#x968F;&#x4FA7;&#x5411;&#x4EAE;&#x5EA6;&#x659C;&#x9762;&#x53D1;&#x751F;&#x7C7B;&#x522B;&#x7FFB;&#x8F6C;&#xFF1B;4.5 KB &#x4EE3;&#x7801;&#x901A;&#x8FC7;&#x5916;&#x5708;&#x4E24;&#x50CF;&#x7D20;&#x8FB9;&#x6846;&#x62DF;&#x5408;&#x80CC;&#x666F;&#x5E73;&#x9762;&#x5E76;&#x4E88;&#x4EE5;&#x6D88;&#x9664;&#x3002;</span>
             <span data-en>Scrub shift intensity across empirical test samples: the 1.65 MB BatchNorm ConvNet flips predictions under lighting ramps, whereas 4.5 KB code subtracts the fitted border plane.</span>
           </p>
         </div>
@@ -444,7 +450,7 @@
 
       <div class="control-strip tabular">
         <label style="display:flex;align-items:center;gap:14px;flex:1;">
-          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>光照与传感器偏移强度</span><span data-en>Illumination &amp; Sensor Shift</span></span>
+          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>&#x5149;&#x7167;&#x4E0E;&#x4F20;&#x611F;&#x5668;&#x504F;&#x79FB;&#x5F3A;&#x5EA6;</span><span data-en>Illumination &amp; Sensor Shift</span></span>
           <input id="visSlider" type="range" min="0" max="100" value="100" style="flex:1;" />
           <span id="visReadout" style="font-size:13px;color:var(--ink);font-weight:500;min-width:140px;text-align:right;"></span>
         </label>
@@ -452,7 +458,7 @@
 
       <div class="vis-layout tabular">
         <div class="bcard" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;">
-          <div style="font-size:12px;color:var(--ink-muted);"><span data-zh>观测输入与去光照残差</span><span data-en>Observed vs. Residual</span></div>
+          <div style="font-size:12px;color:var(--ink-muted);"><span data-zh>&#x89C2;&#x6D4B;&#x8F93;&#x5165;&#x4E0E;&#x53BB;&#x5149;&#x7167;&#x6B8B;&#x5DEE;</span><span data-en>Observed vs. Residual</span></div>
           <canvas id="visPixCv" width="184" height="260" style="width:184px;height:260px;border-radius:12px;"></canvas>
           <div id="visTrueTag" style="font-size:12.5px;color:var(--ink);font-weight:500;text-align:center;"></div>
         </div>
@@ -463,20 +469,20 @@
             <span id="visNnVerdict" style="font-size:12px;color:var(--ink-muted);"></span>
           </div>
           <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">
-            <span data-zh>1.00–1.65 MB 浮点权重，局部卷积响应受低频亮度斜面牵引。</span>
-            <span data-en>1.00–1.65 MB weights; feature maps shift under low-frequency brightness ramps.</span>
+            <span data-zh>1.00&#x2013;1.65 MB &#x6D6E;&#x70B9;&#x6743;&#x91CD;&#xFF0C;&#x5C40;&#x90E8;&#x5377;&#x79EF;&#x54CD;&#x5E94;&#x53D7;&#x4F4E;&#x9891;&#x4EAE;&#x5EA6;&#x659C;&#x9762;&#x7275;&#x5F15;&#x3002;</span>
+            <span data-en>1.00&#x2013;1.65 MB weights; feature maps shift under low-frequency brightness ramps.</span>
           </p>
           <div id="visNnBars"></div>
         </div>
 
         <div class="bcard">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:13.5px;font-weight:500;color:var(--ink);">Heuristic Code · 4.5 KB</span>
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);">Heuristic Code &#xB7; 4.5 KB</span>
             <span id="visCodeVerdict" style="font-size:12px;color:var(--accent);"></span>
           </div>
           <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">
-            <span data-zh>中值滤波去噪、二维边框光照平面剥离与伪逆局部块三次核回归。</span>
-            <span data-en>3×3 median despiking, 2px border-plane subtraction, and pinverse patch kernel ridge.</span>
+            <span data-zh>&#x4E2D;&#x503C;&#x6EE4;&#x6CE2;&#x53BB;&#x566A;&#x3001;&#x4E8C;&#x7EF4;&#x8FB9;&#x6846;&#x5149;&#x7167;&#x5E73;&#x9762;&#x5265;&#x79BB;&#x4E0E;&#x4F2A;&#x9006;&#x5C40;&#x90E8;&#x5757;&#x4E09;&#x6B21;&#x6838;&#x56DE;&#x5F52;&#x3002;</span>
+            <span data-en>3&#xD7;3 median despiking, 2px border-plane subtraction, and pinverse patch kernel ridge.</span>
           </p>
           <div id="visCodeBars"></div>
         </div>
@@ -489,37 +495,37 @@
     <section class="panel" id="lab4">
       <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>全局拓扑博弈  ·  4.9 KB 电路势场对照 19.4 万参数残差网络</span><span data-en>Topological Game  ·  4.9 KB Circuit Potential vs. 194K ConvNet</span></div>
+          <div class="eyebrow"><span data-zh>&#x5168;&#x5C40;&#x62D3;&#x6251;&#x535A;&#x5F08;  &#xB7;  4.9 KB &#x7535;&#x8DEF;&#x52BF;&#x573A;&#x5BF9;&#x7167; 19.4 &#x4E07;&#x53C2;&#x6570;&#x6B8B;&#x5DEE;&#x7F51;&#x7EDC;</span><span data-en>Topological Game  &#xB7;  4.9 KB Circuit Potential vs. 194K ConvNet</span></div>
           <h2>
-            <span data-zh>7×7 Hex 调和电势棋盘。<span class="muted">透视双桥虚拟连接。</span></span>
-            <span data-en>7×7 Hex harmonic circuit. <span class="muted">Visualizing Two-Bridge topology.</span></span>
+            <span data-zh>7&#xD7;7 Hex &#x8C03;&#x548C;&#x7535;&#x52BF;&#x68CB;&#x76D8;&#x3002;<span class="muted">&#x900F;&#x89C6;&#x53CC;&#x6865;&#x865A;&#x62DF;&#x8FDE;&#x63A5;&#x3002;</span></span>
+            <span data-en>7&#xD7;7 Hex harmonic circuit. <span class="muted">Visualizing Two-Bridge topology.</span></span>
           </h2>
           <p>
-            <span data-zh>相隔一格且共享两处空邻点的同色棋子构成不可切断的双桥虚拟连接。点击空六边形亲自执暗红子（连通左右）对弈 4.9 KB 纯代码，或回放其对阵残差网络的实测棋局。</span>
+            <span data-zh>&#x76F8;&#x9694;&#x4E00;&#x683C;&#x4E14;&#x5171;&#x4EAB;&#x4E24;&#x5904;&#x7A7A;&#x90BB;&#x70B9;&#x7684;&#x540C;&#x8272;&#x68CB;&#x5B50;&#x6784;&#x6210;&#x4E0D;&#x53EF;&#x5207;&#x65AD;&#x7684;&#x53CC;&#x6865;&#x865A;&#x62DF;&#x8FDE;&#x63A5;&#x3002;&#x70B9;&#x51FB;&#x7A7A;&#x516D;&#x8FB9;&#x5F62;&#x4EB2;&#x81EA;&#x6267;&#x6697;&#x7EA2;&#x5B50;&#xFF08;&#x8FDE;&#x901A;&#x5DE6;&#x53F3;&#xFF09;&#x5BF9;&#x5F08; 4.9 KB &#x7EAF;&#x4EE3;&#x7801;&#xFF0C;&#x6216;&#x56DE;&#x653E;&#x5176;&#x5BF9;&#x9635;&#x6B8B;&#x5DEE;&#x7F51;&#x7EDC;&#x7684;&#x5B9E;&#x6D4B;&#x68CB;&#x5C40;&#x3002;</span>
             <span data-en>Two stones sharing two empty neighbors form an unbreakable Two-Bridge virtual link. Click any empty cell to play left-to-right against our 4.9 KB solver, or step through recorded ConvNet games.</span>
           </p>
         </div>
       </div>
 
       <div class="pill-row">
-        <button class="pill-btn active" id="hexModePlay"><span data-zh>人机对弈模式</span><span data-en>Interactive Play</span></button>
-        <button class="pill-btn" id="hexModeRep0"><span data-zh>实测对局回放一</span><span data-en>ConvNet Replay 1</span></button>
-        <button class="pill-btn" id="hexModeRep1"><span data-zh>实测对局回放二</span><span data-en>ConvNet Replay 2</span></button>
-        <button class="pill-btn active" id="hexPotTog"><span data-zh>显示电势与双桥连线</span><span data-en>Show Potential &amp; Bridges</span></button>
-        <button class="pill-btn" id="hexResetBtn"><span data-zh>重置 / 步进</span><span data-en>Reset / Step</span></button>
+        <button class="pill-btn active" id="hexModePlay"><span data-zh>&#x4EBA;&#x673A;&#x5BF9;&#x5F08;&#x6A21;&#x5F0F;</span><span data-en>Interactive Play</span></button>
+        <button class="pill-btn" id="hexModeRep0"><span data-zh>&#x5B9E;&#x6D4B;&#x5BF9;&#x5C40;&#x56DE;&#x653E;&#x4E00;</span><span data-en>ConvNet Replay 1</span></button>
+        <button class="pill-btn" id="hexModeRep1"><span data-zh>&#x5B9E;&#x6D4B;&#x5BF9;&#x5C40;&#x56DE;&#x653E;&#x4E8C;</span><span data-en>ConvNet Replay 2</span></button>
+        <button class="pill-btn active" id="hexPotTog"><span data-zh>&#x663E;&#x793A;&#x7535;&#x52BF;&#x4E0E;&#x53CC;&#x6865;&#x8FDE;&#x7EBF;</span><span data-en>Show Potential &amp; Bridges</span></button>
+        <button class="pill-btn" id="hexResetBtn"><span data-zh>&#x91CD;&#x7F6E; / &#x6B65;&#x8FDB;</span><span data-en>Reset / Step</span></button>
       </div>
 
       <div class="two-col" style="align-items:center;">
         <canvas id="hexCv" width="540" height="400" style="width:100%;height:auto;cursor:pointer;"></canvas>
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="bcard">
-            <div class="bcard-label"><span class="dot" style="background:var(--accent)"></span><span data-zh>实时盘面电势读数</span><span data-en>Circuit Telemetry</span></div>
+            <div class="bcard-label"><span class="dot" style="background:var(--accent)"></span><span data-zh>&#x5B9E;&#x65F6;&#x76D8;&#x9762;&#x7535;&#x52BF;&#x8BFB;&#x6570;</span><span data-en>Circuit Telemetry</span></div>
             <p id="hexStatusTxt" class="tabular" style="color:var(--ink);"></p>
           </div>
           <div class="bcard">
-            <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span><span data-zh>拓扑机制说明</span><span data-en>Topological Mechanism</span></div>
+            <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span><span data-zh>&#x62D3;&#x6251;&#x673A;&#x5236;&#x8BF4;&#x660E;</span><span data-en>Topological Mechanism</span></div>
             <p>
-              <span data-zh>冰青色棋子代表 4.9 KB 代码（连通上下边界），暗珊瑚色代表挑战方（连通左右边界）。虚线弧标出已成型的双桥虚拟连接，格内数字代表当前导通所需的最小 0-1 BFS 步数。</span>
+              <span data-zh>&#x51B0;&#x9752;&#x8272;&#x68CB;&#x5B50;&#x4EE3;&#x8868; 4.9 KB &#x4EE3;&#x7801;&#xFF08;&#x8FDE;&#x901A;&#x4E0A;&#x4E0B;&#x8FB9;&#x754C;&#xFF09;&#xFF0C;&#x6697;&#x73CA;&#x745A;&#x8272;&#x4EE3;&#x8868;&#x6311;&#x6218;&#x65B9;&#xFF08;&#x8FDE;&#x901A;&#x5DE6;&#x53F3;&#x8FB9;&#x754C;&#xFF09;&#x3002;&#x865A;&#x7EBF;&#x5F27;&#x6807;&#x51FA;&#x5DF2;&#x6210;&#x578B;&#x7684;&#x53CC;&#x6865;&#x865A;&#x62DF;&#x8FDE;&#x63A5;&#xFF0C;&#x683C;&#x5185;&#x6570;&#x5B57;&#x4EE3;&#x8868;&#x5F53;&#x524D;&#x5BFC;&#x901A;&#x6240;&#x9700;&#x7684;&#x6700;&#x5C0F; 0-1 BFS &#x6B65;&#x6570;&#x3002;</span>
               <span data-en>Glacier-mint stones belong to the 4.9 KB solver (connecting top to bottom); muted coral stones connect left to right. Dashed arcs denote active Two-Bridge virtual links; cell numerals show 0-1 BFS distance to connection.</span>
             </p>
           </div>
@@ -533,13 +539,13 @@
     <section class="panel" id="lab5">
       <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>符号序列预测与优化器发现  ·  真实轨迹回放</span><span data-en>Symbolic Sequence &amp; Optimizer Discovery  ·  Empirical Traces</span></div>
+          <div class="eyebrow"><span data-zh>&#x7B26;&#x53F7;&#x5E8F;&#x5217;&#x9884;&#x6D4B;&#x4E0E;&#x4F18;&#x5316;&#x5668;&#x53D1;&#x73B0;  &#xB7;  &#x771F;&#x5B9E;&#x8F68;&#x8FF9;&#x56DE;&#x653E;</span><span data-en>Symbolic Sequence &amp; Optimizer Discovery  &#xB7;  Empirical Traces</span></div>
           <h2>
-            <span data-zh>上下文复制指针与矩阵正交化。<span class="muted">千字节规则的泛化优势。</span></span>
+            <span data-zh>&#x4E0A;&#x4E0B;&#x6587;&#x590D;&#x5236;&#x6307;&#x9488;&#x4E0E;&#x77E9;&#x9635;&#x6B63;&#x4EA4;&#x5316;&#x3002;<span class="muted">&#x5343;&#x5B57;&#x8282;&#x89C4;&#x5219;&#x7684;&#x6CDB;&#x5316;&#x4F18;&#x52BF;&#x3002;</span></span>
             <span data-en>Recency copy-pointers and Newton-Schulz. <span class="muted">Structural generalization.</span></span>
           </h2>
           <p>
-            <span data-zh>左侧展示未见 Python 源码逐字节预测中的最近邻标识符拷贝弧线（对照 356K GPT）；右侧展示 76,330 参数网络在重尾梯度噪声下的 90 步收敛轨迹与奇异值谱。</span>
+            <span data-zh>&#x5DE6;&#x4FA7;&#x5C55;&#x793A;&#x672A;&#x89C1; Python &#x6E90;&#x7801;&#x9010;&#x5B57;&#x8282;&#x9884;&#x6D4B;&#x4E2D;&#x7684;&#x6700;&#x8FD1;&#x90BB;&#x6807;&#x8BC6;&#x7B26;&#x62F7;&#x8D1D;&#x5F27;&#x7EBF;&#xFF08;&#x5BF9;&#x7167; 356K GPT&#xFF09;&#xFF1B;&#x53F3;&#x4FA7;&#x5C55;&#x793A; 76,330 &#x53C2;&#x6570;&#x7F51;&#x7EDC;&#x5728;&#x91CD;&#x5C3E;&#x68AF;&#x5EA6;&#x566A;&#x58F0;&#x4E0B;&#x7684; 90 &#x6B65;&#x6536;&#x655B;&#x8F68;&#x8FF9;&#x4E0E;&#x5947;&#x5F02;&#x503C;&#x8C31;&#x3002;</span>
             <span data-en>Left: zero-shot identifier copy-pointer arcs on unseen Python modules versus a 356K Causal GPT. Right: 90-step OOD convergence and W1 singular-value spectrum on a 76,330-parameter MLP.</span>
           </p>
         </div>
@@ -548,7 +554,7 @@
       <div class="two-col tabular">
         <div class="bcard">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>2.7 KB 复制指针流 vs. 356K GPT</span><span data-en>2.7 KB Copy-Pointer vs. 356K GPT</span></span>
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>2.7 KB &#x590D;&#x5236;&#x6307;&#x9488;&#x6D41; vs. 356K GPT</span><span data-en>2.7 KB Copy-Pointer vs. 356K GPT</span></span>
             <div class="mini-seg" id="gptSnipBtns"></div>
           </div>
           <canvas id="gptCv" width="500" height="284" style="width:100%;height:auto;cursor:pointer;"></canvas>
@@ -557,12 +563,12 @@
 
         <div class="bcard">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>1.8 KB Muon 正交更新 vs. AdamW</span><span data-en>1.8 KB Muon Orthogonalizer vs. AdamW</span></span>
-            <button class="pill-btn" id="mlpReplayBtn" style="padding:3px 11px;font-size:11.5px;"><span data-zh>重播轨迹</span><span data-en>Replay</span></button>
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>1.8 KB Muon &#x6B63;&#x4EA4;&#x66F4;&#x65B0; vs. AdamW</span><span data-en>1.8 KB Muon Orthogonalizer vs. AdamW</span></span>
+            <button class="pill-btn" id="mlpReplayBtn" style="padding:3px 11px;font-size:11.5px;"><span data-zh>&#x91CD;&#x64AD;&#x8F68;&#x8FF9;</span><span data-en>Replay</span></button>
           </div>
           <canvas id="mlpCv" width="500" height="284" style="width:100%;height:auto;"></canvas>
           <p style="font-size:12.5px;color:var(--ink-muted);margin-top:12px;">
-            <span data-zh>细竖线标记柯西梯度尖峰批次：三步 Newton-Schulz 迭代维持前十二阶奇异值平坦（右侧浅青柱），盲测达 80.5%，领先 AdamW（74.4%）。</span>
+            <span data-zh>&#x7EC6;&#x7AD6;&#x7EBF;&#x6807;&#x8BB0;&#x67EF;&#x897F;&#x68AF;&#x5EA6;&#x5C16;&#x5CF0;&#x6279;&#x6B21;&#xFF1A;&#x4E09;&#x6B65; Newton-Schulz &#x8FED;&#x4EE3;&#x7EF4;&#x6301;&#x524D;&#x5341;&#x4E8C;&#x9636;&#x5947;&#x5F02;&#x503C;&#x5E73;&#x5766;&#xFF08;&#x53F3;&#x4FA7;&#x6D45;&#x9752;&#x67F1;&#xFF09;&#xFF0C;&#x76F2;&#x6D4B;&#x8FBE; 80.5%&#xFF0C;&#x9886;&#x5148; AdamW&#xFF08;74.4%&#xFF09;&#x3002;</span>
             <span data-en>Vertical hairlines mark Cauchy gradient spike batches. Three-step Newton-Schulz iterations preserve a flat top-12 singular spectrum (mint bars), reaching 80.5% vs. 74.4% for AdamW.</span>
           </p>
         </div>
@@ -570,7 +576,7 @@
     </section>
   </main>
 
-  <script src="assets/demo_bundle.js"></script>
+  <script src="assets/demo_bundle.js?v=5" charset="utf-8"></script>
   <script>
     const htmlEl = document.documentElement;
     htmlEl.dataset.lang = localStorage.getItem("nh_lang") || "zh";
@@ -622,15 +628,15 @@
     // LAB 01: 3D Embodied Control
     // =========================================================================
     const ROB_LIST = [
-      {id:"adroit_door", zh:"28-DoF 高刚度门锁", en:"28-DoF Stiff Door"},
-      {id:"humanoid_run", zh:"17-DoF 人形侧向抗扰", en:"17-DoF Humanoid Impulse"},
-      {id:"ant_maze_nav", zh:"8-DoF U 型迷宫绕行", en:"8-DoF Quadruped U-Maze"},
-      {id:"franka_kitchen", zh:"9-DoF 三阶段厨房操控", en:"9-DoF Sequential Kitchen"},
-      {id:"adroit_relocate", zh:"30-DoF 低摩擦球搬运", en:"30-DoF Sphere Relocation"},
-      {id:"adroit_hammer", zh:"26-DoF 重锤敲击", en:"26-DoF Heavy Hammer"},
-      {id:"dactyl_tactile", zh:"20-DoF 触觉魔方转姿", en:"20-DoF Tactile Cube"},
-      {id:"cheetah_sprint", zh:"6-DoF 猎豹重载奔跑", en:"6-DoF HalfCheetah"},
-      {id:"walker_biped", zh:"6-DoF 双足动态步态", en:"6-DoF Walker2d"}
+      {id:"adroit_door", zh:"28-DoF \u9ad8\u521a\u5ea6\u95e8\u9501", en:"28-DoF Stiff Door"},
+      {id:"humanoid_run", zh:"17-DoF \u4eba\u5f62\u4fa7\u5411\u6297\u6270", en:"17-DoF Humanoid Impulse"},
+      {id:"ant_maze_nav", zh:"8-DoF U \u578b\u8ff7\u5bab\u7ed5\u884c", en:"8-DoF Quadruped U-Maze"},
+      {id:"franka_kitchen", zh:"9-DoF \u4e09\u9636\u6bb5\u53a8\u623f\u64cd\u63a7", en:"9-DoF Sequential Kitchen"},
+      {id:"adroit_relocate", zh:"30-DoF \u4f4e\u6469\u64e6\u7403\u642c\u8fd0", en:"30-DoF Sphere Relocation"},
+      {id:"adroit_hammer", zh:"26-DoF \u91cd\u9524\u6572\u51fb", en:"26-DoF Heavy Hammer"},
+      {id:"dactyl_tactile", zh:"20-DoF \u89e6\u89c9\u9b54\u65b9\u8f6c\u59ff", en:"20-DoF Tactile Cube"},
+      {id:"cheetah_sprint", zh:"6-DoF \u730e\u8c79\u91cd\u8f7d\u5954\u8dd1", en:"6-DoF HalfCheetah"},
+      {id:"walker_biped", zh:"6-DoF \u53cc\u8db3\u52a8\u6001\u6b65\u6001", en:"6-DoF Walker2d"}
     ];
     let curRob = "adroit_door", curCodeArena = "adroit_door", curTier = 2;
 
@@ -644,7 +650,7 @@
         curCodeArena = curRob;
         document.getElementById("allArenaSel").value = curCodeArena;
         const vid = document.getElementById("dexVid");
-        vid.src = `assets/demos/${curRob}_duel.mp4`;
+        vid.src = `assets/demos/${curRob}_duel.mp4?v=5`;
         vid.play().catch(()=>{});
         buildRobChips();
         updateLab1();
@@ -661,7 +667,7 @@
         if (ROB_LIST.some(r => r.id === curCodeArena) && curCodeArena !== curRob) {
           curRob = curCodeArena;
           const vid = document.getElementById("dexVid");
-          vid.src = `assets/demos/${curRob}_duel.mp4`;
+          vid.src = `assets/demos/${curRob}_duel.mp4?v=5`;
           vid.play().catch(()=>{});
           buildRobChips();
         }
@@ -694,21 +700,21 @@
       const a = ARENA_MAP[curRob];
       const t2 = a.tiers[2];
       document.getElementById("robTelemetry").innerHTML = `
-        <div style="color:var(--ink-muted);"><span class="dot" style="background:var(--coral-muted)"></span>Neural Policy · ${(a.nn_bytes/1024).toFixed(0)} KB · <strong style="color:var(--ink-2);font-weight:500;">${a.nn_ood} OOD</strong></div>
-        <div style="color:var(--ink-muted);font-size:12px;">+${a.ood_margin.toFixed(1)} OOD  ·  ${a.comp_x.toFixed(0)}× Compression</div>
-        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>Heuristic Code · ${(t2.bytes/1024).toFixed(1)} KB · <strong style="color:var(--accent);font-weight:500;">${t2.ood} OOD</strong></div>
+        <div style="color:var(--ink-muted);"><span class="dot" style="background:var(--coral-muted)"></span>Neural Policy \u00b7 ${(a.nn_bytes/1024).toFixed(0)} KB \u00b7 <strong style="color:var(--ink-2);font-weight:500;">${a.nn_ood} OOD</strong></div>
+        <div style="color:var(--ink-muted);font-size:12px;">+${a.ood_margin.toFixed(1)} OOD  \u00b7  ${a.comp_x.toFixed(0)}\u00d7 Compression</div>
+        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>Heuristic Code \u00b7 ${(t2.bytes/1024).toFixed(1)} KB \u00b7 <strong style="color:var(--accent);font-weight:500;">${t2.ood} OOD</strong></div>
       `;
       document.getElementById("robDiag").innerHTML = `
         <div class="bcard">
-          <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"分布偏移条件":"Distribution Shift"}</div>
+          <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"\u5206\u5e03\u504f\u79fb\u6761\u4ef6":"Distribution Shift"}</div>
           <p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p>
         </div>
         <div class="bcard">
-          <div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"神经网络失效机制":"Neural Failure Mode"}</div>
+          <div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"\u795e\u7ecf\u7f51\u7edc\u5931\u6548\u673a\u5236":"Neural Failure Mode"}</div>
           <p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p>
         </div>
         <div class="bcard">
-          <div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"启发式代码不变量":"Heuristic Invariant"}</div>
+          <div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"\u542f\u53d1\u5f0f\u4ee3\u7801\u4e0d\u53d8\u91cf":"Heuristic Invariant"}</div>
           <p>${escHtml(isZh()?a.win_zh:a.win_en)}</p>
         </div>
       `;
@@ -726,18 +732,18 @@
             <span style="font-size:12px;color:var(--ink-muted);">Heuristic Learning Index</span>
             <span style="font-size:24px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);">${tr.hli.toFixed(1)} <span style="font-size:13px;color:var(--accent);font-weight:500;">${tr.grade}</span></span>
           </div>
-          <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">${tr.tag}  ·  ${bStr} (${tr.sloc} SLOC)  ·  ${tr.lcu} LCU</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">${tr.tag}  \u00b7  ${bStr} (${tr.sloc} SLOC)  \u00b7  ${tr.lcu} LCU</div>
 
           <div class="metric-bar" style="margin-top:18px;">
-            <div class="metric-bar-head"><span>${isZh()?"盲测泛化成效 (Q · 55%)":"Effectiveness (Q · 55%)"}</span><strong>${tr.q.toFixed(1)}</strong></div>
+            <div class="metric-bar-head"><span>${isZh()?"\u76f2\u6d4b\u6cdb\u5316\u6210\u6548 (Q \u00b7 55%)":"Effectiveness (Q \u00b7 55%)"}</span><strong>${tr.q.toFixed(1)}</strong></div>
             <div class="metric-track"><div class="metric-fill" style="width:${tr.q}%;background:var(--accent-mid);"></div></div>
           </div>
           <div class="metric-bar">
-            <div class="metric-bar-head"><span>${isZh()?"程序精简度 (P · 25%)":"Parsimony (P · 25%)"}</span><strong>${tr.p.toFixed(1)}</strong></div>
+            <div class="metric-bar-head"><span>${isZh()?"\u7a0b\u5e8f\u7cbe\u7b80\u5ea6 (P \u00b7 25%)":"Parsimony (P \u00b7 25%)"}</span><strong>${tr.p.toFixed(1)}</strong></div>
             <div class="metric-track"><div class="metric-fill" style="width:${tr.p}%;background:#D4D4D8;"></div></div>
           </div>
           <div class="metric-bar">
-            <div class="metric-bar-head"><span>${isZh()?"学习过程经济性 (E · 20%)":"Learning Economy (E · 20%)"}</span><strong>${tr.e.toFixed(1)}</strong></div>
+            <div class="metric-bar-head"><span>${isZh()?"\u5b66\u4e60\u8fc7\u7a0b\u7ecf\u6d4e\u6027 (E \u00b7 20%)":"Learning Economy (E \u00b7 20%)"}</span><strong>${tr.e.toFixed(1)}</strong></div>
             <div class="metric-track"><div class="metric-fill" style="width:${tr.e}%;background:#71717A;"></div></div>
           </div>
         </div>
@@ -774,9 +780,9 @@
     function renderPdeDiag() {
       const a = ARENA_MAP["pde_vs_fno"];
       document.getElementById("pdeDiag").innerHTML = `
-        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"高雷诺数粘性跃迁":"High-Reynolds Regime"}</div><p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p></div>
-        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"低频截断与吉布斯振铃":"Modal Truncation &amp; Gibbs"}</div><p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p></div>
-        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"去混叠积分因子谱方法":"2/3-Dealiased Spectral RK4"}</div><p>${escHtml(isZh()?a.win_zh:a.win_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"\u9ad8\u96f7\u8bfa\u6570\u7c98\u6027\u8dc3\u8fc1":"High-Reynolds Regime"}</div><p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"\u4f4e\u9891\u622a\u65ad\u4e0e\u5409\u5e03\u65af\u632f\u94c3":"Modal Truncation &amp; Gibbs"}</div><p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"\u53bb\u6df7\u53e0\u79ef\u5206\u56e0\u5b50\u8c31\u65b9\u6cd5":"2/3-Dealiased Spectral RK4"}</div><p>${escHtml(isZh()?a.win_zh:a.win_en)}</p></div>
       `;
     }
 
@@ -838,8 +844,8 @@
 
     function updatePdeReadout() {
       const nu = pdeLiveMode ? Number(document.getElementById("nuSlider").value) / 1000 : B.pde_cases[curPdeIdx].nu;
-      const tag = nu <= 0.012 ? (isZh()?"高雷诺数激波区":"High-Re Shock Regime") : (nu >= 0.030 ? (isZh()?"平滑粘性训练区":"Smooth Viscous ID") : (isZh()?"过渡陡化区":"Steepening Regime"));
-      document.getElementById("nuReadout").textContent = `${nu.toFixed(4)}  ·  ${tag}`;
+      const tag = nu <= 0.012 ? (isZh()?"\u9ad8\u96f7\u8bfa\u6570\u6fc0\u6ce2\u533a":"High-Re Shock Regime") : (nu >= 0.030 ? (isZh()?"\u5e73\u6ed1\u7c98\u6027\u8bad\u7ec3\u533a":"Smooth Viscous ID") : (isZh()?"\u8fc7\u6e21\u9661\u5316\u533a":"Steepening Regime"));
+      document.getElementById("nuReadout").textContent = `${nu.toFixed(4)}  \u00b7  ${tag}`;
     }
 
     document.getElementById("nuSlider").oninput = () => {
@@ -907,9 +913,9 @@
       }
 
       document.getElementById("pdeTelemetry").innerHTML = `
-        <div style="color:var(--ink-muted);"><span class="dot" style="background:rgba(245,245,247,0.35)"></span>${isZh()?"解析激波真解 u*(x, T)":"Exact Ground Truth u*(x, T)"}</div>
-        <div style="color:var(--ink-2);"><span class="dot" style="background:var(--coral-muted)"></span>279K FNO-1D (1.09 MB) · <strong>${scFno}</strong> <span style="color:var(--ink-muted)">(${errFnoPct}% L2)</span></div>
-        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>1.3 KB Spectral RK4 (850×) · <strong style="color:var(--accent)">${scCode}</strong> <span style="color:var(--ink-muted)">(${errCodePct}% L2)</span></div>
+        <div style="color:var(--ink-muted);"><span class="dot" style="background:rgba(245,245,247,0.35)"></span>${isZh()?"\u89e3\u6790\u6fc0\u6ce2\u771f\u89e3 u*(x, T)":"Exact Ground Truth u*(x, T)"}</div>
+        <div style="color:var(--ink-2);"><span class="dot" style="background:var(--coral-muted)"></span>279K FNO-1D (1.09 MB) \u00b7 <strong>${scFno}</strong> <span style="color:var(--ink-muted)">(${errFnoPct}% L2)</span></div>
+        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>1.3 KB Spectral RK4 (850\u00d7) \u00b7 <strong style="color:var(--accent)">${scCode}</strong> <span style="color:var(--ink-muted)">(${errCodePct}% L2)</span></div>
       `;
 
       const x0 = 48, xW = 972, yMid = 144, ySc = 68;
@@ -986,8 +992,8 @@
       box.innerHTML = B.vision_cases.map((c, i) => {
         const wIdx = c.nn_probs_ood.indexOf(Math.max(...c.nn_probs_ood));
         const lbl = isZh()
-          ? `${c.true_zh}  ·  偏移后网络判为${c.classes_zh[wIdx]}`
-          : `${c.true_en}  ·  CNN predicts ${c.classes_en[wIdx]}`;
+          ? `${c.true_zh}  \u00b7  \u504f\u79fb\u540e\u7f51\u7edc\u5224\u4e3a${c.classes_zh[wIdx]}`
+          : `${c.true_en}  \u00b7  CNN predicts ${c.classes_en[wIdx]}`;
         return `<button class="pill-btn ${i===curVisIdx?'active':''}" data-i="${i}">${lbl}</button>`;
       }).join("");
       box.querySelectorAll(".pill-btn").forEach(b => b.onclick = () => {
@@ -1000,8 +1006,8 @@
     function updateVis() {
       const c = B.vision_cases[curVisIdx];
       const alpha = Number(document.getElementById("visSlider").value) / 100;
-      document.getElementById("visReadout").textContent = `${Math.round(alpha*100)}% ${alpha>0.55?(isZh()?"盲测偏移":"OOD"):(alpha<0.15?(isZh()?"干净分布":"Clean ID"):(isZh()?"过渡态":"Shift"))}`;
-      document.getElementById("visTrueTag").textContent = isZh() ? `真实标签：${c.true_zh}` : `Ground Truth: ${c.true_en}`;
+      document.getElementById("visReadout").textContent = `${Math.round(alpha*100)}% ${alpha>0.55?(isZh()?"\u76f2\u6d4b\u504f\u79fb":"OOD"):(alpha<0.15?(isZh()?"\u5e72\u51c0\u5206\u5e03":"Clean ID"):(isZh()?"\u8fc7\u6e21\u6001":"Shift"))}`;
+      document.getElementById("visTrueTag").textContent = isZh() ? `\u771f\u5b9e\u6807\u7b7e\uff1a${c.true_zh}` : `Ground Truth: ${c.true_en}`;
 
       visPixCtx.fillStyle = "#08080A"; visPixCtx.fillRect(0, 0, 184, 260);
       visPixCtx.imageSmoothingEnabled = false;
@@ -1036,7 +1042,7 @@
         const top = order[0].i, ok = top === c.true_idx;
         const clsNames = isZh() ? c.classes_zh : c.classes_en;
         const vEl = document.getElementById(verdId);
-        vEl.textContent = `${clsNames[top]} · ${(order[0].p*100).toFixed(0)}%`;
+        vEl.textContent = `${clsNames[top]} \u00b7 ${(order[0].p*100).toFixed(0)}%`;
         vEl.style.color = ok ? "var(--accent)" : "var(--coral-muted)";
 
         document.getElementById(boxId).innerHTML = order.map(o => {
@@ -1225,7 +1231,7 @@
             }
           } else if (hexShowPot && potMy[r][c] < 25) {
             hexCtx.fillStyle = potMy[r][c] <= dCode ? "#A7F3D0" : "#636369";
-            hexCtx.font = "500 11px Inter, sans-serif";
+            hexCtx.font = '500 11.5px "NH Sans", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif';
             hexCtx.textAlign = "center"; hexCtx.fillText(String(potMy[r][c]), cx, cy + 4); hexCtx.textAlign = "left";
           }
         }
@@ -1247,11 +1253,11 @@
       }
 
       const stEl = document.getElementById("hexStatusTxt");
-      if (hexWinner === 1) stEl.textContent = isZh() ? `4.9 KB 纯代码已完成上下边界导通（活跃双桥：${nBridges} 处）。` : `4.9 KB heuristic solver connected top to bottom (${nBridges} active Two-Bridges).`;
-      else if (hexWinner === -1) stEl.textContent = isZh() ? "左右边界已成功导通。" : "Left-to-right connection completed.";
+      if (hexWinner === 1) stEl.textContent = isZh() ? `4.9 KB \u7eaf\u4ee3\u7801\u5df2\u5b8c\u6210\u4e0a\u4e0b\u8fb9\u754c\u5bfc\u901a\uff08\u6d3b\u8dc3\u53cc\u6865\uff1a${nBridges} \u5904\uff09\u3002` : `4.9 KB heuristic solver connected top to bottom (${nBridges} active Two-Bridges).`;
+      else if (hexWinner === -1) stEl.textContent = isZh() ? "\u5de6\u53f3\u8fb9\u754c\u5df2\u6210\u529f\u5bfc\u901a\u3002" : "Left-to-right connection completed.";
       else stEl.textContent = isZh()
-        ? `导通剩余步数：纯代码 ${dCode} 步  ·  挑战方 ${dOpp} 步  ·  双桥虚拟连接 ${nBridges} 处。`
-        : `Stones to connect: Heuristic ${dCode}  ·  Challenger ${dOpp}  ·  Active Two-Bridges: ${nBridges}.`;
+        ? `\u5bfc\u901a\u5269\u4f59\u6b65\u6570\uff1a\u7eaf\u4ee3\u7801 ${dCode} \u6b65  \u00b7  \u6311\u6218\u65b9 ${dOpp} \u6b65  \u00b7  \u53cc\u6865\u865a\u62df\u8fde\u63a5 ${nBridges} \u5904\u3002`
+        : `Stones to connect: Heuristic ${dCode}  \u00b7  Challenger ${dOpp}  \u00b7  Active Two-Bridges: ${nBridges}.`;
     }
 
     // =========================================================================
@@ -1278,7 +1284,7 @@
       const g = B.gpt_cases[curGptIdx];
       const cw = 8.0, ch = 23, cols = 56, ox = 18, oy = 46, xy = [];
       let row = 0, col = 0;
-      gptCtx.font = "12px 'JetBrains Mono', monospace";
+      gptCtx.font = '12px "NH Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace';
       for (let i = 0; i < g.text.length; i++) {
         const chStr = g.text[i];
         if (chStr === "\n" || col >= cols) { xy.push({x: ox + col * cw, y: oy + row * ch}); row++; col = 0; if (chStr === "\n") continue; }
@@ -1310,11 +1316,11 @@
           const truC = g.text[arc.at] === "\n" ? "\\n" : g.text[arc.at];
           const gptC = g.gpt_pred[arc.at] === "\n" ? "\\n" : g.gpt_pred[arc.at];
           cap.textContent = isZh()
-            ? `最近邻指针回溯上文标识符 "${arc.token}" 精确续写 '${truC}'；356K GPT 在此处预测为 '${gptC}'（点击画布切换弧线）。`
+            ? `\u6700\u8fd1\u90bb\u6307\u9488\u56de\u6eaf\u4e0a\u6587\u6807\u8bc6\u7b26 "${arc.token}" \u7cbe\u786e\u7eed\u5199 '${truC}'\uff1b356K GPT \u5728\u6b64\u5904\u9884\u6d4b\u4e3a '${gptC}'\uff08\u70b9\u51fb\u753b\u5e03\u5207\u6362\u5f27\u7ebf\uff09\u3002`
             : `Recency pointer matches antecedent "${arc.token}" to predict '${truC}', whereas 356K GPT predicts '${gptC}' (click canvas to cycle).`;
         }
       } else {
-        cap.textContent = isZh() ? `盲测字节准确率：2.7 KB 代码 46.4%  ·  356K GPT 27.9%。` : `OOD byte accuracy: 2.7 KB Code 46.4% vs. 356K GPT 27.9%.`;
+        cap.textContent = isZh() ? `\u76f2\u6d4b\u5b57\u8282\u51c6\u786e\u7387\uff1a2.7 KB \u4ee3\u7801 46.4%  \u00b7  356K GPT 27.9%\u3002` : `OOD byte accuracy: 2.7 KB Code 46.4% vs. 356K GPT 27.9%.`;
       }
     }
 
@@ -1328,7 +1334,7 @@
       [20, 40, 60, 80].forEach(v => {
         const y = yBot - ((v - 10) / 78) * yH;
         mlpCtx.beginPath(); mlpCtx.moveTo(x0, y); mlpCtx.lineTo(x0 + xW, y); mlpCtx.stroke();
-        mlpCtx.fillStyle = "#636369"; mlpCtx.font = "10px Inter, sans-serif"; mlpCtx.fillText(`${v}%`, 6, y + 3);
+        mlpCtx.fillStyle = "#636369"; mlpCtx.font = '11px "NH Sans", system-ui, -apple-system, sans-serif'; mlpCtx.fillText(`${v}%`, 5, y + 3.5);
       });
 
       tr.spikes.forEach(sp => {
@@ -1354,8 +1360,8 @@
       const sx0 = 332, sW = 154;
       mlpCtx.strokeStyle = "rgba(255,255,255,0.08)";
       mlpCtx.beginPath(); mlpCtx.roundRect(sx0, 34, sW, 222, 12); mlpCtx.stroke();
-      mlpCtx.fillStyle = "#86868B"; mlpCtx.font = "500 10.5px Inter, sans-serif";
-      mlpCtx.fillText("W1 SVD (σ₁–σ₁₀)", sx0 + 12, 54);
+      mlpCtx.fillStyle = "#86868B"; mlpCtx.font = '500 11px "NH Sans", system-ui, -apple-system, sans-serif';
+      mlpCtx.fillText("W1 Singular Spectrum", sx0 + 12, 54);
 
       for (let i = 0; i < 10; i++) {
         const bx = sx0 + 12 + i * 13.4;
@@ -1383,7 +1389,7 @@
       curCodeArena = qArena;
       if (ROB_LIST.some(r => r.id === qArena)) {
         curRob = qArena;
-        document.getElementById("dexVid").src = `assets/demos/${curRob}_duel.mp4`;
+        document.getElementById("dexVid").src = `assets/demos/${curRob}_duel.mp4?v=5`;
       }
     }
     buildRobChips(); buildArenaDropdown(); updateLab1();
