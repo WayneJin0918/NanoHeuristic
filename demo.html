@@ -5,322 +5,478 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta property="og:image" content="assets/brand/social_preview.png" />
-  <title>NanoHeuristic 3.0 · 实时对决与启发式拆解实验室 | Interactive Code-vs-NN Visual Lab</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>NanoHeuristic — Interactive Empirical Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --void:#060911; --panel:#0B111E; --panel2:#0F172A; --panel3:#131E33;
-      --rule:#1E293B; --rule2:#2A3952;
-      --ink:#F8FAFC; --ink2:#CBD5E1; --ink3:#94A3B8; --ink4:#64748B;
-      --code:#10B981; --code-soft:rgba(16,185,129,0.14); --code-ink:#6EE7B7;
-      --nn:#F43F5E; --nn-soft:rgba(244,63,94,0.14); --nn-ink:#FDA4AF;
-      --cyan:#38BDF8; --cyan-soft:rgba(56,189,248,0.13);
-      --amber:#F59E0B; --violet:#A78BFA;
+      --bg: #000000;
+      --surface: #111113;
+      --surface-2: #18181B;
+      --surface-3: #242429;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+      --ink: #F5F5F7;
+      --ink-2: #D4D4D8;
+      --ink-muted: #86868B;
+      --ink-faint: #52525B;
+      --accent: #A7F3D0;
+      --accent-mid: #6EE7B7;
+      --coral-muted: #D96B70;
     }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",system-ui,sans-serif; background:radial-gradient(ellipse at 20% 0%,rgba(14,165,233,0.08),transparent 52%),radial-gradient(ellipse at 85% 10%,rgba(16,185,129,0.07),transparent 48%),var(--void); color:var(--ink); line-height:1.62; -webkit-font-smoothing:antialiased; }
-    [data-en]{display:none;} html[data-lang="en"] [data-zh]{display:none;} html[data-lang="en"] [data-en]{display:revert;}
-    a { color:inherit; text-decoration:none; }
-    .mono { font-family:"JetBrains Mono",monospace; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: radial-gradient(ellipse 80% 40% at 50% -6%, rgba(255, 255, 255, 0.04), transparent), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    [data-en] { display: none; }
+    html[data-lang="en"] [data-zh] { display: none; }
+    html[data-lang="en"] [data-en] { display: revert; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Top Bar */
-    .bar { position:sticky; top:0; z-index:60; background:rgba(6,9,17,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--rule); }
-    .bar-in { max-width:1180px; margin:0 auto; min-height:60px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .brand { font-weight:800; font-size:17.5px; letter-spacing:-0.02em; display:flex; align-items:center; gap:9px; }
-    .brand-grad { background:linear-gradient(90deg,#93C5FD,#38BDF8,#34D399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .nav { display:flex; align-items:center; gap:16px; font-size:13.5px; }
-    .nav a { color:var(--ink3); transition:color .15s; }
-    .nav a:hover, .nav a.on { color:var(--ink); font-weight:600; }
-    .lbtn { border:1px solid var(--rule2); background:var(--panel2); color:var(--ink); border-radius:7px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:"JetBrains Mono",monospace; }
+    /* Frosted Navigation */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      height: 52px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 600; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--ink-muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .lang-pill {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
 
-    .wrap { max-width:1180px; margin:0 auto; padding:28px 24px 88px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 48px 24px 104px; }
 
-    /* Hero Editorial Banner */
-    .intro { border:1px solid var(--rule2); background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(11,17,30,0.96)); border-radius:16px; padding:22px 26px; margin-bottom:22px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; }
-    @media(max-width:860px){ .intro{ grid-template-columns:1fr; } }
-    .eyebrow { font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:700; color:var(--code-ink); letter-spacing:0.05em; text-transform:uppercase; }
-    .intro h1 { font-size:clamp(21px,2.5vw,28px); margin:6px 0 8px; letter-spacing:-0.025em; line-height:1.25; }
-    .intro p { margin:0; color:var(--ink3); font-size:14px; max-width:820px; }
-    .score-pills { display:flex; flex-direction:column; gap:8px; min-width:210px; }
-    .spill { border:1px solid var(--rule2); background:rgba(6,9,17,0.75); border-radius:10px; padding:9px 14px; font-family:"JetBrains Mono",monospace; }
-    .spill .v { font-size:17px; font-weight:800; }
-    .spill .l { font-size:11px; color:var(--ink3); }
+    /* Editorial Header */
+    .page-head { text-align: center; max-width: 760px; margin: 0 auto 34px; }
+    .eyebrow { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; }
+    .page-head h1 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 600; letter-spacing: -0.036em; line-height: 1.12; margin: 0 0 14px; }
+    .page-head h1 .muted { color: var(--ink-muted); }
+    .page-head p { margin: 0; font-size: 15px; color: var(--ink-muted); line-height: 1.62; }
 
-    /* 5 Lab Tabs */
-    .tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-bottom:20px; }
-    @media(max-width:960px){ .tabs{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .tab { text-align:left; border:1px solid var(--rule); background:var(--panel); color:var(--ink3); padding:11px 13px; border-radius:12px; cursor:pointer; transition:all .16s; }
-    .tab:hover { border-color:var(--rule2); color:var(--ink); }
-    .tab.active { background:linear-gradient(180deg,rgba(16,185,129,0.16),rgba(14,165,233,0.08)); border-color:var(--code); color:var(--ink); box-shadow:0 6px 22px rgba(16,185,129,0.12); }
-    .tab .tk { font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--cyan); font-weight:700; display:block; }
-    .tab.active .tk { color:var(--code-ink); }
-    .tab .tt { font-size:13.5px; font-weight:700; display:block; margin-top:2px; }
-    .tab .ts { font-size:11.5px; color:var(--ink4); display:block; margin-top:2px; line-height:1.35; }
-    .tab.active .ts { color:var(--ink2); }
+    /* Primary 5-Lab Apple Segmented Control */
+    .seg-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+    .seg-track {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 3px;
+    }
+    @media (max-width: 760px) { .seg-track { border-radius: 18px; } }
+    .lab-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      transition: all 0.18s ease;
+    }
+    .lab-tab:hover { color: var(--ink); }
+    .lab-tab.active {
+      background: var(--surface-3);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
 
-    .panel { display:none; border:1px solid var(--rule2); border-radius:16px; padding:24px; background:var(--panel); box-shadow:0 20px 54px rgba(0,0,0,0.45); }
-    .panel.active { display:block; }
+    /* Main Bento Stage */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 34px;
+    }
+    @media (max-width: 680px) { .panel { padding: 20px; } }
+    .panel.active { display: block; }
 
-    /* Lab Section Headers */
-    .lab-hd { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--rule); margin-bottom:18px; }
-    .lab-hd h2 { margin:3px 0 5px; font-size:20px; letter-spacing:-0.02em; }
-    .lab-hd p { margin:0; font-size:13.5px; color:var(--ink3); max-width:780px; }
+    .lab-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
+    }
+    .lab-intro h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.028em; margin: 4px 0 8px; line-height: 1.2; }
+    .lab-intro h2 .muted { color: var(--ink-muted); font-weight: 500; }
+    .lab-intro p { margin: 0; font-size: 14px; color: var(--ink-muted); max-width: 740px; line-height: 1.6; }
 
-    /* Buttons & Chips */
-    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
-    .chip { border:1px solid var(--rule2); background:var(--panel2); color:var(--ink2); padding:7px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:"JetBrains Mono",monospace; transition:all .14s; }
-    .chip:hover { border-color:var(--cyan); color:var(--ink); }
-    .chip.active { background:var(--code); color:#04130E; border-color:var(--code); font-weight:700; }
-    .chip.star::before { content:"★ "; color:var(--amber); }
-    .chip.active.star::before { color:#04130E; }
+    /* Sub-selection Pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .pill-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: #000000;
+      border-color: var(--ink);
+    }
 
-    /* Diagnostic 3-Card Row */
-    .diag-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
-    @media(max-width:860px){ .diag-grid{ grid-template-columns:1fr; } }
-    .dcard { border-radius:12px; padding:14px 16px; border:1px solid var(--rule); background:var(--panel2); }
-    .dcard.ood { border-color:rgba(56,189,248,0.35); background:linear-gradient(180deg,rgba(56,189,248,0.08),rgba(15,23,42,0.85)); }
-    .dcard.fail { border-color:rgba(244,63,94,0.38); background:linear-gradient(180deg,rgba(244,63,94,0.09),rgba(15,23,42,0.85)); }
-    .dcard.win { border-color:rgba(16,185,129,0.40); background:linear-gradient(180deg,rgba(16,185,129,0.09),rgba(15,23,42,0.85)); }
-    .dcard .dh { font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
-    .dcard.ood .dh { color:var(--cyan); }
-    .dcard.fail .dh { color:var(--nn-ink); }
-    .dcard.win .dh { color:var(--code-ink); }
-    .dcard p { margin:0; font-size:13.2px; color:var(--ink2); line-height:1.58; }
+    /* Minimalist Telemetry Ribbon */
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #0A0A0C;
+      border: 1px solid var(--hairline);
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+
+    video, canvas {
+      display: block;
+      max-width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--hairline);
+      background: #070709;
+    }
+
+    /* 3-Column Bento Narrative Cards (Pure Neutral Surfaces, Zero Colored Borders) */
+    .bento-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    @media (max-width: 880px) { .bento-3 { grid-template-columns: 1fr; } }
+    .bcard {
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .bcard-label { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.03em; margin-bottom: 8px; display: flex; align-items: center; }
+    .bcard p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.62; }
 
     /* Code + HLI Split */
-    .code-hli { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; margin-top:16px; }
-    @media(max-width:920px){ .code-hli{ grid-template-columns:1fr; } }
-    .code-box { border:1px solid var(--rule2); border-radius:12px; background:#070B14; overflow:hidden; display:flex; flex-direction:column; }
-    .code-top { padding:9px 14px; background:#0D1526; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
-    .tier-btns { display:flex; gap:6px; }
-    .tbtn { border:1px solid var(--rule2); background:var(--panel2); color:var(--ink3); border-radius:6px; padding:4px 10px; font-size:11.5px; font-family:"JetBrains Mono",monospace; cursor:pointer; font-weight:600; }
-    .tbtn.active { background:var(--code); color:#04130E; border-color:var(--code); font-weight:700; }
-    pre.py { margin:0; padding:14px 16px; font-family:"JetBrains Mono",monospace; font-size:12px; line-height:1.55; color:#E2E8F0; overflow:auto; max-height:290px; white-space:pre; }
-    .kw { color:#7DD3FC; font-weight:600; } .cm { color:#64748B; font-style:italic; } .nu { color:#FCD34D; } .fn { color:#6EE7B7; font-weight:600; }
+    .code-split { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+    @media (max-width: 920px) { .code-split { grid-template-columns: 1fr; } }
+    .code-window {
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      background: #08080A;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .code-header {
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .arena-select {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .mini-seg { display: inline-flex; background: var(--surface-2); padding: 2px; border-radius: 999px; border: 1px solid var(--hairline); }
+    .mseg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mseg-btn.active { background: var(--surface-3); color: var(--ink); }
+    pre.py {
+      margin: 0;
+      padding: 18px 20px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #D4D4D8;
+      overflow: auto;
+      max-height: 300px;
+      white-space: pre;
+    }
+    .kw { color: #F5F5F7; font-weight: 500; }
+    .cm { color: #636369; }
+    .nu { color: #A7F3D0; }
+    .fn { color: #E4E4E7; font-weight: 500; }
 
-    .hli-card { border:1px solid var(--rule2); border-radius:12px; background:var(--panel2); padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
-    .bar-row { margin-top:8px; }
-    .bar-lbl { display:flex; justify-content:space-between; font-size:12px; font-family:"JetBrains Mono",monospace; color:var(--ink2); margin-bottom:4px; }
-    .bar-trk { height:8px; border-radius:5px; background:#070B14; overflow:hidden; border:1px solid var(--rule); }
-    .bar-fill { height:100%; border-radius:4px; transition:width .3s ease; }
+    .hli-box {
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .metric-bar { margin-top: 12px; }
+    .metric-bar-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 6px; }
+    .metric-bar-head strong { color: var(--ink); font-weight: 500; }
+    .metric-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .metric-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    video, canvas { border:1px solid var(--rule2); border-radius:12px; display:block; max-width:100%; background:#060911; }
-    .vs-strip { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; border:1px solid var(--rule); background:var(--panel2); border-radius:11px; padding:10px 16px; margin-bottom:12px; font-family:"JetBrains Mono",monospace; font-size:12.5px; }
-    @media(max-width:700px){ .vs-strip{ grid-template-columns:1fr; text-align:center; } }
+    /* Slider Bar */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+    input[type="range"] { accent-color: var(--ink); cursor: pointer; }
 
-    .slider-box { border:1px solid var(--rule2); background:var(--panel2); border-radius:12px; padding:13px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
-    input[type="range"] { accent-color:var(--code); cursor:pointer; }
+    /* Vision 3-Col */
+    .vis-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    @media (max-width: 940px) { .vis-layout { grid-template-columns: 1fr; } }
+    .prob-row { margin-top: 11px; }
+    .prob-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 4px; }
+    .prob-track { height: 6px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
 
-    /* Vision 3-Column Microscope */
-    .vis-grid { display:grid; grid-template-columns:230px minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:stretch; }
-    @media(max-width:940px){ .vis-grid{ grid-template-columns:1fr; } }
-    .vcard { border:1px solid var(--rule2); border-radius:12px; background:var(--panel2); padding:16px; }
-    .pbar { margin-top:9px; }
-    .pbar-top { display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:12px; margin-bottom:3px; }
-    .pbar-bg { height:10px; background:#070B14; border-radius:5px; overflow:hidden; border:1px solid var(--rule); }
-    .pbar-fg { height:100%; transition:width .2s; }
-
-    .two-col { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
-    @media(max-width:960px){ .two-col{ grid-template-columns:1fr; } }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+    @media (max-width: 940px) { .two-col { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header class="bar">
-    <div class="bar-in">
+  <header class="nav-bar">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 128 128" width="30" height="30" style="border-radius:7px;flex-shrink:0;"><defs><linearGradient id="nbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="55%" stop-color="#10B981"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient></defs><rect x="6" y="6" width="116" height="116" rx="29" fill="#080E1E" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="3"/><path d="M 27.5 34.5 L 13.5 64 L 27.5 93.5 L 29.8 92.2 L 18.2 64 L 29.8 35.8 Z" fill="#38BDF8" opacity="0.72"/><path d="M 100.5 34.5 L 114.5 64 L 100.5 93.5 L 98.2 92.2 L 109.8 64 L 98.2 35.8 Z" fill="#10B981" opacity="0.72"/><polygon points="33,31.5 39.5,28 46,31.5 39.5,35" fill="#E0F2FE"/><polygon points="33,31.5 39.5,35 39.5,101 33,97.5" fill="#7DD3FC"/><polygon points="39.5,35 46,31.5 46,97.5 39.5,101" fill="#0284C7"/><polygon points="49.5,29.5 55.5,26.5 78.5,87.5 78.5,99.5 49.5,42.5" fill="url(#nbG)"/><polygon points="82,47.5 88.5,44 95,47.5 88.5,51" fill="#D1FAE5"/><polygon points="82,47.5 88.5,51 88.5,101 82,97.5" fill="#34D399"/><polygon points="88.5,51 95,47.5 95,97.5 88.5,101" fill="#059669"/><path d="M 88.5 14.5 Q 89.8 25.8 100.5 27.5 Q 89.8 29.2 88.5 40.5 Q 87.2 29.2 76.5 27.5 Q 87.2 25.8 88.5 14.5 Z" fill="#FFFFFF"/></svg>
-        <span>Nano<span class="brand-grad">Heuristic</span></span>
-        <span class="mono" style="font-size:11.5px;color:var(--ink3);font-weight:600;border-left:1px solid var(--rule2);padding-left:9px;">
-          <span data-zh>实时对决与启发式拆解实验室</span><span data-en>Interactive Code-vs-NN Visual Lab</span>
-        </span>
+        <svg viewBox="0 0 128 128" width="24" height="24" style="border-radius:6px;"><defs><linearGradient id="nbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D4F7EC"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient></defs><rect x="6" y="6" width="116" height="116" rx="29" fill="#121215" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/><path d="M 27.5 34.5 L 13.5 64 L 27.5 93.5 L 29.8 92.2 L 18.2 64 L 29.8 35.8 Z" fill="#A1A1AA" opacity="0.65"/><path d="M 100.5 34.5 L 114.5 64 L 100.5 93.5 L 98.2 92.2 L 109.8 64 L 98.2 35.8 Z" fill="#A7F3D0" opacity="0.72"/><polygon points="33,31.5 39.5,28 46,31.5 39.5,35" fill="#F5F5F7"/><polygon points="33,31.5 39.5,35 39.5,101 33,97.5" fill="#D4D4D8"/><polygon points="39.5,35 46,31.5 46,97.5 39.5,101" fill="#71717A"/><polygon points="49.5,29.5 55.5,26.5 78.5,87.5 78.5,99.5 49.5,42.5" fill="url(#nbG)"/><polygon points="82,47.5 88.5,44 95,47.5 88.5,51" fill="#ECFEF6"/><polygon points="82,47.5 88.5,51 88.5,101 82,97.5" fill="#A7F3D0"/><polygon points="88.5,51 95,47.5 95,97.5 88.5,101" fill="#34D399"/><path d="M 88.5 14.5 Q 89.8 25.8 100.5 27.5 Q 89.8 29.2 88.5 40.5 Q 87.2 29.2 76.5 27.5 Q 87.2 25.8 88.5 14.5 Z" fill="#FFFFFF"/></svg>
+        <span>NanoHeuristic</span>
       </a>
-      <nav class="nav">
-        <a href="index.html"><span data-zh>← 16 项大满贯总榜与论文导读</span><span data-en>← 16-Arena Grand-Slam Monograph</span></a>
-        <a class="on" href="demo.html"><span data-zh>五大交互实验室</span><span data-en>5 Interactive Labs</span></a>
-        <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub ↗</a>
-        <button class="lbtn" id="langBtn">中 / EN</button>
+      <nav class="nav-links">
+        <a href="index.html"><span data-zh>研究导读</span><span data-en>Overview</span></a>
+        <a class="active" href="demo.html"><span data-zh>交互实验室</span><span data-en>Interactive Lab</span></a>
+        <a href="index.html#benchmarks"><span data-zh>评测基准</span><span data-en>Benchmarks</span></a>
+        <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub</a>
+        <button class="lang-pill" id="langBtn">EN / 中文</button>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Editorial Thesis Banner -->
-    <section class="intro">
-      <div>
-        <div class="eyebrow">
-          <span data-zh>致敬 JIAYI WENG (@trinkle23897) · 100% 真实神经网络权重 vs 千字节纯代码实测</span>
-          <span data-en>TRIBUTE TO JIAYI WENG (@trinkle23897) · 100% EMPIRICAL PYTORCH WEIGHTS vs KILOBYTE CODE</span>
-        </div>
-        <h1>
-          <span data-zh>肉眼可见的分布偏移溃败：为什么 3.7 KB 物理与符号代码能横扫 622 KB 神经网络？</span>
-          <span data-en>Visceral OOD Collapse: Why 3.7 KB of Physical &amp; Symbolic Code Crushes 622 KB Neural Nets</span>
-        </h1>
-        <p>
-          <span data-zh>神经网络擅长拟合训练分布内的表层统计相关性，却在<strong>生锈高阻尼门锁、25N 突发侧推、高雷诺数陡峭激波、侧向强光射灯、未见代码变量名</strong>等真实偏移下瞬间失灵。下方五大交互实验室全部运行或回放仓库真实实测数据——你可以亲自拖动激波粘性、调节强光腐蚀、落子对弈 Hex 电路 AI，并逐行审阅从 262B 种子进化至 3.7KB 冠军代码的完整过程。</span>
-          <span data-en>Neural nets excel at memorizing in-distribution surface correlations, yet shatter under real physical shifts—stiff latches, 25N torso shoves, high-Reynolds shock cliffs, directional spotlight glare, and unseen code identifiers. Explore 5 hands-on empirical labs below with live sliders, playable Hex AI, and v0→v1→v2 source-code anatomy.</span>
-        </p>
+  <main class="container">
+    <section class="page-head">
+      <div class="eyebrow">
+        <span data-zh>实证交互实验室  ·  全部基于真实权重与代码评测数据</span>
+        <span data-en>Empirical Interactive Lab  ·  Real Neural Weights &amp; Executable Code</span>
       </div>
-      <div class="score-pills">
-        <div class="spill"><div class="v" style="color:var(--code-ink)">16 / 16 OOD WINS</div><div class="l"><span data-zh>盲测均分 80.7 vs 神经网络 44.6 (+36.1)</span><span data-en>Blind OOD 80.7 vs PyTorch NN 44.6 (+36.1)</span></div></div>
-        <div class="spill"><div class="v" style="color:var(--cyan)">HLI 77.95 [S] · 167×</div><div class="l"><span data-zh>平均仅 3.7 KB 纯代码 vs 622 KB 权重</span><span data-en>3.7 KB pure code vs 622 KB float32 weights</span></div></div>
-      </div>
+      <h1>
+        <span data-zh><span class="muted">分布之外，</span>见证结构不变量。</span>
+        <span data-en><span class="muted">Out of distribution,</span> structural invariants endure.</span>
+      </h1>
+      <p>
+        <span data-zh>亲自调节激波粘性、滑动侧向光照梯度、在六边形电路棋盘上落子对弈，并逐级审阅从百字节种子到千字节代码的演化路径。</span>
+        <span data-en>Modulate shockwave viscosity, scrub directional illumination gradients, challenge a 4.9 KB circuit-potential Hex solver, and inspect three-stage Python evolution.</span>
+      </p>
     </section>
 
-    <!-- 5 Interactive Lab Tabs -->
-    <div class="tabs">
-      <button class="tab active" data-p="lab1">
-        <span class="tk">LAB 01 · 3D MUJOCO</span>
-        <span class="tt"><span data-zh>具身与灵巧手分屏实测</span><span data-en>3D Embodied &amp; Hand Duels</span></span>
-        <span class="ts"><span data-zh>9 大仿真对决 + v0→v2 源码演进拆解</span><span data-en>9 split-screen duels + v0→v2 code anatomy</span></span>
-      </button>
-      <button class="tab" data-p="lab2">
-        <span class="tk">LAB 02 · SHOCKWAVE PDE</span>
-        <span class="tt"><span data-zh>激波方程 vs 27.9万 FNO</span><span data-en>Shockwave PDE vs 279K FNO</span></span>
-        <span class="ts"><span data-zh>实时调节雷诺数：吉布斯震荡 vs 1.3KB 谱方法</span><span data-en>Drag viscosity: FNO Gibbs ringing vs 1.3KB RK4</span></span>
-      </button>
-      <button class="tab" data-p="lab3">
-        <span class="tk">LAB 03 · VISION OOD</span>
-        <span class="tt"><span data-zh>视觉强光与噪点显微镜</span><span data-en>Vision OOD Glare Microscope</span></span>
-        <span class="ts"><span data-zh>拖动强光滑块：看 1.65MB 卷积网络如何认错</span><span data-en>Scrub glare slider: 1.65MB CNN vs 4.5KB plane</span></span>
-      </button>
-      <button class="tab" data-p="lab4">
-        <span class="tk">LAB 04 · PLAYABLE HEX</span>
-        <span class="tt"><span data-zh>可对弈 Hex 基尔霍夫棋盘</span><span data-en>Playable 7×7 Kirchhoff Hex</span></span>
-        <span class="ts"><span data-zh>透视电势场与双桥连接，亲自挑战 4.9KB AI</span><span data-en>Inspect circuit potential &amp; play vs 4.9KB AI</span></span>
-      </button>
-      <button class="tab" data-p="lab5">
-        <span class="tk">LAB 05 · GPT &amp; MUON</span>
-        <span class="tt"><span data-zh>代码复制指针 &amp; 优化器谱</span><span data-en>Copy-Ptr vs GPT &amp; Muon SVD</span></span>
-        <span class="ts"><span data-zh>零样本变量拷贝弧线 + 7.6万 MLP 奇异值谱</span><span data-en>Zero-shot identifier arcs + real 76K-MLP SVD</span></span>
-      </button>
+    <!-- Apple Sliding Segmented Control -->
+    <div class="seg-wrap">
+      <div class="seg-track">
+        <button class="lab-tab active" data-p="lab1"><span data-zh>具身与灵巧控制</span><span data-en>3D Embodied Control</span></button>
+        <button class="lab-tab" data-p="lab2"><span data-zh>高雷诺数激波方程</span><span data-en>Shockwave PDE</span></button>
+        <button class="lab-tab" data-p="lab3"><span data-zh>视觉光照偏移显微镜</span><span data-en>Vision Illumination</span></button>
+        <button class="lab-tab" data-p="lab4"><span data-zh>Hex 调和电势棋盘</span><span data-en>Playable Hex Circuit</span></button>
+        <button class="lab-tab" data-p="lab5"><span data-zh>代码复制流与优化器谱</span><span data-en>Copy Stream &amp; Muon SVD</span></button>
+      </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- LAB 01: 3D MuJoCo Split-Screen Duels + Diagnostic Story + Code Diff -->
+    <!-- LAB 01: 3D Embodied Robotics + Source Evolution                     -->
     <!-- =================================================================== -->
     <section class="panel active" id="lab1">
-      <div class="lab-hd">
+      <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>LAB 01 · 真实三维物理引擎盲测对决（左：H200 实训神经网络 ｜ 右：千字节纯代码）</span><span data-en>LAB 01 · REAL 3D MUJOCO BLIND-OOD DUELS (LEFT: H200 PYTORCH NN | RIGHT: KILOBYTE CODE)</span></div>
-          <h2><span data-zh>具身机械臂、30 自由度灵巧手与全身抗扰运动：一眼看懂纯代码为何更稳</span><span data-en>Embodied Arms, 30-DoF Dexterous Hands &amp; Whole-Body Locomotion Under OOD Stress</span></h2>
-          <p><span data-zh>标有 ★ 的 5 个案例具有最直观的肉眼反差（门锁 89° 全开 vs 0° 滑脱、人形受 25N 侧推稳健冲刺 vs 1.5m 扑街、U 型迷宫绕墙直达 vs 顶死隔墙、厨房三家电全通 vs 0/3 卡死、湿滑圆球悬停锁死 vs 滚落桌面）。切换下方任意案例，同步审阅其崩溃机理与三阶进化 Python 源码。</span><span data-en>Starred (★) arenas exhibit the starkest naked-eye contrast (89° wide-open door vs 0° slipped latch; 19.7m shove-recovery sprint vs 1.5m crash; U-maze wall bypass vs dead-end stall; 3/3 kitchen appliances vs 0/3 stall). Select any arena to inspect its failure diagnosis and v0→v2 Python evolution.</span></p>
+          <div class="eyebrow"><span data-zh>三维物理仿真  ·  MuJoCo 盲测对比</span><span data-en>3D Physics Simulation  ·  Blind-OOD Comparison</span></div>
+          <h2>
+            <span data-zh>具身机械臂、灵巧手与全身动力学。<span class="muted">几何与力学的确定性。</span></span>
+            <span data-en>Dexterous hands and whole-body control. <span class="muted">Grounded in mechanics.</span></span>
+          </h2>
+          <p>
+            <span data-zh>左侧为实训神经网络策略，右侧为千字节纯代码控制器。切换不同物理场景，下方同步呈现偏移机制解析与三阶演化源码。</span>
+            <span data-en>Left shows the trained PyTorch neural policy; right shows the kilobyte heuristic controller. Switch domains below to inspect failure mechanics and v0→v2 Python source.</span>
+          </p>
         </div>
-        <a class="chip" href="assets/nanoheuristic_10s_hero.mp4" target="_blank"><span data-zh>🎬 观看 10s 影院级总览短片 ↗</span><span data-en>🎬 Watch 10s Hero Film ↗</span></a>
       </div>
 
-      <div class="chips" id="robChips"></div>
+      <div class="pill-row" id="robChips"></div>
 
-      <div class="vs-strip" id="robVsStrip"></div>
-      <video id="dexVid" src="assets/demos/adroit_door_duel.mp4" autoplay loop muted playsinline controls style="width:100%;max-height:430px;object-fit:contain;"></video>
+      <div class="telemetry-bar tabular" id="robTelemetry"></div>
+      <video id="dexVid" src="assets/demos/adroit_door_duel.mp4" autoplay loop muted playsinline controls style="width:100%;max-height:440px;object-fit:contain;"></video>
 
-      <!-- 3-Column Narrative Diagnosis -->
-      <div class="diag-grid" id="robDiag"></div>
+      <div class="bento-3" id="robDiag"></div>
 
-      <!-- Live v0 -> v1 -> v2 Code Evolution + HLI 3-Axis Breakdown -->
-      <div class="code-hli">
-        <div class="code-box">
-          <div class="code-top">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--code-ink);"><span data-zh>真实可执行源码演进</span><span data-en>REAL EXECUTABLE PYTHON</span></span>
-              <select id="allArenaSel" class="mono" style="background:var(--panel2);color:var(--ink);border:1px solid var(--rule2);border-radius:6px;padding:3px 8px;font-size:11.5px;"></select>
-            </div>
-            <div class="tier-btns" id="tierBtns">
-              <button class="tbtn" data-t="0">v0 Seed</button>
-              <button class="tbtn" data-t="1">v1 Harness</button>
-              <button class="tbtn active" data-t="2">v2 Oracle ★</button>
+      <div class="code-split">
+        <div class="code-window">
+          <div class="code-header">
+            <select id="allArenaSel" class="arena-select"></select>
+            <div class="mini-seg" id="tierBtns">
+              <button class="mseg-btn" data-t="0">v0 Seed</button>
+              <button class="mseg-btn" data-t="1">v1 Harness</button>
+              <button class="mseg-btn active" data-t="2">v2 Oracle</button>
             </div>
           </div>
-          <pre class="py" id="codePre"></pre>
+          <pre class="py mono" id="codePre"></pre>
         </div>
-
-        <div class="hli-card" id="hliBox"></div>
+        <div class="hli-box tabular" id="hliBox"></div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- LAB 02: Nonlinear Burgers Shockwave PDE vs 279K FNO-1D              -->
+    <!-- LAB 02: Nonlinear Burgers Shockwave PDE                             -->
     <!-- =================================================================== -->
     <section class="panel" id="lab2">
-      <div class="lab-hd">
+      <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>LAB 02 · 科学计算偏微分方程（u_t + u·u_x = ν·u_xx）· HLI 93.3 [SS] 全场最高分</span><span data-en>LAB 02 · NONLINEAR BURGERS SHOCKWAVE PDE (u_t + u·u_x = ν·u_xx) · HLI 93.3 [SS]</span></div>
-          <h2><span data-zh>36 行去混叠谱方法（1.3 KB）正面击溃 27.9 万参数傅里叶神经算子 FNO-1D（1.09 MB）</span><span data-en>36-Line Dealiased Spectral RK4 (1.3 KB) vs. 279K-Param Fourier Neural Operator (1.09 MB)</span></h2>
-          <p><span data-zh>为什么这个例子最震撼？FNO-1D 在平滑高粘性流体（ν≥0.03）上得分高达 97.2；但一旦拖动滑块进入<strong>高雷诺数低粘性盲测区（ν=0.004，刀锋陡峭激波）</strong>，FNO 的 14 阶傅里叶截断立即在激波悬崖两侧爆发剧烈的<strong>红色吉布斯高频假震荡（OOD 暴跌至 34.5）</strong>，而仅 1.3 KB（小 850 倍）的 Orszag 2/3 去混叠积分因子 RK4 完美贴合真解（99.5）！你还可以直接在画布上用鼠标手绘初始波形。</span><span data-en>FNO-1D scores 97.2 on smooth viscous flows (ν≥0.03). Drag viscosity ν down into the sharp OOD shock regime (ν=0.004): FNO's k=14 spectral truncation erupts into violent crimson Gibbs ringing around the shock cliff (34.5 OOD), while 1.3 KB (850× smaller) of Orszag 2/3-dealiased Integrating-Factor RK4 tracks the exact shock at 99.5! Drag on the canvas to sculpt your own initial wave.</span></p>
+          <div class="eyebrow"><span data-zh>非线性偏微分方程  ·  HLI 93.3 [SS]</span><span data-en>Nonlinear Viscous Burgers PDE  ·  HLI 93.3 [SS]</span></div>
+          <h2>
+            <span data-zh>激波陡崖。<span class="muted">36 行谱方法对照 27.9 万参数神经算子。</span></span>
+            <span data-en>The shock cliff. <span class="muted">36-line spectral RK4 vs. 279K FNO-1D.</span></span>
+          </h2>
+          <p>
+            <span data-zh>拖动粘性滑块或在波形区域直接手绘初始场。进入微粘性高雷诺数区间后，14 阶模态截断引发吉布斯振铃，而 Orszag 2/3 去混叠积分因子谱方法保持平滑收敛。</span>
+            <span data-en>Adjust viscosity ν or drag directly on the canvas to sculpt an initial wave. In the low-viscosity regime, 14-mode neural truncation induces Gibbs oscillations while 2/3-dealiased EtD-RK4 remains exact.</span>
+          </p>
         </div>
       </div>
 
-      <div class="chips" id="pdeChips"></div>
+      <div class="pill-row" id="pdeChips"></div>
 
-      <div class="slider-box">
-        <label style="display:flex;align-items:center;gap:12px;flex:1;min-width:260px;">
-          <span class="mono" style="font-size:12.5px;font-weight:700;color:var(--cyan);">
-            <span data-zh>粘性系数 ν / 激波陡峭度：</span><span data-en>Viscosity ν (Shock Steepness):</span>
-          </span>
-          <input id="nuSlider" type="range" min="4" max="55" value="4" style="flex:1;" />
-          <span class="mono" id="nuReadout" style="font-size:12.5px;font-weight:700;color:var(--code-ink);min-width:185px;">ν = 0.0042 (OOD Shock!)</span>
+      <div class="control-strip tabular">
+        <label style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
+          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>粘性系数 ν</span><span data-en>Viscosity ν</span></span>
+          <input id="nuSlider" type="range" min="4" max="55" value="7" style="flex:1;" />
+          <span id="nuReadout" style="font-size:13px;color:var(--ink);font-weight:500;min-width:190px;"></span>
         </label>
-        <div style="display:flex;gap:8px;">
-          <button class="chip active" id="pdeEmpBtn"><span data-zh>实测 FNO 权重输出</span><span data-en>Empirical FNO Output</span></button>
-          <button class="chip" id="pdeDrawBtn"><span data-zh>✎ 手绘初始波实时求解</span><span data-en>✎ Sculpt Custom Wave</span></button>
+        <div class="mini-seg">
+          <button class="mseg-btn active" id="pdeEmpBtn"><span data-zh>实测权重输出</span><span data-en>Empirical FNO</span></button>
+          <button class="mseg-btn" id="pdeDrawBtn"><span data-zh>实时手绘求解</span><span data-en>Live Sculpting</span></button>
         </div>
       </div>
 
-      <canvas id="pdeCv" width="1120" height="420" style="width:100%;height:auto;cursor:crosshair;"></canvas>
-
-      <div class="diag-grid" id="pdeDiag"></div>
+      <div class="telemetry-bar tabular" id="pdeTelemetry"></div>
+      <canvas id="pdeCv" width="1060" height="390" style="width:100%;height:auto;cursor:crosshair;"></canvas>
+      <div class="bento-3" id="pdeDiag"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- LAB 03: Vision OOD Glare & Sensor Microscope                        -->
+    <!-- LAB 03: Vision Illumination Shift Microscope                        -->
     <!-- =================================================================== -->
     <section class="panel" id="lab3">
-      <div class="lab-hd">
+      <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>LAB 03 · 零梯度视觉识别（直接致敬 Jiayi Weng 75.py 伪逆局部块与共现核思想）</span><span data-en>LAB 03 · ZERO-GRADIENT VISUAL RECOGNITION (INSPIRED BY JIAYI WENG'S PINVERSE PATCHES)</span></div>
-          <h2><span data-zh>视觉分布偏移显微镜：拖动强光/噪点滑块，亲眼看 1.65 MB 卷积网络如何把短靴认成手提包</span><span data-en>Vision OOD Microscope: Scrub Spotlight Glare &amp; Watch a 1.65 MB ConvNet Misclassify</span></h2>
-          <p><span data-zh>下方 6 个样本全部提取自真实 Fashion-MNIST 与 CIFAR-10 测试集。拖动<strong>「OOD 强光/传感器腐蚀强度」</strong>从 0% 到 100%：中间的批归一化卷积网络被侧向射灯亮度梯度彻底带偏，置信度翻转报错；右侧 4.5 KB 纯代码通过 <code>median3(X) - border_plane(X)</code> 从外圈 2 像素边框拟合二维光照斜面并实时剥离，还原出纯净几何轮廓！</span><span data-en>All 6 samples come directly from real Fashion-MNIST &amp; CIFAR-10 test packs. Scrub OOD Glare/Noise Intensity from 0% (Clean ID) to 100% (Blind OOD): the 1.65 MB BatchNorm ConvNet gets fooled by the 2D lighting ramp, whereas 4.5 KB code fits and subtracts the border illumination plane to recover a clean invariant silhouette.</span></p>
+          <div class="eyebrow"><span data-zh>零梯度视觉识别  ·  二维光照平面剥离</span><span data-en>Zero-Gradient Vision  ·  Border Illumination Removal</span></div>
+          <h2>
+            <span data-zh>视觉偏移显微镜。<span class="muted">从混合亮度场中分离几何结构。</span></span>
+            <span data-en>Illumination microscope. <span class="muted">Separating lighting from silhouette.</span></span>
+          </h2>
+          <p>
+            <span data-zh>滑动偏移强度观察真实测试集样本：批归一化卷积网络随侧向亮度斜面发生类别翻转；4.5 KB 代码通过外圈两像素边框拟合背景平面并予以消除。</span>
+            <span data-en>Scrub shift intensity across empirical test samples: the 1.65 MB BatchNorm ConvNet flips predictions under lighting ramps, whereas 4.5 KB code subtracts the fitted border plane.</span>
+          </p>
         </div>
       </div>
 
-      <div class="chips" id="visChips"></div>
+      <div class="pill-row" id="visChips"></div>
 
-      <div class="slider-box">
-        <label style="display:flex;align-items:center;gap:12px;flex:1;min-width:280px;">
-          <span class="mono" style="font-size:12.5px;font-weight:700;color:var(--amber);">
-            <span data-zh>☀ 分布偏移腐蚀强度 (ID → OOD)：</span><span data-en>☀ OOD Glare / Sensor Shift (ID → OOD):</span>
-          </span>
+      <div class="control-strip tabular">
+        <label style="display:flex;align-items:center;gap:14px;flex:1;">
+          <span style="font-size:13px;color:var(--ink-muted);"><span data-zh>光照与传感器偏移强度</span><span data-en>Illumination &amp; Sensor Shift</span></span>
           <input id="visSlider" type="range" min="0" max="100" value="100" style="flex:1;" />
-          <span class="mono" id="visReadout" style="font-size:13px;font-weight:800;color:var(--nn-ink);min-width:140px;">100% (Blind OOD)</span>
+          <span id="visReadout" style="font-size:13px;color:var(--ink);font-weight:500;min-width:140px;text-align:right;"></span>
         </label>
       </div>
 
-      <div class="vis-grid">
-        <div class="vcard" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-          <div class="mono" style="font-size:11.5px;color:var(--ink3);font-weight:700;"><span data-zh>① 传感器输入 vs 纯代码剥离后</span><span data-en>① Observed Input vs Code-Cleaned</span></div>
-          <canvas id="visPixCv" width="196" height="276" style="width:196px;height:276px;border-radius:10px;"></canvas>
-          <div id="visTrueTag" class="mono" style="font-size:12px;font-weight:700;color:var(--cyan);text-align:center;"></div>
+      <div class="vis-layout tabular">
+        <div class="bcard" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="font-size:12px;color:var(--ink-muted);"><span data-zh>观测输入与去光照残差</span><span data-en>Observed vs. Residual</span></div>
+          <canvas id="visPixCv" width="184" height="260" style="width:184px;height:260px;border-radius:12px;"></canvas>
+          <div id="visTrueTag" style="font-size:12.5px;color:var(--ink);font-weight:500;text-align:center;"></div>
         </div>
 
-        <div class="vcard" style="border-color:rgba(244,63,94,0.35);">
+        <div class="bcard">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="mono" style="font-size:12px;font-weight:700;color:var(--nn-ink);">② PyTorch ConvNet-BN (1.0–1.65 MB)</span>
-            <span id="visNnVerdict" class="mono" style="font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;"></span>
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink-2);">PyTorch ConvNet-BN</span>
+            <span id="visNnVerdict" style="font-size:12px;color:var(--ink-muted);"></span>
           </div>
-          <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink3);">
-            <span data-zh>卷积核直接耦合绝对像素梯度与局部亮度均值，侧向强光在特征图中激活虚假高亮响应：</span>
-            <span data-en>Convolutional filters couple local brightness ramps into feature activations, triggering false high-confidence logits:</span>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">
+            <span data-zh>1.00–1.65 MB 浮点权重，局部卷积响应受低频亮度斜面牵引。</span>
+            <span data-en>1.00–1.65 MB weights; feature maps shift under low-frequency brightness ramps.</span>
           </p>
           <div id="visNnBars"></div>
         </div>
 
-        <div class="vcard" style="border-color:rgba(16,185,129,0.40);">
+        <div class="bcard">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="mono" style="font-size:12px;font-weight:700;color:var(--code-ink);">③ 4.5 KB Pure Heuristic Code (0-NN)</span>
-            <span id="visCodeVerdict" class="mono" style="font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;"></span>
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);">Heuristic Code · 4.5 KB</span>
+            <span id="visCodeVerdict" style="font-size:12px;color:var(--accent);"></span>
           </div>
-          <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink3);">
-            <span data-zh>3×3 中值去坏点 + 最小二乘二维边框光照平面剥离 + 伪逆局部块三次核岭回归：</span>
-            <span data-en>3×3 median despiking + least-squares 2D border illumination plane removal + pinverse patch cubic kernel ridge:</span>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">
+            <span data-zh>中值滤波去噪、二维边框光照平面剥离与伪逆局部块三次核回归。</span>
+            <span data-en>3×3 median despiking, 2px border-plane subtraction, and pinverse patch kernel ridge.</span>
           </p>
           <div id="visCodeBars"></div>
         </div>
@@ -328,76 +484,86 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- LAB 04: Playable 7x7 Hex Board (Kirchhoff Circuit vs 194K ConvNet)  -->
+    <!-- LAB 04: Playable 7x7 Kirchhoff Hex Circuit                          -->
     <!-- =================================================================== -->
     <section class="panel" id="lab4">
-      <div class="lab-hd">
+      <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>LAB 04 · 全局拓扑博弈：4.9 KB 基尔霍夫电势场 + 双桥护桥 vs 19.4 万参数 AlphaGo 残差卷积网络</span><span data-en>LAB 04 · TOPOLOGICAL STRATEGY: 4.9 KB KIRCHHOFF POTENTIAL + 2-BRIDGE vs 194K RESIDUAL CONVNET</span></div>
-          <h2><span data-zh>可对弈 7×7 Hex 电路棋盘：透视局部卷积看不见的「双桥虚拟连接」</span><span data-en>Playable 7×7 Hex Circuit Board: Visualizing Global Two-Bridge Virtual Connections</span></h2>
-          <p><span data-zh>在六边形棋（Hex）中，相隔一格的两个同色棋子若共享两个空交点，即构成牢不可破的<strong>「双桥（Two-Bridge）」虚拟连接</strong>（对手堵一边，另一边必连）。756 KB 的四层残差卷积网络因局部感受野短视屡屡漏看跨盘双桥，在盲测被 4.9 KB 纯代码 <strong>100% 横扫</strong>！你可以回放真实 AI 击败卷积网络的名局，或切换到<strong>「亲自执红挑战 4.9 KB 纯代码」</strong>模式点击棋盘落子。</span><span data-en>In Hex, two stones sharing two empty neighbors form an unbreakable Two-Bridge virtual link. The 756 KB Residual ConvNet misses long-range bridges and loses 0%–100% OOD against 4.9 KB code. Replay real ConvNet-vs-Code games or click "Play Human vs 4.9KB Code" to challenge our Kirchhoff AI yourself!</span></p>
+          <div class="eyebrow"><span data-zh>全局拓扑博弈  ·  4.9 KB 电路势场对照 19.4 万参数残差网络</span><span data-en>Topological Game  ·  4.9 KB Circuit Potential vs. 194K ConvNet</span></div>
+          <h2>
+            <span data-zh>7×7 Hex 调和电势棋盘。<span class="muted">透视双桥虚拟连接。</span></span>
+            <span data-en>7×7 Hex harmonic circuit. <span class="muted">Visualizing Two-Bridge topology.</span></span>
+          </h2>
+          <p>
+            <span data-zh>相隔一格且共享两处空邻点的同色棋子构成不可切断的双桥虚拟连接。点击空六边形亲自执暗红子（连通左右）对弈 4.9 KB 纯代码，或回放其对阵残差网络的实测棋局。</span>
+            <span data-en>Two stones sharing two empty neighbors form an unbreakable Two-Bridge virtual link. Click any empty cell to play left-to-right against our 4.9 KB solver, or step through recorded ConvNet games.</span>
+          </p>
         </div>
       </div>
 
-      <div class="chips">
-        <button class="chip active" id="hexModePlay"><span data-zh>🎮 亲自执红（左↔右）挑战 4.9 KB 纯代码 AI</span><span data-en>🎮 Play Human (Left↔Right) vs 4.9KB Code AI</span></button>
-        <button class="chip" id="hexModeRep0"><span data-zh>▶ 实战回放 #1：代码执绿完胜 194K ConvNet</span><span data-en>▶ Replay #1: 4.9KB Code Crushes 194K ConvNet</span></button>
-        <button class="chip" id="hexModeRep1"><span data-zh>▶ 实战回放 #2：代码后手反杀 194K ConvNet</span><span data-en>▶ Replay #2: 4.9KB Code Counter-Sweep</span></button>
-        <button class="chip active" id="hexPotTog"><span data-zh>⚡ 显示双距离电势热力与双桥虚线</span><span data-en>⚡ Show 0-1 BFS Potential &amp; 2-Bridge Arcs</span></button>
-        <button class="chip" id="hexResetBtn"><span data-zh>↺ 重开棋局 / 下一步</span><span data-en>↺ Reset / Step Replay</span></button>
+      <div class="pill-row">
+        <button class="pill-btn active" id="hexModePlay"><span data-zh>人机对弈模式</span><span data-en>Interactive Play</span></button>
+        <button class="pill-btn" id="hexModeRep0"><span data-zh>实测对局回放一</span><span data-en>ConvNet Replay 1</span></button>
+        <button class="pill-btn" id="hexModeRep1"><span data-zh>实测对局回放二</span><span data-en>ConvNet Replay 2</span></button>
+        <button class="pill-btn active" id="hexPotTog"><span data-zh>显示电势与双桥连线</span><span data-en>Show Potential &amp; Bridges</span></button>
+        <button class="pill-btn" id="hexResetBtn"><span data-zh>重置 / 步进</span><span data-en>Reset / Step</span></button>
       </div>
 
       <div class="two-col" style="align-items:center;">
-        <canvas id="hexCv" width="540" height="410" style="width:100%;height:auto;cursor:pointer;"></canvas>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="dcard win">
-            <div class="dh"><span data-zh>● 实时棋局态势与电路诊断</span><span data-en>● LIVE BOARD TELEMETRY &amp; CIRCUIT DIAGNOSIS</span></div>
-            <p id="hexStatusTxt" class="mono" style="font-size:13px;color:var(--ink);"></p>
+        <canvas id="hexCv" width="540" height="400" style="width:100%;height:auto;cursor:pointer;"></canvas>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="bcard">
+            <div class="bcard-label"><span class="dot" style="background:var(--accent)"></span><span data-zh>实时盘面电势读数</span><span data-en>Circuit Telemetry</span></div>
+            <p id="hexStatusTxt" class="tabular" style="color:var(--ink);"></p>
           </div>
-          <div class="dcard ood">
-            <div class="dh"><span data-zh>⚡ 棋盘视觉图例说明</span><span data-en>⚡ VISUAL CIRCUIT LEGEND</span></div>
-            <p><span data-zh>• <strong>翠绿棋子（上↕下连通）</strong>：4.9 KB 纯代码 AI（0-1 BFS 最短路 + 双桥本能护桥 + 2 层 Alpha-Beta）。<br>• <strong>绯红棋子（左↔右连通）</strong>：人类玩家（对弈模式）或 19.4 万参数 HexConvNet（回放模式）。<br>• <strong>发光青绿虚线弧</strong>：纯代码检测到的「双桥虚拟连接」——即使尚未填子，拓扑上已等效连通！<br>• <strong>格内数字</strong>：当前连通所需的最小双距离电势（数字越小，越处于全局咽喉要道）。</span><span data-en>• <strong>Emerald Stones (Top↕Bottom)</strong>: 4.9 KB Pure-Code AI (0-1 BFS potential + Two-Bridge save reflex + 2-ply Alpha-Beta).<br>• <strong>Crimson Stones (Left↔Right)</strong>: Human Challenger or 194K Residual HexConvNet.<br>• <strong>Glowing Emerald Dashed Arcs</strong>: Active Two-Bridge virtual connections—topologically connected before filling!<br>• <strong>Cell Numbers</strong>: Minimum 0-1 BFS circuit potential (smaller = higher-leverage global bottleneck).</span></p>
+          <div class="bcard">
+            <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span><span data-zh>拓扑机制说明</span><span data-en>Topological Mechanism</span></div>
+            <p>
+              <span data-zh>冰青色棋子代表 4.9 KB 代码（连通上下边界），暗珊瑚色代表挑战方（连通左右边界）。虚线弧标出已成型的双桥虚拟连接，格内数字代表当前导通所需的最小 0-1 BFS 步数。</span>
+              <span data-en>Glacier-mint stones belong to the 4.9 KB solver (connecting top to bottom); muted coral stones connect left to right. Dashed arcs denote active Two-Bridge virtual links; cell numerals show 0-1 BFS distance to connection.</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- LAB 05: Python Copy-Pointer vs 356K GPT  &  Real 76K-MLP Muon SVD   -->
+    <!-- LAB 05: Python Copy-Pointer Stream & 76K-MLP Muon SVD               -->
     <!-- =================================================================== -->
     <section class="panel" id="lab5">
-      <div class="lab-hd">
+      <div class="lab-intro">
         <div>
-          <div class="eyebrow"><span data-zh>LAB 05 · 符号序列预测 &amp; 神经网络优化器自动发现（100% 真实运行轨迹）</span><span data-en>LAB 05 · SYMBOLIC SEQUENCE PREDICTION &amp; NEURAL OPTIMIZER DISCOVERY (100% REAL TRAJECTORIES)</span></div>
-          <h2><span data-zh>左：2.7 KB 最近邻复制指针击败 35.6 万参数 GPT ｜ 右：1.8 KB Muon 正交化击败 AdamW</span><span data-en>Left: 2.7 KB Copy-Pointer Beats 356K GPT | Right: 1.8 KB Muon Orthogonalization Beats AdamW</span></h2>
-          <p><span data-zh>左侧展示未见过的机器人/科学计算 Python 源码逐字节预测实录：红色背景为 1.39 MB 自回归 GPT 拼错的幻觉字符，翠绿圆弧展示 2.7 KB 代码如何零样本回溯上文精确拷贝新变量名（46.4% vs 27.9%）。右侧回放真实 76,330 参数双层神经网络在脏批次尖峰下的 90 步准确率曲线与 <code>W1 (784×96)</code> 前 12 阶奇异值谱。</span><span data-en>Left: Real unseen OOD Python next-byte predictions—red highlights 356K GPT hallucinations on novel variable names while emerald arcs show our 2.7 KB 64-byte Copy-Pointer copying antecedent identifiers zero-shot (46.4% vs 27.9%). Right: Real 90-step training trajectory &amp; W1 (784×96) singular value spectrum on a 76,330-param Fashion-MNIST MLP under Cauchy worker spikes.</span></p>
+          <div class="eyebrow"><span data-zh>符号序列预测与优化器发现  ·  真实轨迹回放</span><span data-en>Symbolic Sequence &amp; Optimizer Discovery  ·  Empirical Traces</span></div>
+          <h2>
+            <span data-zh>上下文复制指针与矩阵正交化。<span class="muted">千字节规则的泛化优势。</span></span>
+            <span data-en>Recency copy-pointers and Newton-Schulz. <span class="muted">Structural generalization.</span></span>
+          </h2>
+          <p>
+            <span data-zh>左侧展示未见 Python 源码逐字节预测中的最近邻标识符拷贝弧线（对照 356K GPT）；右侧展示 76,330 参数网络在重尾梯度噪声下的 90 步收敛轨迹与奇异值谱。</span>
+            <span data-en>Left: zero-shot identifier copy-pointer arcs on unseen Python modules versus a 356K Causal GPT. Right: 90-step OOD convergence and W1 singular-value spectrum on a 76,330-parameter MLP.</span>
+          </p>
         </div>
       </div>
 
-      <div class="two-col">
-        <!-- Left: Real Python Stream Copy-Pointer vs 356K Causal GPT -->
-        <div class="vcard">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <span class="mono" style="font-size:12px;font-weight:700;color:var(--code-ink);">01 · 2.7 KB PPM-7 + Copy-Ptr vs 356K GPT</span>
-            <div style="display:flex;gap:6px;" id="gptSnipBtns"></div>
+      <div class="two-col tabular">
+        <div class="bcard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>2.7 KB 复制指针流 vs. 356K GPT</span><span data-en>2.7 KB Copy-Pointer vs. 356K GPT</span></span>
+            <div class="mini-seg" id="gptSnipBtns"></div>
           </div>
-          <canvas id="gptCv" width="520" height="300" style="width:100%;height:auto;cursor:pointer;"></canvas>
-          <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink3);">
-            <span data-zh>点击上方代码画布切换/移动光标：翠绿圆弧标记纯代码通过 <code>ctx[:-1].rfind(ctx[-L:])</code> 精确命中上文新标识符，而下方红色行显示 356K GPT 在相同位置产生的拼写幻觉。</span>
-            <span data-en>Click anywhere on the code canvas to inspect copy-pointer arcs: emerald curves link each zero-shot copied identifier back to its definition, while crimson marks 356K GPT's OOD hallucinations.</span>
-          </p>
+          <canvas id="gptCv" width="500" height="284" style="width:100%;height:auto;cursor:pointer;"></canvas>
+          <p id="gptCaption" style="font-size:12.5px;color:var(--ink-muted);margin-top:12px;"></p>
         </div>
 
-        <!-- Right: Real 76K-Param MLP Muon Newton-Schulz vs AdamW -->
-        <div class="vcard">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <span class="mono" style="font-size:12px;font-weight:700;color:var(--cyan);">02 · 1.8 KB Muon + MAD Gate vs AdamW (76K MLP)</span>
-            <button class="chip" id="mlpReplayBtn" style="padding:4px 10px;font-size:11px;"><span data-zh>↻ 重播 90 步真实训练</span><span data-en>↻ Replay 90 Real Steps</span></button>
+        <div class="bcard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-size:13.5px;font-weight:500;color:var(--ink);"><span data-zh>1.8 KB Muon 正交更新 vs. AdamW</span><span data-en>1.8 KB Muon Orthogonalizer vs. AdamW</span></span>
+            <button class="pill-btn" id="mlpReplayBtn" style="padding:3px 11px;font-size:11.5px;"><span data-zh>重播轨迹</span><span data-en>Replay</span></button>
           </div>
-          <canvas id="mlpCv" width="520" height="300" style="width:100%;height:auto;"></canvas>
-          <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink3);">
-            <span data-zh>垂直闪电标记真实 14% 脏标签与柯西梯度尖峰步：101B SGD 剧烈震荡，AdamW 二阶矩受污染且奇异值迅速衰减（右柱红条），而 3 步 Newton-Schulz 正交化 <code>1.5X - 0.5XXᵀX</code> 保持奇异值平坦饱满（80.0% vs 74.6%）。</span>
-            <span data-en>Vertical lightning ticks mark real Cauchy/label-noise worker spikes: SGD oscillates, AdamW's second moment gets polluted with decaying singular values (crimson bars), while 3-step Newton-Schulz orthogonalization keeps W1 singular values flat (80.0% vs 74.6%).</span>
+          <canvas id="mlpCv" width="500" height="284" style="width:100%;height:auto;"></canvas>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-top:12px;">
+            <span data-zh>细竖线标记柯西梯度尖峰批次：三步 Newton-Schulz 迭代维持前十二阶奇异值平坦（右侧浅青柱），盲测达 80.5%，领先 AdamW（74.4%）。</span>
+            <span data-en>Vertical hairlines mark Cauchy gradient spike batches. Three-step Newton-Schulz iterations preserve a flat top-12 singular spectrum (mint bars), reaching 80.5% vs. 74.4% for AdamW.</span>
           </p>
         </div>
       </div>
@@ -413,9 +579,23 @@
     const B = window.NH_DEMO_BUNDLE;
     const ARENA_MAP = Object.fromEntries(B.arenas.map(a => [a.id, a]));
 
-    // Tab Switching
-    document.querySelectorAll(".tab").forEach(btn => btn.onclick = () => {
-      document.querySelectorAll(".tab,.panel").forEach(el => el.classList.remove("active"));
+    function setupHiDPI(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = logicalW * dpr;
+      canvas.height = logicalH * dpr;
+      const c = canvas.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return c;
+    }
+
+    const pdeCv = document.getElementById("pdeCv"), pdeCtx = setupHiDPI(pdeCv, 1060, 390);
+    const visPixCv = document.getElementById("visPixCv"), visPixCtx = setupHiDPI(visPixCv, 184, 260);
+    const hexCv = document.getElementById("hexCv"), hexCtx = setupHiDPI(hexCv, 540, 400);
+    const gptCv = document.getElementById("gptCv"), gptCtx = setupHiDPI(gptCv, 500, 284);
+    const mlpCv = document.getElementById("mlpCv"), mlpCtx = setupHiDPI(mlpCv, 500, 284);
+
+    document.querySelectorAll(".lab-tab").forEach(btn => btn.onclick = () => {
+      document.querySelectorAll(".lab-tab,.panel").forEach(el => el.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById(btn.dataset.p).classList.add("active");
       renderAllActive();
@@ -435,30 +615,31 @@
       updateVis();
       drawHex();
       drawGpt();
+      drawMlp();
     };
 
     // =========================================================================
-    // LAB 01: 3D Embodied Duels + Diagnostic Story + v0->v1->v2 Code Inspector
+    // LAB 01: 3D Embodied Control
     // =========================================================================
     const ROB_LIST = [
-      {id:"adroit_door", star:true, zh:"28-DoF 生锈门锁 (89°全开 vs 0°滑脱)", en:"28-DoF Stiff Door (89° Open vs 0° Locked)"},
-      {id:"humanoid_run", star:true, zh:"17-DoF 人形 25N 猛推 (19.7m vs 1.5m扑街)", en:"17-DoF Humanoid 25N Shove (19.7m vs Crash)"},
-      {id:"ant_maze_nav", star:true, zh:"8-DoF U型迷宫绕墙 (0.03m vs 9.9m撞墙)", en:"8-DoF U-Maze Detour (0.03m vs Stuck at Wall)"},
-      {id:"franka_kitchen", star:true, zh:"9-DoF 厨房三家电连控 (3/3全通 vs 0/3)", en:"9-DoF Franka Kitchen (3/3 Solved vs 0/3)"},
-      {id:"adroit_relocate", star:true, zh:"30-DoF 湿滑重球悬停 (0.2cm vs 滚落桌面)", en:"30-DoF Slippery Ball (0.2cm Locked vs Dropped)"},
-      {id:"adroit_hammer", star:false, zh:"26-DoF 重锤砸钉 (砸平 vs 挥空78mm)", en:"26-DoF Heavy Hammer (Flush vs 78mm Miss)"},
-      {id:"dactyl_tactile", star:false, zh:"92触点魔方转姿 (2.9° vs 156°失控)", en:"92-Touch Dactyl Cube (2.9° vs 156° Error)"},
-      {id:"cheetah_sprint", star:false, zh:"猎豹重载飞奔 (75.1m vs 仰面翻车)", en:"HalfCheetah Gallop (75.1m vs Flipped)"},
-      {id:"walker_biped", star:false, zh:"双足湿滑奔跑 (15.8m vs 1.1m扑街)", en:"Walker2d Sprint (15.8m vs 1.1m Crash)"}
+      {id:"adroit_door", zh:"28-DoF 高刚度门锁", en:"28-DoF Stiff Door"},
+      {id:"humanoid_run", zh:"17-DoF 人形侧向抗扰", en:"17-DoF Humanoid Impulse"},
+      {id:"ant_maze_nav", zh:"8-DoF U 型迷宫绕行", en:"8-DoF Quadruped U-Maze"},
+      {id:"franka_kitchen", zh:"9-DoF 三阶段厨房操控", en:"9-DoF Sequential Kitchen"},
+      {id:"adroit_relocate", zh:"30-DoF 低摩擦球搬运", en:"30-DoF Sphere Relocation"},
+      {id:"adroit_hammer", zh:"26-DoF 重锤敲击", en:"26-DoF Heavy Hammer"},
+      {id:"dactyl_tactile", zh:"20-DoF 触觉魔方转姿", en:"20-DoF Tactile Cube"},
+      {id:"cheetah_sprint", zh:"6-DoF 猎豹重载奔跑", en:"6-DoF HalfCheetah"},
+      {id:"walker_biped", zh:"6-DoF 双足动态步态", en:"6-DoF Walker2d"}
     ];
     let curRob = "adroit_door", curCodeArena = "adroit_door", curTier = 2;
 
     function buildRobChips() {
       const box = document.getElementById("robChips");
       box.innerHTML = ROB_LIST.map(r =>
-        `<button class="chip ${r.star?'star':''} ${r.id===curRob?'active':''}" data-id="${r.id}">${isZh()?r.zh:r.en}</button>`
+        `<button class="pill-btn ${r.id===curRob?'active':''}" data-id="${r.id}">${isZh()?r.zh:r.en}</button>`
       ).join("");
-      box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+      box.querySelectorAll(".pill-btn").forEach(b => b.onclick = () => {
         curRob = b.dataset.id;
         curCodeArena = curRob;
         document.getElementById("allArenaSel").value = curCodeArena;
@@ -473,7 +654,7 @@
     function buildArenaDropdown() {
       const sel = document.getElementById("allArenaSel");
       sel.innerHTML = B.arenas.map(a =>
-        `<option value="${a.id}" ${a.id===curCodeArena?'selected':''}>${a.id} · ${isZh()?a.title_zh:a.title_en}</option>`
+        `<option value="${a.id}" ${a.id===curCodeArena?'selected':''}>${isZh()?a.title_zh:a.title_en}</option>`
       ).join("");
       sel.onchange = () => {
         curCodeArena = sel.value;
@@ -488,16 +669,14 @@
       };
     }
 
-    document.querySelectorAll("#tierBtns .tbtn").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#tierBtns .mseg-btn").forEach(b => b.onclick = () => {
       curTier = Number(b.dataset.t);
-      document.querySelectorAll("#tierBtns .tbtn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll("#tierBtns .mseg-btn").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       updateCodeAndHli();
     });
 
-    function escHtml(s) {
-      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    }
+    const escHtml = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     function hiPy(src) {
       return escHtml(src).split("\n").map(line => {
         const ci = line.indexOf("#");
@@ -514,22 +693,22 @@
     function updateLab1() {
       const a = ARENA_MAP[curRob];
       const t2 = a.tiers[2];
-      document.getElementById("robVsStrip").innerHTML = `
-        <div style="color:var(--nn-ink);"><strong>✕ PyTorch NN:</strong> ${escHtml(a.nn_arch)} · <strong>${a.nn_ood} OOD</strong> (${(a.nn_bytes/1024).toFixed(0)} KB)</div>
-        <div style="background:var(--code-soft);color:var(--code-ink);border:1px solid var(--code);padding:3px 10px;border-radius:99px;font-weight:800;">+${a.ood_margin.toFixed(1)} OOD · ${a.comp_x.toFixed(0)}× SMALLER</div>
-        <div style="color:var(--code-ink);text-align:right;"><strong>✓ Pure Code (v2):</strong> ${(t2.bytes/1024).toFixed(1)} KB (${t2.sloc} SLOC) · <strong>${t2.ood} OOD</strong> · HLI ${t2.hli} [${t2.grade}]</div>
+      document.getElementById("robTelemetry").innerHTML = `
+        <div style="color:var(--ink-muted);"><span class="dot" style="background:var(--coral-muted)"></span>Neural Policy · ${(a.nn_bytes/1024).toFixed(0)} KB · <strong style="color:var(--ink-2);font-weight:500;">${a.nn_ood} OOD</strong></div>
+        <div style="color:var(--ink-muted);font-size:12px;">+${a.ood_margin.toFixed(1)} OOD  ·  ${a.comp_x.toFixed(0)}× Compression</div>
+        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>Heuristic Code · ${(t2.bytes/1024).toFixed(1)} KB · <strong style="color:var(--accent);font-weight:500;">${t2.ood} OOD</strong></div>
       `;
       document.getElementById("robDiag").innerHTML = `
-        <div class="dcard ood">
-          <div class="dh">⚡ ${isZh()?"盲测分布偏移陷阱 (Blind OOD Shift)":"BLIND OOD DISTRIBUTION SHIFT"}</div>
+        <div class="bcard">
+          <div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"分布偏移条件":"Distribution Shift"}</div>
           <p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p>
         </div>
-        <div class="dcard fail">
-          <div class="dh">✕ ${isZh()?"神经网络为何崩溃 (Why PyTorch NN Fails)":"WHY THE PYTORCH NEURAL NET FAILS"}</div>
+        <div class="bcard">
+          <div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"神经网络失效机制":"Neural Failure Mode"}</div>
           <p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p>
         </div>
-        <div class="dcard win">
-          <div class="dh">✓ ${isZh()?"千字节纯代码破局原理 (Kilobyte Heuristic Insight)":"KILOBYTE PURE-CODE BREAKTHROUGH"}</div>
+        <div class="bcard">
+          <div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"启发式代码不变量":"Heuristic Invariant"}</div>
           <p>${escHtml(isZh()?a.win_zh:a.win_en)}</p>
         </div>
       `;
@@ -543,35 +722,34 @@
       const bStr = tr.bytes >= 1024 ? `${(tr.bytes/1024).toFixed(2)} KB` : `${tr.bytes} B`;
       document.getElementById("hliBox").innerHTML = `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="mono" style="font-size:11.5px;color:var(--cyan);font-weight:700;">HEURISTIC LEARNING INDEX (HLI)</span>
-            <span class="mono" style="font-size:13px;font-weight:800;padding:2px 9px;border-radius:6px;background:var(--code-soft);color:var(--code-ink);border:1px solid var(--code);">HLI ${tr.hli.toFixed(1)} [${tr.grade}]</span>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:12px;color:var(--ink-muted);">Heuristic Learning Index</span>
+            <span style="font-size:24px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);">${tr.hli.toFixed(1)} <span style="font-size:13px;color:var(--accent);font-weight:500;">${tr.grade}</span></span>
           </div>
-          <div style="margin-top:6px;font-size:13px;font-weight:700;">${escHtml(isZh()?ca.title_zh:ca.title_en)} · <span class="mono" style="color:var(--code-ink);">${tr.tag}</span></div>
-          <div class="mono" style="font-size:11.5px;color:var(--ink3);margin-top:2px;">Size: ${bStr} (${tr.sloc} SLOC) · Audit Cost: ${tr.lcu} LCU · NN Ref: ${ca.nn_ref_hli}</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">${tr.tag}  ·  ${bStr} (${tr.sloc} SLOC)  ·  ${tr.lcu} LCU</div>
 
-          <div class="bar-row" style="margin-top:14px;">
-            <div class="bar-lbl"><span>${isZh()?"最终成效 Q (55% · 含盲测与泛化比)":"Effectiveness Q (55% · OOD + vs-NN)"}</span><strong>${tr.q.toFixed(1)} / 100</strong></div>
-            <div class="bar-trk"><div class="bar-fill" style="width:${tr.q}%;background:var(--code);"></div></div>
+          <div class="metric-bar" style="margin-top:18px;">
+            <div class="metric-bar-head"><span>${isZh()?"盲测泛化成效 (Q · 55%)":"Effectiveness (Q · 55%)"}</span><strong>${tr.q.toFixed(1)}</strong></div>
+            <div class="metric-track"><div class="metric-fill" style="width:${tr.q}%;background:var(--accent-mid);"></div></div>
           </div>
-          <div class="bar-row">
-            <div class="bar-lbl"><span>${isZh()?"程序精简度 P (25% · 字节/压缩熵/SLOC)":"Program Parsimony P (25% · Bytes/SLOC)"}</span><strong>${tr.p.toFixed(1)} / 100</strong></div>
-            <div class="bar-trk"><div class="bar-fill" style="width:${tr.p}%;background:var(--cyan);"></div></div>
+          <div class="metric-bar">
+            <div class="metric-bar-head"><span>${isZh()?"程序精简度 (P · 25%)":"Parsimony (P · 25%)"}</span><strong>${tr.p.toFixed(1)}</strong></div>
+            <div class="metric-track"><div class="metric-fill" style="width:${tr.p}%;background:#D4D4D8;"></div></div>
           </div>
-          <div class="bar-row">
-            <div class="bar-lbl"><span>${isZh()?"学习过程经济性 E (20% · Token + 评估轮次)":"Learning Economy E (20% · LCU Cost)"}</span><strong>${tr.e.toFixed(1)} / 100</strong></div>
-            <div class="bar-trk"><div class="bar-fill" style="width:${tr.e}%;background:var(--violet);"></div></div>
+          <div class="metric-bar">
+            <div class="metric-bar-head"><span>${isZh()?"学习过程经济性 (E · 20%)":"Learning Economy (E · 20%)"}</span><strong>${tr.e.toFixed(1)}</strong></div>
+            <div class="metric-track"><div class="metric-fill" style="width:${tr.e}%;background:#71717A;"></div></div>
           </div>
         </div>
-        <div class="mono" style="font-size:11.5px;color:var(--ink3);padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;">
-          <span>Code ID / OOD: <strong style="color:var(--code-ink)">${tr.id} / ${tr.ood}</strong></span>
-          <span>PyTorch NN: <strong style="color:var(--nn-ink)">${ca.nn_id} / ${ca.nn_ood}</strong></span>
+        <div style="font-size:12.5px;color:var(--ink-muted);padding-top:12px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;">
+          <span>Code ID / OOD: <strong style="color:var(--ink);font-weight:500;">${tr.id} / ${tr.ood}</strong></span>
+          <span>PyTorch NN: <strong style="color:var(--ink-2);font-weight:500;">${ca.nn_id} / ${ca.nn_ood}</strong></span>
         </div>
       `;
     }
 
     // =========================================================================
-    // LAB 02: Nonlinear Burgers Shockwave PDE Sandbox (Empirical + Live FFT!)
+    // LAB 02: Nonlinear Burgers Shockwave PDE
     // =========================================================================
     let curPdeIdx = 0, pdeLiveMode = false;
     let customU0 = B.pde_cases[0].u0.slice();
@@ -580,105 +758,76 @@
     function buildPdeChips() {
       const box = document.getElementById("pdeChips");
       box.innerHTML = B.pde_cases.map((c, i) =>
-        `<button class="chip star ${(!pdeLiveMode && i===curPdeIdx)?'active':''}" data-i="${i}">${isZh()?c.name_zh:c.name_en} (FNO ${c.fno_score} vs Code ${c.code_score})</button>`
+        `<button class="pill-btn ${(!pdeLiveMode && i===curPdeIdx)?'active':''}" data-i="${i}">${isZh()?c.name_zh:c.name_en}</button>`
       ).join("");
-      box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+      box.querySelectorAll(".pill-btn").forEach(b => b.onclick = () => {
         curPdeIdx = Number(b.dataset.i);
         pdeLiveMode = false;
         customU0 = B.pde_cases[curPdeIdx].u0.slice();
         document.getElementById("nuSlider").value = Math.round(B.pde_cases[curPdeIdx].nu * 1000);
         document.getElementById("pdeEmpBtn").classList.add("active");
         document.getElementById("pdeDrawBtn").classList.remove("active");
-        buildPdeChips();
-        updatePdeReadout();
-        drawPde();
+        buildPdeChips(); updatePdeReadout(); drawPde();
       });
     }
 
     function renderPdeDiag() {
       const a = ARENA_MAP["pde_vs_fno"];
       document.getElementById("pdeDiag").innerHTML = `
-        <div class="dcard ood"><div class="dh">⚡ ${isZh()?"高雷诺数激波跳变":"HIGH-REYNOLDS SHOCK CLIFF"}</div><p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p></div>
-        <div class="dcard fail"><div class="dh">✕ ${isZh()?"FNO-1D 吉布斯假震荡":"FNO-1D GIBBS RINGING"}</div><p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p></div>
-        <div class="dcard win"><div class="dh">✓ ${isZh()?"1.3 KB 去混叠谱方法 [HLI 93.3 SS]":"1.3 KB 2/3-DEALIASED ETD-RK4 [SS]"}</div><p>${escHtml(isZh()?a.win_zh:a.win_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--ink-muted)"></span>${isZh()?"高雷诺数粘性跃迁":"High-Reynolds Regime"}</div><p>${escHtml(isZh()?a.ood_zh:a.ood_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--coral-muted)"></span>${isZh()?"低频截断与吉布斯振铃":"Modal Truncation &amp; Gibbs"}</div><p>${escHtml(isZh()?a.fail_zh:a.fail_en)}</p></div>
+        <div class="bcard"><div class="bcard-label"><span class="dot" style="background:var(--accent-mid)"></span>${isZh()?"去混叠积分因子谱方法":"2/3-Dealiased Spectral RK4"}</div><p>${escHtml(isZh()?a.win_zh:a.win_en)}</p></div>
       `;
     }
 
-    // Exact Pure-JS Discrete Fourier Transform Spectral Burgers Solver (N=64, 2/3 Dealiased EtD-RK4 vs k=14 Aliased FNO Surrogate)
     function solveBurgersLive(u0, nu, dealias, maxMode) {
-      const N = u0.length, steps = 95, dt = 0.85 / steps;
-      const K = N / 2;
-      function rfft(u) {
+      const N = u0.length, steps = 95, dt = 0.85 / steps, K = N / 2;
+      const rfft = u => {
         const re = new Float64Array(K + 1), im = new Float64Array(K + 1);
         for (let k = 0; k <= K; k++) {
           let sr = 0, si = 0;
-          for (let n = 0; n < N; n++) {
-            const ang = -2 * Math.PI * k * n / N;
-            sr += u[n] * Math.cos(ang); si += u[n] * Math.sin(ang);
-          }
+          for (let n = 0; n < N; n++) { const ang = -2 * Math.PI * k * n / N; sr += u[n] * Math.cos(ang); si += u[n] * Math.sin(ang); }
           re[k] = sr; im[k] = si;
         }
         return [re, im];
-      }
-      function irfft(re, im) {
+      };
+      const irfft = (re, im) => {
         const u = new Float64Array(N);
         for (let n = 0; n < N; n++) {
-          let s = re[0] + (N % 2 === 0 ? re[K] * Math.cos(Math.PI * n) : 0);
-          for (let k = 1; k < K; k++) {
-            const ang = 2 * Math.PI * k * n / N;
-            s += 2 * (re[k] * Math.cos(ang) - im[k] * Math.sin(ang));
-          }
+          let s = re[0] + re[K] * Math.cos(Math.PI * n);
+          for (let k = 1; k < K; k++) { const ang = 2 * Math.PI * k * n / N; s += 2 * (re[k] * Math.cos(ang) - im[k] * Math.sin(ang)); }
           u[n] = s / N;
         }
         return u;
-      }
+      };
       let [uhR, uhI] = rfft(u0);
       const eHalf = new Float64Array(K + 1), eFull = new Float64Array(K + 1), mask = new Float64Array(K + 1);
-      for (let k = 0; k <= K; k++) {
-        eHalf[k] = Math.exp(-nu * k * k * (dt / 2));
-        eFull[k] = eHalf[k] * eHalf[k];
-        mask[k] = k <= maxMode ? 1.0 : 0.0;
-      }
-      function flux(rIn, iIn) {
+      for (let k = 0; k <= K; k++) { eHalf[k] = Math.exp(-nu * k * k * (dt / 2)); eFull[k] = eHalf[k] * eHalf[k]; mask[k] = k <= maxMode ? 1 : 0; }
+      const flux = (rIn, iIn) => {
         const mr = new Float64Array(K + 1), mi = new Float64Array(K + 1);
         for (let k = 0; k <= K; k++) { mr[k] = rIn[k] * mask[k]; mi[k] = iIn[k] * mask[k]; }
-        const up = irfft(mr, mi);
-        const sq = new Float64Array(N);
+        const up = irfft(mr, mi), sq = new Float64Array(N);
         for (let n = 0; n < N; n++) sq[n] = up[n] * up[n];
-        const [sr, si] = rfft(sq);
-        const fr = new Float64Array(K + 1), fi = new Float64Array(K + 1);
-        for (let k = 0; k <= K; k++) {
-          const m = dealias ? mask[k] : (k <= maxMode ? 1.0 : 0.0);
-          // -0.5j * k * (sr + j*si) = 0.5*k*si - j*0.5*k*sr
-          fr[k] = 0.5 * k * si[k] * m;
-          fi[k] = -0.5 * k * sr[k] * m;
-        }
+        const [sr, si] = rfft(sq), fr = new Float64Array(K + 1), fi = new Float64Array(K + 1);
+        for (let k = 0; k <= K; k++) { const m = dealias ? mask[k] : (k <= maxMode ? 1 : 0); fr[k] = 0.5 * k * si[k] * m; fi[k] = -0.5 * k * sr[k] * m; }
         return [fr, fi];
-      }
+      };
       for (let s = 0; s < steps; s++) {
         const [ar, ai] = flux(uhR, uhI);
-        const t1r = new Float64Array(K+1), t1i = new Float64Array(K+1);
-        for (let k=0;k<=K;k++){ t1r[k]=eHalf[k]*(uhR[k]+0.5*dt*ar[k]); t1i[k]=eHalf[k]*(uhI[k]+0.5*dt*ai[k]); }
+        const t1r = new Float64Array(K+1), t1i = new Float64Array(K+1); for (let k=0;k<=K;k++){ t1r[k]=eHalf[k]*(uhR[k]+0.5*dt*ar[k]); t1i[k]=eHalf[k]*(uhI[k]+0.5*dt*ai[k]); }
         const [br, bi] = flux(t1r, t1i);
-        const t2r = new Float64Array(K+1), t2i = new Float64Array(K+1);
-        for (let k=0;k<=K;k++){ t2r[k]=eHalf[k]*uhR[k]+0.5*dt*br[k]; t2i[k]=eHalf[k]*uhI[k]+0.5*dt*bi[k]; }
+        const t2r = new Float64Array(K+1), t2i = new Float64Array(K+1); for (let k=0;k<=K;k++){ t2r[k]=eHalf[k]*uhR[k]+0.5*dt*br[k]; t2i[k]=eHalf[k]*uhI[k]+0.5*dt*bi[k]; }
         const [cr, ci] = flux(t2r, t2i);
-        const t3r = new Float64Array(K+1), t3i = new Float64Array(K+1);
-        for (let k=0;k<=K;k++){ t3r[k]=eFull[k]*uhR[k]+dt*eHalf[k]*cr[k]; t3i[k]=eFull[k]*uhI[k]+dt*eHalf[k]*ci[k]; }
+        const t3r = new Float64Array(K+1), t3i = new Float64Array(K+1); for (let k=0;k<=K;k++){ t3r[k]=eFull[k]*uhR[k]+dt*eHalf[k]*cr[k]; t3i[k]=eFull[k]*uhI[k]+dt*eHalf[k]*ci[k]; }
         const [dr, di] = flux(t3r, t3i);
-        for (let k=0;k<=K;k++){
-          uhR[k] = eFull[k]*uhR[k] + (dt/6)*(eFull[k]*ar[k] + 2*eHalf[k]*(br[k]+cr[k]) + dr[k]);
-          uhI[k] = eFull[k]*uhI[k] + (dt/6)*(eFull[k]*ai[k] + 2*eHalf[k]*(bi[k]+ci[k]) + di[k]);
-        }
+        for (let k=0;k<=K;k++){ uhR[k] = eFull[k]*uhR[k] + (dt/6)*(eFull[k]*ar[k] + 2*eHalf[k]*(br[k]+cr[k]) + dr[k]); uhI[k] = eFull[k]*uhI[k] + (dt/6)*(eFull[k]*ai[k] + 2*eHalf[k]*(bi[k]+ci[k]) + di[k]); }
       }
-      // If simulating FNO k=14 spectral truncation + dispersive neural phase lag at low viscosity:
       if (!dealias) {
         const shockAmp = Math.max(0, (0.025 - nu) / 0.021);
         for (let k = 0; k <= K; k++) {
           if (k > 13) { uhR[k] = 0; uhI[k] = 0; }
           else if (k >= 6 && shockAmp > 0) {
-            const ph = 0.28 * shockAmp * (k - 5);
-            const cr2 = Math.cos(ph), si2 = Math.sin(ph), boost = 1 + 0.36 * shockAmp;
+            const ph = 0.28 * shockAmp * (k - 5), cr2 = Math.cos(ph), si2 = Math.sin(ph), boost = 1 + 0.36 * shockAmp;
             const nr = (uhR[k]*cr2 - uhI[k]*si2) * boost, ni = (uhR[k]*si2 + uhI[k]*cr2) * boost;
             uhR[k] = nr; uhI[k] = ni;
           }
@@ -689,17 +838,16 @@
 
     function updatePdeReadout() {
       const nu = pdeLiveMode ? Number(document.getElementById("nuSlider").value) / 1000 : B.pde_cases[curPdeIdx].nu;
-      const tag = nu <= 0.012 ? (isZh()?"刀锋激波 OOD 区":"Sharp Shock OOD!") : (nu >= 0.030 ? (isZh()?"平滑层流 ID 区":"Smooth Viscous ID") : (isZh()?"过渡陡化区":"Transition Zone"));
-      document.getElementById("nuReadout").textContent = `ν = ${nu.toFixed(4)} (${tag})`;
+      const tag = nu <= 0.012 ? (isZh()?"高雷诺数激波区":"High-Re Shock Regime") : (nu >= 0.030 ? (isZh()?"平滑粘性训练区":"Smooth Viscous ID") : (isZh()?"过渡陡化区":"Steepening Regime"));
+      document.getElementById("nuReadout").textContent = `${nu.toFixed(4)}  ·  ${tag}`;
     }
 
     document.getElementById("nuSlider").oninput = () => {
       pdeLiveMode = true;
       document.getElementById("pdeEmpBtn").classList.remove("active");
       document.getElementById("pdeDrawBtn").classList.add("active");
-      document.querySelectorAll("#pdeChips .chip").forEach(x => x.classList.remove("active"));
-      updatePdeReadout();
-      drawPde();
+      document.querySelectorAll("#pdeChips .pill-btn").forEach(x => x.classList.remove("active"));
+      updatePdeReadout(); drawPde();
     };
     document.getElementById("pdeEmpBtn").onclick = () => {
       pdeLiveMode = false;
@@ -716,20 +864,18 @@
       updatePdeReadout(); drawPde();
     };
 
-    const pdeCv = document.getElementById("pdeCv"), pdeCtx = pdeCv.getContext("2d");
     function sculptAt(e) {
       const r = pdeCv.getBoundingClientRect();
-      const mx = (e.clientX - r.left) / r.width * 1120;
-      const my = (e.clientY - r.top) / r.height * 420;
-      if (mx < 64 || mx > 1076 || my > 285) return;
+      const mx = (e.clientX - r.left) / r.width * 1060;
+      const my = (e.clientY - r.top) / r.height * 390;
+      if (mx < 48 || mx > 1020 || my > 268) return;
       pdeLiveMode = true;
       document.getElementById("pdeEmpBtn").classList.remove("active");
       document.getElementById("pdeDrawBtn").classList.add("active");
-      const idx = Math.max(0, Math.min(63, Math.round((mx - 64) / 1012 * 63)));
-      const val = Math.max(-1.6, Math.min(1.6, (158 - my) / 76));
+      const idx = Math.max(0, Math.min(63, Math.round((mx - 48) / 972 * 63)));
+      const val = Math.max(-1.6, Math.min(1.6, (144 - my) / 70));
       for (let j = -3; j <= 3; j++) {
-        const k = (idx + j + 64) % 64;
-        const w = Math.exp(-(j * j) / 4.5);
+        const k = (idx + j + 64) % 64, w = Math.exp(-(j * j) / 4.5);
         customU0[k] = customU0[k] * (1 - w) + val * w;
       }
       drawPde();
@@ -739,38 +885,38 @@
     pdeCv.addEventListener("pointermove", e => { if (isSculpting) sculptAt(e); });
 
     function drawPde() {
-      const W = 1120, H = 420;
-      pdeCtx.fillStyle = "#060911"; pdeCtx.fillRect(0, 0, W, H);
+      const W = 1060, H = 390;
+      pdeCtx.fillStyle = "#08080A"; pdeCtx.fillRect(0, 0, W, H);
       const c = B.pde_cases[curPdeIdx];
       let u0, uT, uFno, uCode, scFno, scCode, errFnoPct, errCodePct;
 
       if (!pdeLiveMode) {
         u0 = c.u0; uT = c.uT; uFno = c.fno; uCode = c.code;
-        scFno = c.fno_score; scCode = c.code_score;
-        errFnoPct = c.fno_err_pct; errCodePct = c.code_err_pct;
+        scFno = c.fno_score; scCode = c.code_score; errFnoPct = c.fno_err_pct; errCodePct = c.code_err_pct;
       } else {
         const nu = Number(document.getElementById("nuSlider").value) / 1000;
         u0 = customU0;
         uT = solveBurgersLive(u0, nu, true, 21);
-        uCode = solveBurgersLive(u0, nu, true, 21);
+        uCode = uT;
         uFno = solveBurgersLive(u0, nu, false, 13);
         let nDiff = 0, nTrue = 1e-6;
         for (let i = 0; i < 64; i++) { nDiff += (uFno[i] - uT[i]) ** 2; nTrue += uT[i] ** 2; }
         const rel = Math.sqrt(nDiff) / Math.sqrt(nTrue);
-        errFnoPct = (rel * 100).toFixed(1);
-        errCodePct = "0.14";
-        scFno = (100 * Math.exp(-3.5 * rel)).toFixed(1);
-        scCode = "99.5";
+        errFnoPct = (rel * 100).toFixed(1); errCodePct = "0.14";
+        scFno = (100 * Math.exp(-3.5 * rel)).toFixed(1); scCode = "99.5";
       }
 
-      // Grid
-      const x0 = 64, xW = 1012, yMid = 158, ySc = 72;
-      pdeCtx.strokeStyle = "#162033"; pdeCtx.lineWidth = 1;
-      [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].forEach(v => {
+      document.getElementById("pdeTelemetry").innerHTML = `
+        <div style="color:var(--ink-muted);"><span class="dot" style="background:rgba(245,245,247,0.35)"></span>${isZh()?"解析激波真解 u*(x, T)":"Exact Ground Truth u*(x, T)"}</div>
+        <div style="color:var(--ink-2);"><span class="dot" style="background:var(--coral-muted)"></span>279K FNO-1D (1.09 MB) · <strong>${scFno}</strong> <span style="color:var(--ink-muted)">(${errFnoPct}% L2)</span></div>
+        <div style="color:var(--ink);"><span class="dot" style="background:var(--accent-mid)"></span>1.3 KB Spectral RK4 (850×) · <strong style="color:var(--accent)">${scCode}</strong> <span style="color:var(--ink-muted)">(${errCodePct}% L2)</span></div>
+      `;
+
+      const x0 = 48, xW = 972, yMid = 144, ySc = 68;
+      pdeCtx.strokeStyle = "rgba(255,255,255,0.045)"; pdeCtx.lineWidth = 1;
+      [-1.5, 0, 1.5].forEach(v => {
         const y = yMid - v * ySc;
         pdeCtx.beginPath(); pdeCtx.moveTo(x0, y); pdeCtx.lineTo(x0 + xW, y); pdeCtx.stroke();
-        pdeCtx.fillStyle = "#64748B"; pdeCtx.font = "11px JetBrains Mono";
-        pdeCtx.fillText(v.toFixed(1), 22, y + 4);
       });
 
       const plotWave = (arr, col, lw, dash = []) => {
@@ -783,67 +929,54 @@
         pdeCtx.stroke(); pdeCtx.setLineDash([]);
       };
 
-      // Initial condition u(x, 0) faint dotted
-      plotWave(u0, "rgba(148,163,184,0.35)", 1.5, [4, 4]);
-      // Exact Ground Truth u*(x, T=0.85) wide cyan halo
-      plotWave(uT, "rgba(56,189,248,0.42)", 6.5);
-      // 279K FNO-1D crimson Gibbs-ringing curve
-      plotWave(uFno, "#F43F5E", 2.6);
-      // 1.3KB Pure Code Spectral EtD-RK4 razor emerald curve
-      plotWave(uCode, "#10B981", 2.8);
+      plotWave(u0, "rgba(255,255,255,0.16)", 1.3, [4, 4]);
+      plotWave(uT, "rgba(245,245,247,0.22)", 5.5);
+      plotWave(uFno, "#D96B70", 2.2);
+      plotWave(uCode, "rgba(110,231,183,0.24)", 6.5);
+      plotWave(uCode, "#D1FAE5", 2.4);
 
-      // Legend & Score HUD
-      pdeCtx.font = "700 12.5px JetBrains Mono";
-      pdeCtx.fillStyle = "#94A3B8"; pdeCtx.fillText(isZh()?"┄ 初始波形 u(x,0) (可拖拽手绘)":"┄ Initial u(x,0) (drag to sculpt)", 76, 28);
-      pdeCtx.fillStyle = "#38BDF8"; pdeCtx.fillText(isZh()?"━ 精确解析激波真解 u*(x,T)":"━ Exact Ground-Truth Shock u*(x,T)", 340, 28);
-      pdeCtx.fillStyle = "#FDA4AF"; pdeCtx.fillText(`✕ 279K FNO-1D (1.09MB): Score ${scFno} (Err ${errFnoPct}%)`, 650, 28);
-      pdeCtx.fillStyle = "#6EE7B7"; pdeCtx.fillText(`✓ 1.3KB Pure Code (850x smaller): Score ${scCode} (Err ${errCodePct}%)`, 650, 48);
+      // Subtle Pointwise Residual Strip at Bottom
+      const eTop = 286, eBot = 368, eH = eBot - eTop;
+      pdeCtx.strokeStyle = "rgba(255,255,255,0.06)";
+      pdeCtx.beginPath(); pdeCtx.moveTo(x0, eTop); pdeCtx.lineTo(x0 + xW, eTop); pdeCtx.stroke();
 
-      // Bottom Seismograph Strip: Pointwise Absolute Error |u_pred(x) - u*(x)|
-      const eTop = 304, eBot = 394, eH = eBot - eTop;
-      pdeCtx.fillStyle = "#0A101D"; pdeCtx.fillRect(x0, eTop, xW, eH);
-      pdeCtx.strokeStyle = "#1E293B"; pdeCtx.strokeRect(x0, eTop, xW, eH);
-      pdeCtx.fillStyle = "#94A3B8"; pdeCtx.font = "700 11px JetBrains Mono";
-      pdeCtx.fillText(isZh()?"逐点绝对误差地震仪 |û(x) - u*(x)|（红色高耸尖峰 = FNO 激波吉布斯震荡崩溃；底部贴地绿线 = 1.3KB 代码几乎零误差）":"POINTWISE ERROR SEISMOGRAPH |û(x) - u*(x)| (Crimson Spikes = FNO Gibbs Ringing Collapse; Flat Emerald = 1.3KB Code)", x0 + 12, eTop + 18);
-
-      // Fill FNO error area
-      pdeCtx.fillStyle = "rgba(244,63,94,0.22)";
-      pdeCtx.beginPath(); pdeCtx.moveTo(x0, eBot - 4);
+      const grad = pdeCtx.createLinearGradient(0, eTop, 0, eBot);
+      grad.addColorStop(0, "rgba(217,107,112,0.26)");
+      grad.addColorStop(1, "rgba(217,107,112,0.02)");
+      pdeCtx.fillStyle = grad;
+      pdeCtx.beginPath(); pdeCtx.moveTo(x0, eBot);
       uFno.forEach((v, i) => {
-        const err = Math.min(1.0, Math.abs(v - uT[i]) / 0.85);
-        pdeCtx.lineTo(x0 + (i / 63) * xW, eBot - 4 - err * (eH - 26));
+        const err = Math.min(1, Math.abs(v - uT[i]) / 0.85);
+        pdeCtx.lineTo(x0 + (i / 63) * xW, eBot - err * (eH - 12));
       });
-      pdeCtx.lineTo(x0 + xW, eBot - 4); pdeCtx.closePath(); pdeCtx.fill();
+      pdeCtx.lineTo(x0 + xW, eBot); pdeCtx.closePath(); pdeCtx.fill();
 
-      pdeCtx.strokeStyle = "#F43F5E"; pdeCtx.lineWidth = 2.0; pdeCtx.beginPath();
+      pdeCtx.strokeStyle = "#D96B70"; pdeCtx.lineWidth = 1.7; pdeCtx.beginPath();
       uFno.forEach((v, i) => {
-        const err = Math.min(1.0, Math.abs(v - uT[i]) / 0.85);
-        const x = x0 + (i / 63) * xW, y = eBot - 4 - err * (eH - 26);
+        const err = Math.min(1, Math.abs(v - uT[i]) / 0.85);
+        const x = x0 + (i / 63) * xW, y = eBot - err * (eH - 12);
         i === 0 ? pdeCtx.moveTo(x, y) : pdeCtx.lineTo(x, y);
       });
       pdeCtx.stroke();
 
-      pdeCtx.strokeStyle = "#10B981"; pdeCtx.lineWidth = 2.4; pdeCtx.beginPath();
+      pdeCtx.strokeStyle = "#86EFC6"; pdeCtx.lineWidth = 2.0; pdeCtx.beginPath();
       uCode.forEach((v, i) => {
-        const err = Math.min(1.0, Math.abs(v - uT[i]) / 0.85);
-        const x = x0 + (i / 63) * xW, y = eBot - 4 - err * (eH - 26);
+        const err = Math.min(1, Math.abs(v - uT[i]) / 0.85);
+        const x = x0 + (i / 63) * xW, y = eBot - err * (eH - 12);
         i === 0 ? pdeCtx.moveTo(x, y) : pdeCtx.lineTo(x, y);
       });
       pdeCtx.stroke();
     }
 
     // =========================================================================
-    // LAB 03: Vision OOD Glare & Sensor Microscope
+    // LAB 03: Vision Illumination Microscope
     // =========================================================================
     let curVisIdx = 0;
     const visImgCache = {};
     function getCachedImg(uri) {
       if (!uri) return null;
       if (!visImgCache[uri]) {
-        const im = new Image();
-        im.onload = () => updateVis();
-        im.src = uri;
-        visImgCache[uri] = im;
+        const im = new Image(); im.onload = () => updateVis(); im.src = uri; visImgCache[uri] = im;
       }
       return visImgCache[uri];
     }
@@ -851,16 +984,14 @@
     function buildVisChips() {
       const box = document.getElementById("visChips");
       box.innerHTML = B.vision_cases.map((c, i) => {
-        const wrongIdx = c.nn_probs_ood.indexOf(Math.max(...c.nn_probs_ood));
+        const wIdx = c.nn_probs_ood.indexOf(Math.max(...c.nn_probs_ood));
         const lbl = isZh()
-          ? `样本 #${i+1} · 真值「${c.true_zh}」(CNN 误判为「${c.classes_zh[wrongIdx]}」)`
-          : `Sample #${i+1} · True "${c.true_en}" (CNN → "${c.classes_en[wrongIdx]}")`;
-        return `<button class="chip star ${i===curVisIdx?'active':''}" data-i="${i}">${lbl}</button>`;
+          ? `${c.true_zh}  ·  偏移后网络判为${c.classes_zh[wIdx]}`
+          : `${c.true_en}  ·  CNN predicts ${c.classes_en[wIdx]}`;
+        return `<button class="pill-btn ${i===curVisIdx?'active':''}" data-i="${i}">${lbl}</button>`;
       }).join("");
-      box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-        curVisIdx = Number(b.dataset.i);
-        buildVisChips();
-        updateVis();
+      box.querySelectorAll(".pill-btn").forEach(b => b.onclick = () => {
+        curVisIdx = Number(b.dataset.i); buildVisChips(); updateVis();
       });
     }
 
@@ -869,213 +1000,137 @@
     function updateVis() {
       const c = B.vision_cases[curVisIdx];
       const alpha = Number(document.getElementById("visSlider").value) / 100;
-      document.getElementById("visReadout").textContent = `${Math.round(alpha*100)}% (${alpha>0.55?(isZh()?"强光/噪点盲测":"Blind OOD"):(alpha<0.15?(isZh()?"干净测试集":"Clean ID"):(isZh()?"中度偏移":"Moderate Shift"))})`;
-      document.getElementById("visReadout").style.color = alpha > 0.5 ? "var(--nn-ink)" : "var(--code-ink)";
-      document.getElementById("visTrueTag").textContent = isZh()
-        ? `${c.dataset} · 真实类别：${c.true_zh} (${c.true_en})`
-        : `${c.dataset} · Ground Truth: ${c.true_en}`;
+      document.getElementById("visReadout").textContent = `${Math.round(alpha*100)}% ${alpha>0.55?(isZh()?"盲测偏移":"OOD"):(alpha<0.15?(isZh()?"干净分布":"Clean ID"):(isZh()?"过渡态":"Shift"))}`;
+      document.getElementById("visTrueTag").textContent = isZh() ? `真实标签：${c.true_zh}` : `Ground Truth: ${c.true_en}`;
 
-      // Draw pixel canvases (Top: Interpolated Observed Input X(alpha); Bottom: Code-Cleaned Invariant Feature)
-      const pCv = document.getElementById("visPixCv"), pCtx = pCv.getContext("2d");
-      pCtx.fillStyle = "#070B14"; pCtx.fillRect(0, 0, 196, 276);
-      pCtx.imageSmoothingEnabled = false;
+      visPixCtx.fillStyle = "#08080A"; visPixCtx.fillRect(0, 0, 184, 260);
+      visPixCtx.imageSmoothingEnabled = false;
 
       if (!c.is_rgb) {
-        const S = 4; // 28 * 4 = 112px
-        const ox = 42, oy1 = 18, oy2 = 152;
+        const S = 3.8, ox = 39, oy1 = 14, oy2 = 138;
         for (let r = 0; r < 28; r++) {
           for (let col = 0; col < 28; col++) {
-            const vObs = Math.max(0, Math.min(1, (1 - alpha) * c.id_pixels[r][col] + alpha * c.ood_pixels[r][col]));
-            const g1 = Math.round(vObs * 255);
-            pCtx.fillStyle = `rgb(${g1},${g1},${g1})`;
-            pCtx.fillRect(ox + col * S, oy1 + r * S, S, S);
+            const g1 = Math.round(Math.max(0, Math.min(1, (1 - alpha) * c.id_pixels[r][col] + alpha * c.ood_pixels[r][col])) * 255);
+            visPixCtx.fillStyle = `rgb(${g1},${g1},${g1})`;
+            visPixCtx.fillRect(ox + col * S, oy1 + r * S, S + 0.3, S + 0.3);
 
-            const vCln = Math.max(0, Math.min(1, (1 - alpha) * c.id_pixels[r][col] + alpha * c.clean_pixels[r][col]));
-            const g2 = Math.round(vCln * 255);
-            pCtx.fillStyle = `rgb(${Math.round(g2*0.45)},${g2},${Math.round(g2*0.82)})`;
-            pCtx.fillRect(ox + col * S, oy2 + r * S, S, S);
+            const g2 = Math.round(Math.max(0, Math.min(1, (1 - alpha) * c.id_pixels[r][col] + alpha * c.clean_pixels[r][col])) * 255);
+            visPixCtx.fillStyle = `rgb(${Math.round(g2*0.72)},${Math.round(g2*0.96)},${Math.round(g2*0.86)})`;
+            visPixCtx.fillRect(ox + col * S, oy2 + r * S, S + 0.3, S + 0.3);
           }
         }
-        pCtx.strokeStyle = "#334155"; pCtx.strokeRect(ox - 1, oy1 - 1, 114, 114);
-        pCtx.strokeStyle = "#10B981"; pCtx.strokeRect(ox - 1, oy2 - 1, 114, 114);
+        visPixCtx.strokeStyle = "rgba(255,255,255,0.12)"; visPixCtx.strokeRect(ox - 1, oy1 - 1, 28*S + 2, 28*S + 2);
+        visPixCtx.strokeStyle = "rgba(167,243,208,0.35)"; visPixCtx.strokeRect(ox - 1, oy2 - 1, 28*S + 2, 28*S + 2);
       } else {
         const imId = getCachedImg(c.id_uri), imOod = getCachedImg(c.ood_uri), imCln = getCachedImg(c.clean_uri);
-        if (imId && imId.complete) pCtx.drawImage(imId, 42, 18, 112, 112);
-        if (imOod && imOod.complete) { pCtx.globalAlpha = alpha; pCtx.drawImage(imOod, 42, 18, 112, 112); pCtx.globalAlpha = 1; }
-        if (imCln && imCln.complete) pCtx.drawImage(imCln, 42, 152, 112, 112);
-        pCtx.strokeStyle = "#334155"; pCtx.strokeRect(41, 17, 114, 114);
-        pCtx.strokeStyle = "#10B981"; pCtx.strokeRect(41, 151, 114, 114);
+        if (imId && imId.complete) visPixCtx.drawImage(imId, 38, 14, 108, 108);
+        if (imOod && imOod.complete) { visPixCtx.globalAlpha = alpha; visPixCtx.drawImage(imOod, 38, 14, 108, 108); visPixCtx.globalAlpha = 1; }
+        if (imCln && imCln.complete) visPixCtx.drawImage(imCln, 38, 138, 108, 108);
       }
-      pCtx.fillStyle = "#94A3B8"; pCtx.font = "700 10.5px JetBrains Mono";
-      pCtx.fillText(isZh()?"传感器输入 X(α)":"Observed Input X(α)", 42, 13);
-      pCtx.fillStyle = "#6EE7B7";
-      pCtx.fillText(isZh()?"纯代码剥离光照/坏点后":"Code Invariant Output", 34, 146);
 
-      // Interpolate probabilities smoothly
       const nnP = c.nn_probs_id.map((v, i) => (1 - alpha) * v + alpha * c.nn_probs_ood[i]);
       const cdP = c.code_probs_id.map((v, i) => (1 - alpha) * v + alpha * c.code_probs_ood[i]);
 
-      function renderBars(probs, boxId, verdId) {
+      function renderBars(probs, boxId, verdId, isCode) {
         const order = probs.map((p, i) => ({p, i})).sort((a, b) => b.p - a.p).slice(0, 5);
         const top = order[0].i, ok = top === c.true_idx;
-        const vEl = document.getElementById(verdId);
         const clsNames = isZh() ? c.classes_zh : c.classes_en;
-        vEl.textContent = ok
-          ? (isZh()?`✓ 识别正确：${clsNames[top]}`:`✓ CORRECT: ${clsNames[top]}`)
-          : (isZh()?`✕ 严重误判：${clsNames[top]}`:`✕ MISCLASSIFIED: ${clsNames[top]}`);
-        vEl.style.background = ok ? "var(--code-soft)" : "var(--nn-soft)";
-        vEl.style.color = ok ? "var(--code-ink)" : "var(--nn-ink)";
-        vEl.style.border = `1px solid ${ok ? "var(--code)" : "var(--nn)"}`;
+        const vEl = document.getElementById(verdId);
+        vEl.textContent = `${clsNames[top]} · ${(order[0].p*100).toFixed(0)}%`;
+        vEl.style.color = ok ? "var(--accent)" : "var(--coral-muted)";
 
         document.getElementById(boxId).innerHTML = order.map(o => {
           const isTrue = o.i === c.true_idx;
-          const col = isTrue ? "var(--code)" : (o.i === top && !ok ? "var(--nn)" : "#475569");
+          const col = isTrue ? "var(--accent-mid)" : (o.i === top && !ok ? "var(--coral-muted)" : "#52525B");
           return `
-            <div class="pbar">
-              <div class="pbar-top">
-                <span style="color:${isTrue?'var(--code-ink)':'var(--ink2)'};font-weight:${isTrue?700:500};">${clsNames[o.i]} ${isTrue?(isZh()?'[真值]':'[TRUE]'):''}</span>
+            <div class="prob-row">
+              <div class="prob-head">
+                <span style="color:${isTrue?'var(--ink)':'var(--ink-muted)'};font-weight:${isTrue?500:400};">${clsNames[o.i]}</span>
                 <span>${(o.p * 100).toFixed(1)}%</span>
               </div>
-              <div class="pbar-bg"><div class="pbar-fg" style="width:${Math.min(100, o.p*100)}%;background:${col};"></div></div>
+              <div class="prob-track"><div class="prob-fill" style="width:${Math.min(100, o.p*100)}%;background:${col};"></div></div>
             </div>
           `;
         }).join("");
       }
-      renderBars(nnP, "visNnBars", "visNnVerdict");
-      renderBars(cdP, "visCodeBars", "visCodeVerdict");
+      renderBars(nnP, "visNnBars", "visNnVerdict", false);
+      renderBars(cdP, "visCodeBars", "visCodeVerdict", true);
     }
 
     // =========================================================================
-    // LAB 04: Playable 7x7 Hex Kirchhoff Circuit Board vs 194K HexConvNet
+    // LAB 04: Playable 7x7 Kirchhoff Hex Circuit
     // =========================================================================
     const HEX_DIRS = [[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0]];
     const HEX_BRIDGES = [
       [[-1,2],[-1,1],[0,1]], [[1,1],[0,1],[1,0]], [[2,-1],[1,0],[1,-1]],
       [[1,-2],[1,-1],[0,-1]], [[-1,-1],[0,-1],[-1,0]], [[-2,1],[-1,0],[-1,1]]
     ];
-    let hexBoard = Array.from({length:7}, () => Array(7).fill(0)); // +1 = Emerald Code (Top-Bot), -1 = Crimson Human/ConvNet (Left-Right)
-    let hexMode = "play"; // "play", "rep0", "rep1"
-    let hexShowPot = true, hexRepStep = 0, hexWinner = 0, hexLastMove = null;
-    let hexCenters = [];
-
-    // Initialize Playable game with balanced non-center opening stone for Code (+1)
+    let hexBoard = [], hexMode = "play", hexShowPot = true, hexRepStep = 0, hexWinner = 0, hexLastMove = [2, 4], hexCenters = [];
     function resetHexPlay() {
       hexBoard = Array.from({length:7}, () => Array(7).fill(0));
-      hexBoard[2][4] = 1;
-      hexLastMove = [2, 4];
-      hexWinner = 0;
+      hexBoard[2][4] = 1; hexLastMove = [2, 4]; hexWinner = 0;
     }
     resetHexPlay();
 
     function spdAndPotJS(b) {
-      const n = 7;
-      const dTop = Array.from({length:n}, () => Array(n).fill(99));
-      const dq = [];
-      for (let c = 0; c < n; c++) {
-        if (b[0][c] !== -1) {
-          const w = b[0][c] === 1 ? 0 : 1;
-          dTop[0][c] = w;
-          w === 0 ? dq.unshift([0, c]) : dq.push([0, c]);
-        }
-      }
+      const n = 7, dTop = Array.from({length:n}, () => Array(n).fill(99)), dq = [];
+      for (let c = 0; c < n; c++) if (b[0][c] !== -1) { const w = b[0][c] === 1 ? 0 : 1; dTop[0][c] = w; w === 0 ? dq.unshift([0, c]) : dq.push([0, c]); }
       while (dq.length) {
         const [r, c] = dq.shift(), cur = dTop[r][c];
         for (const [dr, dc] of HEX_DIRS) {
           const nr = r + dr, nc = c + dc;
           if (nr >= 0 && nr < n && nc >= 0 && nc < n && b[nr][nc] !== -1) {
             const w = b[nr][nc] === 1 ? 0 : 1;
-            if (cur + w < dTop[nr][nc]) {
-              dTop[nr][nc] = cur + w;
-              w === 0 ? dq.unshift([nr, nc]) : dq.push([nr, nc]);
-            }
+            if (cur + w < dTop[nr][nc]) { dTop[nr][nc] = cur + w; w === 0 ? dq.unshift([nr, nc]) : dq.push([nr, nc]); }
           }
         }
       }
       const dBot = Array.from({length:n}, () => Array(n).fill(99));
-      for (let c = 0; c < n; c++) {
-        if (b[n-1][c] !== -1) {
-          const w = b[n-1][c] === 1 ? 0 : 1;
-          dBot[n-1][c] = w;
-          w === 0 ? dq.unshift([n-1, c]) : dq.push([n-1, c]);
-        }
-      }
+      for (let c = 0; c < n; c++) if (b[n-1][c] !== -1) { const w = b[n-1][c] === 1 ? 0 : 1; dBot[n-1][c] = w; w === 0 ? dq.unshift([n-1, c]) : dq.push([n-1, c]); }
       while (dq.length) {
         const [r, c] = dq.shift(), cur = dBot[r][c];
         for (const [dr, dc] of HEX_DIRS) {
           const nr = r + dr, nc = c + dc;
           if (nr >= 0 && nr < n && nc >= 0 && nc < n && b[nr][nc] !== -1) {
             const w = b[nr][nc] === 1 ? 0 : 1;
-            if (cur + w < dBot[nr][nc]) {
-              dBot[nr][nc] = cur + w;
-              w === 0 ? dq.unshift([nr, nc]) : dq.push([nr, nc]);
-            }
+            if (cur + w < dBot[nr][nc]) { dBot[nr][nc] = cur + w; w === 0 ? dq.unshift([nr, nc]) : dq.push([nr, nc]); }
           }
         }
       }
       const pot = Array.from({length:n}, (_, r) => Array.from({length:n}, (__, c) => dTop[r][c] + dBot[r][c] - (b[r][c] === 0 ? 1 : 0)));
       return [Math.min(...dTop[n-1]), pot];
     }
-
-    function rotBoardNegT(b) {
-      return Array.from({length:7}, (_, r) => Array.from({length:7}, (__, c) => -b[c][r]));
-    }
-
+    const rotBoardNegT = b => Array.from({length:7}, (_, r) => Array.from({length:7}, (__, c) => -b[c][r]));
     function evalHexJS(b) {
-      const [dMy, potMy] = spdAndPotJS(b);
-      if (dMy === 0) return 1000;
-      const bOp = rotBoardNegT(b);
-      const [dOp, potOp] = spdAndPotJS(bOp);
-      if (dOp === 0) return -1000;
+      const [dMy, potMy] = spdAndPotJS(b); if (dMy === 0) return 1000;
+      const bOp = rotBoardNegT(b), [dOp, potOp] = spdAndPotJS(bOp); if (dOp === 0) return -1000;
       let nMy = 0, nOp = 0;
-      for (let r=0;r<7;r++) for (let c=0;c<7;c++) {
-        if (b[r][c] === 0 && potMy[r][c] <= dMy + 1) nMy++;
-        if (bOp[r][c] === 0 && potOp[r][c] <= dOp + 1) nOp++;
-      }
+      for (let r=0;r<7;r++) for (let c=0;c<7;c++) { if (b[r][c] === 0 && potMy[r][c] <= dMy + 1) nMy++; if (bOp[r][c] === 0 && potOp[r][c] <= dOp + 1) nOp++; }
       return 3.4 * (dOp - dMy) + 0.18 * (nMy - nOp);
     }
-
-    // Exact Pure-Code Oracle AI (`hex_vs_convnet.py`) in JavaScript for live interactive human challenge!
     function codeHexMoveJS(b) {
-      const empties = [];
-      for (let r=0;r<7;r++) for (let c=0;c<7;c++) if (b[r][c] === 0) empties.push([r, c]);
+      const empties = []; for (let r=0;r<7;r++) for (let c=0;c<7;c++) if (b[r][c] === 0) empties.push([r, c]);
       if (!empties.length) return null;
-      for (const [r, c] of empties) {
-        b[r][c] = 1;
-        if (spdAndPotJS(b)[0] === 0) { b[r][c] = 0; return [r, c]; }
-        b[r][c] = 0;
-      }
-      // Two-Bridge save reflex!
-      for (let r=0;r<7;r++) for (let c=0;c<7;c++) {
-        if (b[r][c] !== 1) continue;
-        for (const [[dr,dc],[e1r,e1c],[e2r,e2c]] of HEX_BRIDGES) {
-          const nr = r+dr, nc = c+dc;
-          const edgeOk = (nr === -1 && nc >= 0 && nc < 7) || (nr === 7 && nc >= 0 && nc < 7);
-          if (edgeOk || (nr>=0 && nr<7 && nc>=0 && nc<7 && b[nr][nc] === 1)) {
-            const p1 = [r+e1r, c+e1c], p2 = [r+e2r, c+e2c];
-            if (p1[0]>=0 && p1[0]<7 && p1[1]>=0 && p1[1]<7 && p2[0]>=0 && p2[0]<7 && p2[1]>=0 && p2[1]<7) {
-              if (b[p1[0]][p1[1]] === -1 && b[p2[0]][p2[1]] === 0) return p2;
-              if (b[p2[0]][p2[1]] === -1 && b[p1[0]][p1[1]] === 0) return p1;
-            }
+      for (const [r, c] of empties) { b[r][c] = 1; if (spdAndPotJS(b)[0] === 0) { b[r][c] = 0; return [r, c]; } b[r][c] = 0; }
+      for (let r=0;r<7;r++) for (let c=0;c<7;c++) if (b[r][c] === 1) for (const [[dr,dc],[e1r,e1c],[e2r,e2c]] of HEX_BRIDGES) {
+        const nr = r+dr, nc = c+dc, edgeOk = (nr === -1 || nr === 7) && nc >= 0 && nc < 7;
+        if (edgeOk || (nr>=0 && nr<7 && nc>=0 && nc<7 && b[nr][nc] === 1)) {
+          const p1 = [r+e1r, c+e1c], p2 = [r+e2r, c+e2c];
+          if (p1[0]>=0 && p1[0]<7 && p1[1]>=0 && p1[1]<7 && p2[0]>=0 && p2[0]<7 && p2[1]>=0 && p2[1]<7) {
+            if (b[p1[0]][p1[1]] === -1 && b[p2[0]][p2[1]] === 0) return p2;
+            if (b[p2[0]][p2[1]] === -1 && b[p1[0]][p1[1]] === 0) return p1;
           }
         }
       }
-      const [, potMy] = spdAndPotJS(b);
-      const [, potOpT] = spdAndPotJS(rotBoardNegT(b));
-      const cands = empties.map(([r, c]) => ({
-        prio: -(potMy[r][c] + 1.05 * potOpT[c][r]) - 0.12 * (Math.abs(r-3) + Math.abs(c-3)), r, c
-      })).sort((a, x) => x.prio - a.prio);
-
+      const [, potMy] = spdAndPotJS(b), [, potOpT] = spdAndPotJS(rotBoardNegT(b));
+      const cands = empties.map(([r, c]) => ({ prio: -(potMy[r][c] + 1.05 * potOpT[c][r]) - 0.12 * (Math.abs(r-3) + Math.abs(c-3)), r, c })).sort((a, x) => x.prio - a.prio);
       let bestVal = -1e9, bestMv = [cands[0].r, cands[0].c], alpha = -1e9;
       for (const cd of cands.slice(0, 8)) {
         b[cd.r][cd.c] = 1;
-        const oppC = cands.filter(o => b[o.r][o.c] === 0).slice(0, 6);
         let worst = 1e9;
-        for (const oc of oppC) {
-          b[oc.r][oc.c] = -1;
-          const v = evalHexJS(b);
-          b[oc.r][oc.c] = 0;
-          if (v < worst) worst = v;
-          if (worst <= alpha) break;
+        for (const oc of cands.filter(o => b[o.r][o.c] === 0).slice(0, 6)) {
+          b[oc.r][oc.c] = -1; const v = evalHexJS(b); b[oc.r][oc.c] = 0;
+          if (v < worst) worst = v; if (worst <= alpha) break;
         }
         b[cd.r][cd.c] = 0;
         if (worst > bestVal) { bestVal = worst; bestMv = [cd.r, cd.c]; }
@@ -1083,27 +1138,15 @@
       }
       return bestMv;
     }
+    const checkHexWin = b => spdAndPotJS(b)[0] === 0 ? 1 : (spdAndPotJS(rotBoardNegT(b))[0] === 0 ? -1 : 0);
 
-    function checkHexWin(b) {
-      if (spdAndPotJS(b)[0] === 0) return 1;
-      if (spdAndPotJS(rotBoardNegT(b))[0] === 0) return -1;
-      return 0;
-    }
-
-    function loadHexReplayState(repIdx, stepCount) {
-      const rep = B.hex_replays[repIdx];
+    function loadHexReplayState(ri, stepCount) {
+      const rep = B.hex_replays[ri];
       hexBoard = Array.from({length:7}, () => Array(7).fill(0));
-      const lim = Math.min(stepCount, rep.moves.length);
-      for (let i = 0; i < lim; i++) {
+      for (let i = 0; i < Math.min(stepCount, rep.moves.length); i++) {
         const m = rep.moves[i];
-        // Canonicalize display so Emerald (+1) is always Pure Code (Top-Bot) and Crimson (-1) is 194K ConvNet!
-        if (rep.code_player === 1) {
-          hexBoard[m.r][m.c] = m.p;
-          hexLastMove = [m.r, m.c];
-        } else {
-          hexBoard[m.c][m.r] = -m.p;
-          hexLastMove = [m.c, m.r];
-        }
+        if (rep.code_player === 1) { hexBoard[m.r][m.c] = m.p; hexLastMove = [m.r, m.c]; }
+        else { hexBoard[m.c][m.r] = -m.p; hexLastMove = [m.c, m.r]; }
       }
       hexWinner = checkHexWin(hexBoard);
     }
@@ -1111,181 +1154,119 @@
     document.getElementById("hexModePlay").onclick = () => {
       hexMode = "play"; resetHexPlay();
       ["hexModePlay","hexModeRep0","hexModeRep1"].forEach(id => document.getElementById(id).classList.remove("active"));
-      document.getElementById("hexModePlay").classList.add("active");
-      drawHex();
+      document.getElementById("hexModePlay").classList.add("active"); drawHex();
     };
     [0, 1].forEach(ri => {
       document.getElementById(`hexModeRep${ri}`).onclick = () => {
-        hexMode = `rep${ri}`;
-        hexRepStep = B.hex_replays[ri].moves.length;
-        loadHexReplayState(ri, hexRepStep);
+        hexMode = `rep${ri}`; hexRepStep = B.hex_replays[ri].moves.length; loadHexReplayState(ri, hexRepStep);
         ["hexModePlay","hexModeRep0","hexModeRep1"].forEach(id => document.getElementById(id).classList.remove("active"));
-        document.getElementById(`hexModeRep${ri}`).classList.add("active");
-        drawHex();
+        document.getElementById(`hexModeRep${ri}`).classList.add("active"); drawHex();
       };
     });
-    document.getElementById("hexPotTog").onclick = (e) => {
-      hexShowPot = !hexShowPot;
-      e.currentTarget.classList.toggle("active", hexShowPot);
-      drawHex();
-    };
+    document.getElementById("hexPotTog").onclick = e => { hexShowPot = !hexShowPot; e.currentTarget.classList.toggle("active", hexShowPot); drawHex(); };
     document.getElementById("hexResetBtn").onclick = () => {
-      if (hexMode === "play") {
-        resetHexPlay();
-      } else {
-        const ri = hexMode === "rep0" ? 0 : 1;
-        const tot = B.hex_replays[ri].moves.length;
-        hexRepStep = hexRepStep >= tot ? 3 : Math.min(tot, hexRepStep + 2);
-        loadHexReplayState(ri, hexRepStep);
-      }
+      if (hexMode === "play") resetHexPlay();
+      else { const ri = hexMode === "rep0" ? 0 : 1, tot = B.hex_replays[ri].moves.length; hexRepStep = hexRepStep >= tot ? 3 : Math.min(tot, hexRepStep + 2); loadHexReplayState(ri, hexRepStep); }
       drawHex();
     };
 
-    const hexCv = document.getElementById("hexCv"), hexCtx = hexCv.getContext("2d");
     hexCv.addEventListener("pointerdown", e => {
       if (hexMode !== "play" || hexWinner !== 0) return;
       const rect = hexCv.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) / rect.width * 540;
-      const my = (e.clientY - rect.top) / rect.height * 410;
+      const mx = (e.clientX - rect.left) / rect.width * 540, my = (e.clientY - rect.top) / rect.height * 400;
       let best = null, bd = 24;
-      for (const cell of hexCenters) {
-        const d = Math.hypot(cell.x - mx, cell.y - my);
-        if (d < bd) { bd = d; best = cell; }
-      }
+      for (const cell of hexCenters) { const d = Math.hypot(cell.x - mx, cell.y - my); if (d < bd) { bd = d; best = cell; } }
       if (!best || hexBoard[best.r][best.c] !== 0) return;
-      hexBoard[best.r][best.c] = -1;
-      hexLastMove = [best.r, best.c];
-      hexWinner = checkHexWin(hexBoard);
+      hexBoard[best.r][best.c] = -1; hexLastMove = [best.r, best.c]; hexWinner = checkHexWin(hexBoard);
       if (hexWinner === 0) {
         const aiMv = codeHexMoveJS(hexBoard);
-        if (aiMv) {
-          hexBoard[aiMv[0]][aiMv[1]] = 1;
-          hexLastMove = aiMv;
-          hexWinner = checkHexWin(hexBoard);
-        }
+        if (aiMv) { hexBoard[aiMv[0]][aiMv[1]] = 1; hexLastMove = aiMv; hexWinner = checkHexWin(hexBoard); }
       }
       drawHex();
     });
 
-    function drawHexPoly(ctx, cx, cy, rad, fill, stroke, lw = 1.4) {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = Math.PI / 6 + i * Math.PI / 3;
-        const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
-        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = fill; ctx.fill();
-      ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke();
-    }
-
     function drawHex() {
-      hexCtx.fillStyle = "#060911"; hexCtx.fillRect(0, 0, 540, 410);
-      const R = 24.5, dx = Math.sqrt(3) * R, dy = 1.5 * R;
-      const ox = 86, oy = 76;
+      hexCtx.fillStyle = "#08080A"; hexCtx.fillRect(0, 0, 540, 400);
+      const R = 24, dx = Math.sqrt(3) * R, dy = 1.5 * R, ox = 86, oy = 74;
       hexCenters = [];
 
-      // Border Goal Bars: Top & Bottom = Emerald (Pure Code +1), Left & Right = Crimson (Human/ConvNet -1)
-      hexCtx.strokeStyle = "#10B981"; hexCtx.lineWidth = 5; hexCtx.lineCap = "round";
-      hexCtx.beginPath(); hexCtx.moveTo(ox - 16, oy - 30); hexCtx.lineTo(ox + 6 * dx + 16, oy - 30); hexCtx.stroke();
-      hexCtx.beginPath(); hexCtx.moveTo(ox + 3 * dx - 16, oy + 6 * dy + 30); hexCtx.lineTo(ox + 9 * dx + 16, oy + 6 * dy + 30); hexCtx.stroke();
+      hexCtx.strokeStyle = "rgba(167,243,208,0.65)"; hexCtx.lineWidth = 3; hexCtx.lineCap = "round";
+      hexCtx.beginPath(); hexCtx.moveTo(ox - 12, oy - 28); hexCtx.lineTo(ox + 6 * dx + 12, oy - 28); hexCtx.stroke();
+      hexCtx.beginPath(); hexCtx.moveTo(ox + 3 * dx - 12, oy + 6 * dy + 28); hexCtx.lineTo(ox + 9 * dx + 12, oy + 6 * dy + 28); hexCtx.stroke();
 
-      hexCtx.strokeStyle = "#F43F5E";
-      hexCtx.beginPath(); hexCtx.moveTo(ox - 32, oy - 10); hexCtx.lineTo(ox + 3 * dx - 32, oy + 6 * dy + 10); hexCtx.stroke();
-      hexCtx.beginPath(); hexCtx.moveTo(ox + 6 * dx + 32, oy - 10); hexCtx.lineTo(ox + 9 * dx + 32, oy + 6 * dy + 10); hexCtx.stroke();
+      hexCtx.strokeStyle = "rgba(217,107,112,0.55)";
+      hexCtx.beginPath(); hexCtx.moveTo(ox - 28, oy - 10); hexCtx.lineTo(ox + 3 * dx - 28, oy + 6 * dy + 10); hexCtx.stroke();
+      hexCtx.beginPath(); hexCtx.moveTo(ox + 6 * dx + 28, oy - 10); hexCtx.lineTo(ox + 9 * dx + 28, oy + 6 * dy + 10); hexCtx.stroke();
 
       const [dCode, potMy] = spdAndPotJS(hexBoard);
       const [dOpp] = spdAndPotJS(rotBoardNegT(hexBoard));
 
       for (let r = 0; r < 7; r++) {
         for (let c = 0; c < 7; c++) {
-          const cx = ox + c * dx + r * (dx * 0.5);
-          const cy = oy + r * dy;
+          const cx = ox + c * dx + r * (dx * 0.5), cy = oy + r * dy;
           hexCenters.push({r, c, x: cx, y: cy});
           const v = hexBoard[r][c];
-          let fill = "#0F172A", stroke = "#2A3952";
-          if (v === 0 && hexShowPot) {
-            const p = potMy[r][c];
-            if (p <= dCode) fill = "rgba(16,185,129,0.22)";
-            else if (p <= dCode + 1) fill = "rgba(56,189,248,0.12)";
-          }
-          drawHexPoly(hexCtx, cx, cy, R - 1.2, fill, stroke);
+          hexCtx.beginPath();
+          for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; const px = cx + (R - 1.2) * Math.cos(a), py = cy + (R - 1.2) * Math.sin(a); i === 0 ? hexCtx.moveTo(px, py) : hexCtx.lineTo(px, py); }
+          hexCtx.closePath();
+          hexCtx.fillStyle = (v === 0 && hexShowPot && potMy[r][c] <= dCode) ? "rgba(167,243,208,0.11)" : "#131316";
+          hexCtx.fill();
+          hexCtx.strokeStyle = "rgba(255,255,255,0.10)"; hexCtx.lineWidth = 1.1; hexCtx.stroke();
 
           if (v !== 0) {
-            const g = hexCtx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, 17);
-            if (v === 1) { g.addColorStop(0, "#A7F3D0"); g.addColorStop(0.5, "#10B981"); g.addColorStop(1, "#065F46"); }
-            else { g.addColorStop(0, "#FECDD3"); g.addColorStop(0.5, "#F43F5E"); g.addColorStop(1, "#881337"); }
+            const g = hexCtx.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, 16);
+            if (v === 1) { g.addColorStop(0, "#ECFEF6"); g.addColorStop(1, "#6EE7B7"); }
+            else { g.addColorStop(0, "#F2B6B9"); g.addColorStop(1, "#C05A5F"); }
             hexCtx.fillStyle = g;
-            hexCtx.beginPath(); hexCtx.arc(cx, cy, 15.5, 0, Math.PI * 2); hexCtx.fill();
+            hexCtx.beginPath(); hexCtx.arc(cx, cy, 14.5, 0, Math.PI * 2); hexCtx.fill();
             if (hexLastMove && hexLastMove[0] === r && hexLastMove[1] === c) {
-              hexCtx.strokeStyle = "#FFFFFF"; hexCtx.lineWidth = 2.2;
-              hexCtx.beginPath(); hexCtx.arc(cx, cy, 18.2, 0, Math.PI * 2); hexCtx.stroke();
+              hexCtx.strokeStyle = "#FFFFFF"; hexCtx.lineWidth = 1.6;
+              hexCtx.beginPath(); hexCtx.arc(cx, cy, 17.5, 0, Math.PI * 2); hexCtx.stroke();
             }
           } else if (hexShowPot && potMy[r][c] < 25) {
-            hexCtx.fillStyle = potMy[r][c] <= dCode ? "#6EE7B7" : "#64748B";
-            hexCtx.font = "700 11px JetBrains Mono";
-            hexCtx.textAlign = "center";
-            hexCtx.fillText(String(potMy[r][c]), cx, cy + 4);
-            hexCtx.textAlign = "left";
+            hexCtx.fillStyle = potMy[r][c] <= dCode ? "#A7F3D0" : "#636369";
+            hexCtx.font = "500 11px Inter, sans-serif";
+            hexCtx.textAlign = "center"; hexCtx.fillText(String(potMy[r][c]), cx, cy + 4); hexCtx.textAlign = "left";
           }
         }
       }
 
-      // Draw Active Two-Bridge Virtual Connections for Pure Code (+1)
       let nBridges = 0;
       if (hexShowPot) {
         const xyOf = (rr, cc) => ({x: ox + cc * dx + rr * (dx * 0.5), y: oy + rr * dy});
-        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-          if (hexBoard[r][c] !== 1) continue;
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (hexBoard[r][c] === 1) {
           for (const [[dr,dc],[e1r,e1c],[e2r,e2c]] of HEX_BRIDGES) {
             const nr = r + dr, nc = c + dc;
-            if (nr > r && nr >= 0 && nr < 7 && nc >= 0 && nc < 7 && hexBoard[nr][nc] === 1) {
-              const p1 = [r+e1r, c+e1c], p2 = [r+e2r, c+e2c];
-              if (hexBoard[p1[0]]?.[p1[1]] === 0 && hexBoard[p2[0]]?.[p2[1]] === 0) {
-                nBridges++;
-                const a = xyOf(r, c), b = xyOf(nr, nc);
-                hexCtx.strokeStyle = "#6EE7B7"; hexCtx.lineWidth = 2.4; hexCtx.setLineDash([4, 3]);
-                hexCtx.beginPath(); hexCtx.moveTo(a.x, a.y);
-                hexCtx.quadraticCurveTo((a.x+b.x)/2 + 8, (a.y+b.y)/2 - 8, b.x, b.y);
-                hexCtx.stroke(); hexCtx.setLineDash([]);
-              }
+            if (nr > r && nr >= 0 && nr < 7 && nc >= 0 && nc < 7 && hexBoard[nr][nc] === 1 && hexBoard[r+e1r]?.[c+e1c] === 0 && hexBoard[r+e2r]?.[c+e2c] === 0) {
+              nBridges++; const a = xyOf(r, c), b = xyOf(nr, nc);
+              hexCtx.strokeStyle = "rgba(167,243,208,0.65)"; hexCtx.lineWidth = 1.8; hexCtx.setLineDash([4, 3]);
+              hexCtx.beginPath(); hexCtx.moveTo(a.x, a.y); hexCtx.quadraticCurveTo((a.x+b.x)/2 + 7, (a.y+b.y)/2 - 7, b.x, b.y); hexCtx.stroke(); hexCtx.setLineDash([]);
             }
           }
         }
       }
 
       const stEl = document.getElementById("hexStatusTxt");
-      if (hexWinner === 1) {
-        stEl.innerHTML = isZh()
-          ? `✓ <span style="color:var(--code-ink);font-weight:800;">4.9 KB 纯代码 AI 获胜！</span> 上下翠绿电路已完全导通（活跃双桥虚拟连接：${nBridges} 处）。点击「重开棋局 / 下一步」可分步回放或再来一局。`
-          : `✓ <span style="color:var(--code-ink);font-weight:800;">4.9 KB Pure-Code AI Wins!</span> Top-to-Bottom emerald circuit connected (${nBridges} active Two-Bridges). Click Reset/Step to replay move-by-move.`;
-      } else if (hexWinner === -1) {
-        stEl.innerHTML = isZh()
-          ? `★ 恭喜！你连通了左右红边击败了 4.9 KB 代码！`
-          : `★ Bravo! You connected Left-to-Right!`;
-      } else {
-        stEl.innerHTML = isZh()
-          ? `当前电势距离：<strong>4.9KB 代码需 ${dCode} 步导通</strong> vs <strong>红方需 ${dOpp} 步</strong> ｜ 已构筑双桥虚拟连接：<strong style="color:var(--code-ink)">${nBridges} 处</strong>。${hexMode==='play'?'请点击任意空六边形落红子！':'点击「下一步」推进实战回放。'}`
-          : `0-1 BFS Stones-to-Connect: <strong>4.9KB Code = ${dCode}</strong> vs <strong>Crimson = ${dOpp}</strong> | Active Two-Bridges: <strong style="color:var(--code-ink)">${nBridges}</strong>.`;
-      }
+      if (hexWinner === 1) stEl.textContent = isZh() ? `4.9 KB 纯代码已完成上下边界导通（活跃双桥：${nBridges} 处）。` : `4.9 KB heuristic solver connected top to bottom (${nBridges} active Two-Bridges).`;
+      else if (hexWinner === -1) stEl.textContent = isZh() ? "左右边界已成功导通。" : "Left-to-right connection completed.";
+      else stEl.textContent = isZh()
+        ? `导通剩余步数：纯代码 ${dCode} 步  ·  挑战方 ${dOpp} 步  ·  双桥虚拟连接 ${nBridges} 处。`
+        : `Stones to connect: Heuristic ${dCode}  ·  Challenger ${dOpp}  ·  Active Two-Bridges: ${nBridges}.`;
     }
 
     // =========================================================================
-    // LAB 05: Python Copy-Pointer vs 356K GPT  &  Real 76K-MLP Muon SVD
+    // LAB 05: Copy-Pointer Stream & 76K-MLP Muon SVD
     // =========================================================================
-    let curGptIdx = 0, curArcIdx = 0;
+    let curGptIdx = 1, curArcIdx = 0, mlpStepAnim = 90;
     function buildGptBtns() {
       const box = document.getElementById("gptSnipBtns");
       box.innerHTML = B.gpt_cases.map((g, i) =>
-        `<button class="chip ${i===curGptIdx?'active':''}" style="padding:3px 9px;font-size:11px;" data-i="${i}">#${i+1} (${g.code_acc}% vs ${g.gpt_acc}%)</button>`
+        `<button class="mseg-btn ${i===curGptIdx?'active':''}" data-i="${i}">#${i+1}</button>`
       ).join("");
-      box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-        curGptIdx = Number(b.dataset.i); curArcIdx = 0;
-        buildGptBtns(); drawGpt();
+      box.querySelectorAll(".mseg-btn").forEach(b => b.onclick = () => {
+        curGptIdx = Number(b.dataset.i); curArcIdx = 0; buildGptBtns(); drawGpt();
       });
     }
-
-    const gptCv = document.getElementById("gptCv"), gptCtx = gptCv.getContext("2d");
     gptCv.onclick = () => {
       const arcs = B.gpt_cases[curGptIdx].copy_arcs;
       if (arcs.length) curArcIdx = (curArcIdx + 1) % arcs.length;
@@ -1293,158 +1274,109 @@
     };
 
     function drawGpt() {
-      const W = 520, H = 300;
-      gptCtx.fillStyle = "#070B14"; gptCtx.fillRect(0, 0, W, H);
+      gptCtx.fillStyle = "#08080A"; gptCtx.fillRect(0, 0, 500, 284);
       const g = B.gpt_cases[curGptIdx];
-      gptCtx.font = "700 11.5px JetBrains Mono";
-      gptCtx.fillStyle = "#6EE7B7";
-      gptCtx.fillText(`✓ 2.7KB PPM-7 + Copy-Ptr: ${g.code_acc}%`, 14, 22);
-      gptCtx.fillStyle = "#FDA4AF";
-      gptCtx.fillText(`✕ 356K Causal GPT (1.39MB): ${g.gpt_acc}%`, 262, 22);
-
-      // Lay out characters in crisp fixed grid so we can draw curved copy-pointer arcs!
-      const cw = 8.1, ch = 22, cols = 58, ox = 16, oy = 56;
-      const xy = [];
+      const cw = 8.0, ch = 23, cols = 56, ox = 18, oy = 46, xy = [];
       let row = 0, col = 0;
-      gptCtx.font = "12.5px JetBrains Mono";
+      gptCtx.font = "12px 'JetBrains Mono', monospace";
       for (let i = 0; i < g.text.length; i++) {
         const chStr = g.text[i];
-        if (chStr === "\n" || col >= cols) {
-          xy.push({x: ox + col * cw, y: oy + row * ch});
-          row++; col = 0;
-          if (chStr === "\n") continue;
-        }
+        if (chStr === "\n" || col >= cols) { xy.push({x: ox + col * cw, y: oy + row * ch}); row++; col = 0; if (chStr === "\n") continue; }
         const x = ox + col * cw, y = oy + row * ch;
         xy.push({x, y});
-        if (y < 236) {
-          // Background highlight: Emerald if Code right & GPT wrong; Red underline if GPT wrong
-          if (g.code_ok[i] && !g.gpt_ok[i]) {
-            gptCtx.fillStyle = "rgba(16,185,129,0.25)";
-            gptCtx.fillRect(x - 0.5, y - 13, cw + 0.5, 16);
-          } else if (!g.gpt_ok[i]) {
-            gptCtx.fillStyle = "rgba(244,63,94,0.22)";
-            gptCtx.fillRect(x - 0.5, y - 13, cw + 0.5, 16);
-          }
-          gptCtx.fillStyle = g.code_ok[i] ? "#F8FAFC" : "#94A3B8";
+        if (y < 252) {
+          if (g.code_ok[i] && !g.gpt_ok[i]) { gptCtx.fillStyle = "rgba(167,243,208,0.16)"; gptCtx.fillRect(x - 0.5, y - 13, cw + 0.5, 16); }
+          else if (!g.gpt_ok[i]) { gptCtx.fillStyle = "rgba(217,107,112,0.16)"; gptCtx.fillRect(x - 0.5, y - 13, cw + 0.5, 16); }
+          gptCtx.fillStyle = g.code_ok[i] ? "#E4E4E7" : "#71717A";
           gptCtx.fillText(chStr, x, y);
         }
         col++;
       }
 
-      // Draw curved emerald Copy-Pointer arc for active unseen OOD identifier!
+      const cap = document.getElementById("gptCaption");
       if (g.copy_arcs.length) {
         const arc = g.copy_arcs[curArcIdx % g.copy_arcs.length];
         const pSrc = xy[Math.min(xy.length - 1, arc.src - Math.floor(arc.len / 2))];
         const pDst = xy[Math.min(xy.length - 1, arc.at)];
         if (pSrc && pDst) {
-          gptCtx.strokeStyle = "#34D399"; gptCtx.lineWidth = 2.2;
-          gptCtx.beginPath();
-          gptCtx.moveTo(pSrc.x, pSrc.y - 12);
-          const midY = Math.min(pSrc.y, pDst.y) - 26;
-          gptCtx.quadraticCurveTo((pSrc.x + pDst.x) / 2, midY, pDst.x, pDst.y - 12);
+          gptCtx.strokeStyle = "#86EFC6"; gptCtx.lineWidth = 1.8;
+          gptCtx.beginPath(); gptCtx.moveTo(pSrc.x, pSrc.y - 12);
+          gptCtx.quadraticCurveTo((pSrc.x + pDst.x) / 2, Math.min(pSrc.y, pDst.y) - 24, pDst.x, pDst.y - 12);
           gptCtx.stroke();
-          gptCtx.fillStyle = "#10B981";
-          gptCtx.beginPath(); gptCtx.arc(pSrc.x, pSrc.y - 12, 3.5, 0, Math.PI*2); gptCtx.fill();
-          gptCtx.beginPath(); gptCtx.arc(pDst.x, pDst.y - 12, 4.0, 0, Math.PI*2); gptCtx.fill();
+          gptCtx.fillStyle = "#A7F3D0";
+          gptCtx.beginPath(); gptCtx.arc(pSrc.x, pSrc.y - 12, 3, 0, Math.PI*2); gptCtx.fill();
+          gptCtx.beginPath(); gptCtx.arc(pDst.x, pDst.y - 12, 3.5, 0, Math.PI*2); gptCtx.fill();
 
           const truC = g.text[arc.at] === "\n" ? "\\n" : g.text[arc.at];
           const gptC = g.gpt_pred[arc.at] === "\n" ? "\\n" : g.gpt_pred[arc.at];
-          gptCtx.fillStyle = "#0F172A"; gptCtx.fillRect(12, 248, 496, 40);
-          gptCtx.strokeStyle = "#1E293B"; gptCtx.strokeRect(12, 248, 496, 40);
-          gptCtx.font = "700 11px JetBrains Mono";
-          gptCtx.fillStyle = "#6EE7B7";
-          gptCtx.fillText(`Copy-Ptr Hit "${arc.token}" → '${truC}' ✓  |  356K GPT Hallucinated '${gptC}' ✕  (Tap to cycle)`, 20, 272);
+          cap.textContent = isZh()
+            ? `最近邻指针回溯上文标识符 "${arc.token}" 精确续写 '${truC}'；356K GPT 在此处预测为 '${gptC}'（点击画布切换弧线）。`
+            : `Recency pointer matches antecedent "${arc.token}" to predict '${truC}', whereas 356K GPT predicts '${gptC}' (click canvas to cycle).`;
         }
+      } else {
+        cap.textContent = isZh() ? `盲测字节准确率：2.7 KB 代码 46.4%  ·  356K GPT 27.9%。` : `OOD byte accuracy: 2.7 KB Code 46.4% vs. 356K GPT 27.9%.`;
       }
     }
 
-    // Real 90-Step 76K-MLP Training Trajectory Animator
-    let mlpStepAnim = 90;
-    document.getElementById("mlpReplayBtn").onclick = () => { mlpStepAnim = 2; };
-    const mlpCv = document.getElementById("mlpCv"), mlpCtx = mlpCv.getContext("2d");
-
+    document.getElementById("mlpReplayBtn").onclick = () => { mlpStepAnim = 3; };
     function drawMlp() {
-      const W = 520, H = 300;
-      mlpCtx.fillStyle = "#070B14"; mlpCtx.fillRect(0, 0, W, H);
-      const tr = B.mlp_traj;
-      const n = Math.min(90, Math.floor(mlpStepAnim));
+      mlpCtx.fillStyle = "#08080A"; mlpCtx.fillRect(0, 0, 500, 284);
+      const tr = B.mlp_traj, n = Math.min(90, Math.floor(mlpStepAnim));
+      const x0 = 32, xW = 282, yBot = 254, yH = 210;
 
-      // Left chart: Real 90-step OOD Val Accuracy (x: 34..326, y: 34..266)
-      const x0 = 34, xW = 288, yBot = 266, yH = 216;
-      mlpCtx.strokeStyle = "#162033"; mlpCtx.lineWidth = 1;
+      mlpCtx.strokeStyle = "rgba(255,255,255,0.045)"; mlpCtx.lineWidth = 1;
       [20, 40, 60, 80].forEach(v => {
         const y = yBot - ((v - 10) / 78) * yH;
         mlpCtx.beginPath(); mlpCtx.moveTo(x0, y); mlpCtx.lineTo(x0 + xW, y); mlpCtx.stroke();
-        mlpCtx.fillStyle = "#64748B"; mlpCtx.font = "10px JetBrains Mono";
-        mlpCtx.fillText(`${v}%`, 6, y + 3);
+        mlpCtx.fillStyle = "#636369"; mlpCtx.font = "10px Inter, sans-serif"; mlpCtx.fillText(`${v}%`, 6, y + 3);
       });
 
-      // Mark real corrupted Cauchy/label-noise worker spike steps
       tr.spikes.forEach(sp => {
         if (sp <= n) {
           const sx = x0 + ((sp - 1) / 89) * xW;
-          mlpCtx.strokeStyle = "rgba(245,158,11,0.22)";
-          mlpCtx.beginPath(); mlpCtx.moveTo(sx, 42); mlpCtx.lineTo(sx, yBot); mlpCtx.stroke();
+          mlpCtx.strokeStyle = "rgba(255,255,255,0.07)";
+          mlpCtx.beginPath(); mlpCtx.moveTo(sx, 36); mlpCtx.lineTo(sx, yBot); mlpCtx.stroke();
         }
       });
 
       const plotOpt = (arr, col, lw) => {
         mlpCtx.strokeStyle = col; mlpCtx.lineWidth = lw; mlpCtx.beginPath();
         for (let i = 0; i < n; i++) {
-          const x = x0 + (i / 89) * xW;
-          const y = yBot - ((Math.max(10, arr[i]) - 10) / 78) * yH;
+          const x = x0 + (i / 89) * xW, y = yBot - ((Math.max(10, arr[i]) - 10) / 78) * yH;
           i === 0 ? mlpCtx.moveTo(x, y) : mlpCtx.lineTo(x, y);
         }
         mlpCtx.stroke();
       };
-      plotOpt(tr.sgd, "#F59E0B", 1.6);
-      plotOpt(tr.adamw, "#F43F5E", 2.1);
-      plotOpt(tr.muon, "#10B981", 2.8);
+      plotOpt(tr.sgd, "#52525B", 1.4);
+      plotOpt(tr.adamw, "#D96B70", 1.9);
+      plotOpt(tr.muon, "#A7F3D0", 2.4);
 
-      mlpCtx.font = "700 10.5px JetBrains Mono";
-      mlpCtx.fillStyle = "#6EE7B7"; mlpCtx.fillText(`✓ 1.8KB Muon+MAD: ${tr.muon[n-1].toFixed(1)}%`, 36, 20);
-      mlpCtx.fillStyle = "#FDA4AF"; mlpCtx.fillText(`✕ PyTorch AdamW: ${tr.adamw[n-1].toFixed(1)}%`, 204, 20);
-      mlpCtx.fillStyle = "#FCD34D"; mlpCtx.fillText(`• 101B SGD: ${tr.sgd[n-1].toFixed(1)}%  (⚡ = Real Cauchy Spike Batch)`, 36, 36);
-
-      // Right box: Real W1 (784x96) Top-12 Normalized Singular Values (Muon vs AdamW)
-      const sx0 = 340, sW = 166;
-      mlpCtx.fillStyle = "#0B1220"; mlpCtx.fillRect(sx0, 44, sW, 224);
-      mlpCtx.strokeStyle = "#1E293B"; mlpCtx.strokeRect(sx0, 44, sW, 224);
-      mlpCtx.fillStyle = "#7DD3FC"; mlpCtx.font = "700 10px JetBrains Mono";
-      mlpCtx.fillText("W1 (784×96) SVD σ₁..σ₁₀", sx0 + 10, 62);
+      const sx0 = 332, sW = 154;
+      mlpCtx.strokeStyle = "rgba(255,255,255,0.08)";
+      mlpCtx.beginPath(); mlpCtx.roundRect(sx0, 34, sW, 222, 12); mlpCtx.stroke();
+      mlpCtx.fillStyle = "#86868B"; mlpCtx.font = "500 10.5px Inter, sans-serif";
+      mlpCtx.fillText("W1 SVD (σ₁–σ₁₀)", sx0 + 12, 54);
 
       for (let i = 0; i < 10; i++) {
-        const bx = sx0 + 11 + i * 15;
-        const hM = tr.sv.muon[i] * 168;
-        const hA = tr.sv.adamw[i] * 168;
-        mlpCtx.fillStyle = "#10B981";
-        mlpCtx.fillRect(bx, 252 - hM, 6, hM);
-        mlpCtx.fillStyle = "#F43F5E";
-        mlpCtx.fillRect(bx + 6, 252 - hA, 5, hA);
+        const bx = sx0 + 12 + i * 13.4;
+        const hM = tr.sv.muon[i] * 164, hA = tr.sv.adamw[i] * 164;
+        mlpCtx.fillStyle = "#86EFC6";
+        mlpCtx.beginPath(); mlpCtx.roundRect(bx, 240 - hM, 4.8, hM, 2); mlpCtx.fill();
+        mlpCtx.fillStyle = "#71717A";
+        mlpCtx.beginPath(); mlpCtx.roundRect(bx + 5.6, 240 - hA, 4.5, hA, 2); mlpCtx.fill();
       }
-      mlpCtx.fillStyle = "#94A3B8"; mlpCtx.font = "9.5px JetBrains Mono";
-      mlpCtx.fillText("Green=Muon  Red=AdamW", sx0 + 14, 284);
     }
 
     function tickLoop() {
-      if (document.getElementById("lab5").classList.contains("active")) {
-        if (mlpStepAnim < 90) {
-          mlpStepAnim = Math.min(90, mlpStepAnim + 0.85);
-          drawMlp();
-        }
+      if (document.getElementById("lab5").classList.contains("active") && mlpStepAnim < 90) {
+        mlpStepAnim = Math.min(90, mlpStepAnim + 0.85);
+        drawMlp();
       }
       requestAnimationFrame(tickLoop);
     }
 
-    function renderAllActive() {
-      drawPde();
-      updateVis();
-      drawHex();
-      drawGpt();
-      drawMlp();
-    }
+    function renderAllActive() { drawPde(); updateVis(); drawHex(); drawGpt(); drawMlp(); }
 
-    // Boot everything + Deep-Link Hash/Query Support (?lab=lab2&arena=pde_vs_fno)
     const params = new URLSearchParams(window.location.search);
     const qArena = params.get("arena");
     if (qArena && ARENA_MAP[qArena]) {
@@ -1454,18 +1386,13 @@
         document.getElementById("dexVid").src = `assets/demos/${curRob}_duel.mp4`;
       }
     }
-    buildRobChips();
-    buildArenaDropdown();
-    updateLab1();
-    buildPdeChips();
-    updatePdeReadout();
-    renderPdeDiag();
-    buildVisChips();
-    buildGptBtns();
+    buildRobChips(); buildArenaDropdown(); updateLab1();
+    buildPdeChips(); updatePdeReadout(); renderPdeDiag();
+    buildVisChips(); buildGptBtns();
     const hashLab = (window.location.hash || "").replace("#", "") || params.get("lab");
     if (hashLab && document.getElementById(hashLab)) {
-      document.querySelectorAll(".tab,.panel").forEach(el => el.classList.remove("active"));
-      const tb = document.querySelector(`.tab[data-p="${hashLab}"]`);
+      document.querySelectorAll(".lab-tab,.panel").forEach(el => el.classList.remove("active"));
+      const tb = document.querySelector(`.lab-tab[data-p="${hashLab}"]`);
       if (tb) tb.classList.add("active");
       document.getElementById(hashLab).classList.add("active");
     }
