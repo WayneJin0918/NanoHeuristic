@@ -32,7 +32,7 @@
 
 NanoHeuristic is a small benchmark for one question: **how far can plain, human-readable Python go against trained neural networks once the data shifts?** No weights, no backprop — each solution is a single file you can read in a minute, evaluated head-to-head against a real PyTorch model on held-out, distribution-shifted test sets.
 
-It started from Jiayi Weng's ([@trinkle23897](https://github.com/Trinkle23897)) [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) and asks whether the idea holds beyond one domain.
+Huge credit to **Jiayi Weng** ([@trinkle23897](https://github.com/Trinkle23897)), whose [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) sparked this project and already showed pure code beating neural nets across both control and non-control tasks. **NanoHeuristic** turns that idea into an open, cheat-proof playground — inviting everyone to explore how far heuristic learning can go across more domains, optimize existing cases, or contribute new ones.
 
 ## Six domains, one benchmark
 

@@ -31,7 +31,7 @@
 
 NanoHeuristic 想回答一个问题：**数据分布一旦偏移，纯手写、可读的 Python 代码能比训练好的神经网络走多远？** 没有权重，没有反向传播。每个解法都是一个一分钟能读完的文件，在真实任务的分布偏移盲测集上，和真实训练的 PyTorch 模型正面对比。
 
-灵感来自翁家翌（[@trinkle23897](https://github.com/Trinkle23897)）的 [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/)，我们想看看这个思路能不能推广到更多领域。
+特别致谢 **翁家翌**（[@trinkle23897](https://github.com/Trinkle23897)）的 [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) ——他的工作在运动控制与不少非控制任务中已经展示了纯代码战胜神经网络的潜力。**NanoHeuristic** 希望在此基础上搭起一个开放、防作弊的社区游乐场，邀请大家一起探索 heuristic learning 的更多可能、继续优化现有 case 或接入新领域。
 
 ## 六个领域，一个基准
 

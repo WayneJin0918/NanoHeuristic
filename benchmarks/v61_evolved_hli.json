@@ -6,7 +6,7 @@
     "train_real_mlp": {
       "task_name": "train_real_mlp",
       "track": "discovery",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/train_real_mlp.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/train_real_mlp.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -97,7 +97,7 @@
     "hex_vs_convnet": {
       "task_name": "hex_vs_convnet",
       "track": "discovery",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/hex_vs_convnet.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/hex_vs_convnet.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -210,7 +210,7 @@
     "code_vs_gpt": {
       "task_name": "code_vs_gpt",
       "track": "discovery",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/code_vs_gpt.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/code_vs_gpt.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -303,7 +303,7 @@
     "pde_vs_fno": {
       "task_name": "pde_vs_fno",
       "track": "discovery",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/pde_vs_fno.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/pde_vs_fno.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -394,7 +394,7 @@
     "humanoid_run": {
       "task_name": "humanoid_run",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/humanoid_run.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/humanoid_run.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -491,7 +491,7 @@
     "cheetah_sprint": {
       "task_name": "cheetah_sprint",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/cheetah_sprint.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/cheetah_sprint.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -588,7 +588,7 @@
     "walker_biped": {
       "task_name": "walker_biped",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/walker_biped.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/walker_biped.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -685,7 +685,7 @@
     "adroit_door": {
       "task_name": "adroit_door",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/adroit_door.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/adroit_door.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -784,7 +784,7 @@
     "adroit_hammer": {
       "task_name": "adroit_hammer",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/adroit_hammer.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/adroit_hammer.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -879,7 +879,7 @@
     "adroit_relocate": {
       "task_name": "adroit_relocate",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/adroit_relocate.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/adroit_relocate.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -974,7 +974,7 @@
     "dactyl_tactile": {
       "task_name": "dactyl_tactile",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/dactyl_tactile.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/dactyl_tactile.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -1071,7 +1071,7 @@
     "franka_kitchen": {
       "task_name": "franka_kitchen",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/franka_kitchen.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/franka_kitchen.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -1168,7 +1168,7 @@
     "ant_maze_nav": {
       "task_name": "ant_maze_nav",
       "track": "robotics",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/ant_maze_nav.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/ant_maze_nav.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -1265,7 +1265,7 @@
     "cifar10_real": {
       "task_name": "cifar10_real",
       "track": "vision",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/cifar10_real.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/cifar10_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -1378,7 +1378,7 @@
     "fmnist_real": {
       "task_name": "fmnist_real",
       "track": "vision",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/fmnist_real.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/fmnist_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
@@ -1467,7 +1467,7 @@
     "omniglot_real": {
       "task_name": "omniglot_real",
       "track": "vision",
-      "solution_path": "/pfs/echo_folder/weiyang/NanoHeuristic/nanoheuristic/solutions/small_harness/omniglot_real.py",
+      "solution_path": "nanoheuristic/solutions/small_harness/omniglot_real.py",
       "integrity": {
         "passed": true,
         "violations": [],
