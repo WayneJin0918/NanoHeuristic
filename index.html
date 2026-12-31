@@ -3,123 +3,323 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta property="og:image" content="assets/brand/social_preview.png" />
-  <title>NanoHeuristic | Beating Trained PyTorch Neural Nets with Kilobyte-Scale Code</title>
+  <title>NanoHeuristic | 用 3.7 KB 纯代码正面击败 16 个实训 PyTorch 神经网络 (HLI 77.95 [S])</title>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --void:#07090E; --panel:#0D121C; --panel2:#111827; --rule:#1E293B;
-      --ink:#F8FAFC; --ink2:#94A3B8; --ink3:#64748B;
-      --code:#10B981; --nn:#F43F5E; --cyan:#38BDF8; --amber:#F59E0B;
+      --void:#060911; --panel:#0B111E; --panel2:#0F172A; --rule:#1E293B; --rule2:#2A3952;
+      --ink:#F8FAFC; --ink2:#CBD5E1; --ink3:#94A3B8; --ink4:#64748B;
+      --code:#10B981; --code-ink:#6EE7B7; --code-soft:rgba(16,185,129,0.13);
+      --nn:#F43F5E; --nn-ink:#FDA4AF; --cyan:#38BDF8; --amber:#F59E0B; --violet:#A78BFA;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",sans-serif; background:var(--void); color:var(--ink); line-height:1.62; -webkit-font-smoothing:antialiased; }
+    body { margin:0; font-family:"Hanken Grotesk","Noto Sans SC",system-ui,sans-serif; background:radial-gradient(ellipse at 15% 0%,rgba(14,165,233,0.08),transparent 50%),radial-gradient(ellipse at 85% 8%,rgba(16,185,129,0.07),transparent 46%),var(--void); color:var(--ink); line-height:1.64; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     [data-en]{display:none;} html[data-lang="en"] [data-zh]{display:none;} html[data-lang="en"] [data-en]{display:revert;}
-    .bar { position:sticky; top:0; z-index:50; background:rgba(7,9,14,0.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--rule); }
-    .bar-in { max-width:1100px; margin:0 auto; min-height:60px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-size:18px; font-weight:800; letter-spacing:-0.025em; }
-    .brand span { color:var(--cyan); }
+    .mono { font-family:"JetBrains Mono",monospace; }
+
+    .bar { position:sticky; top:0; z-index:50; background:rgba(6,9,17,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--rule); }
+    .bar-in { max-width:1160px; margin:0 auto; min-height:60px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size:18px; font-weight:800; letter-spacing:-0.025em; display:flex; align-items:center; gap:9px; }
+    .brand-grad { background:linear-gradient(90deg,#93C5FD,#38BDF8,#34D399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .nav { display:flex; align-items:center; gap:20px; font-size:14px; font-weight:500; }
-    .nav a { color:var(--ink2); }
+    .nav a { color:var(--ink3); }
     .nav a:hover, .nav a.on { color:var(--ink); font-weight:600; }
-    .lbtn { border:1px solid var(--rule); background:var(--panel); color:var(--ink); border-radius:6px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer; }
-    .wrap { max-width:1100px; margin:0 auto; padding:36px 24px 88px; }
-    .tribute { border:1px solid rgba(56,189,248,0.28); background:linear-gradient(90deg,rgba(16,185,129,0.08),rgba(56,189,248,0.05)); border-radius:12px; padding:12px 18px; margin-bottom:28px; font-size:13.5px; color:var(--ink2); }
+    .lbtn { border:1px solid var(--rule2); background:var(--panel2); color:var(--ink); border-radius:7px; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:"JetBrains Mono",monospace; }
+
+    .wrap { max-width:1160px; margin:0 auto; padding:32px 24px 92px; }
+    .tribute { border:1px solid rgba(56,189,248,0.28); background:linear-gradient(90deg,rgba(16,185,129,0.09),rgba(56,189,248,0.05)); border-radius:12px; padding:12px 18px; margin-bottom:28px; font-size:13.5px; color:var(--ink2); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
     .tribute a { color:var(--cyan); font-weight:700; text-decoration:underline; }
-    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:34px; align-items:center; padding-bottom:36px; border-bottom:1px solid var(--rule); }
-    @media(max-width:860px){ .hero{ grid-template-columns:1fr; } }
-    h1 { font-size:clamp(27px,3.4vw,38px); line-height:1.18; letter-spacing:-0.028em; margin:10px 0 14px; }
-    .hero-vid { width:100%; border-radius:14px; border:1px solid #26334D; display:block; aspect-ratio:16/9; object-fit:cover; background:#07090E; box-shadow:0 18px 48px rgba(0,0,0,0.55); }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:28px 0; }
-    .kpi { border:1px solid var(--rule); border-radius:12px; padding:16px 18px; background:var(--panel); }
-    .kv { font-family:"JetBrains Mono",monospace; font-size:24px; font-weight:800; }
-    .kl { font-size:12.5px; color:var(--ink2); margin-top:4px; }
-    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:8px; font-size:14px; font-weight:700; }
+
+    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:36px; align-items:center; padding-bottom:36px; border-bottom:1px solid var(--rule); }
+    @media(max-width:880px){ .hero{ grid-template-columns:1fr; } }
+    h1 { font-size:clamp(27px,3.3vw,38px); line-height:1.18; letter-spacing:-0.028em; margin:10px 0 14px; }
+    .hero-vid { width:100%; border-radius:14px; border:1px solid var(--rule2); display:block; aspect-ratio:16/9; object-fit:cover; background:#060911; box-shadow:0 20px 54px rgba(0,0,0,0.58); }
+
+    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:9px; font-size:13.5px; font-weight:700; transition:transform .14s; }
+    .btn:hover { transform:translateY(-1px); }
     .btn-p { background:var(--code); color:#04130E; }
-    .btn-o { border:1px solid var(--rule); background:var(--panel); color:var(--ink); }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:14px; font-variant-numeric:tabular-nums; background:var(--panel); border-radius:12px; overflow:hidden; border:1px solid var(--rule); }
+    .btn-o { border:1px solid var(--rule2); background:var(--panel2); color:var(--ink); }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:28px 0 36px; }
+    @media(max-width:880px){ .kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .kpi { border:1px solid var(--rule2); border-radius:13px; padding:16px 18px; background:var(--panel); position:relative; overflow:hidden; }
+    .kpi::before { content:""; position:absolute; left:0; top:0; right:0; height:2px; background:var(--accent,var(--code)); }
+    .kv { font-family:"JetBrains Mono",monospace; font-size:23px; font-weight:800; }
+    .kl { font-size:12.5px; color:var(--ink3); margin-top:5px; line-height:1.48; }
+
+    /* 4 Visceral Signature Case Studies */
+    .sec-hd { margin:38px 0 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; }
+    .sec-hd h2 { margin:4px 0 0; font-size:22px; letter-spacing:-0.02em; }
+    .cases-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    @media(max-width:860px){ .cases-grid{ grid-template-columns:1fr; } }
+    .ccard { border:1px solid var(--rule2); border-radius:14px; padding:20px; background:var(--panel); display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:border-color .16s; }
+    .ccard:hover { border-color:var(--code); }
+    .ccard h3 { margin:5px 0 6px; font-size:17px; letter-spacing:-0.015em; }
+    .ccard p { margin:0; font-size:13.3px; color:var(--ink2); line-height:1.58; }
+    .eq-chip { background:#060A14; border:1px solid var(--rule); border-radius:8px; padding:9px 12px; font-family:"JetBrains Mono",monospace; font-size:11.8px; color:var(--code-ink); overflow-x:auto; }
+    .cfoot { display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--rule); font-size:12.5px; font-family:"JetBrains Mono",monospace; }
+
+    /* HLI Charter Callout */
+    .hli-banner { margin-top:34px; border:1px solid rgba(56,189,248,0.34); border-radius:14px; padding:20px 24px; background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(16,185,129,0.07)); display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; align-items:center; }
+    @media(max-width:860px){ .hli-banner{ grid-template-columns:1fr; } }
+
+    /* Leaderboard Table */
+    .flt-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .fbtn { border:1px solid var(--rule2); background:var(--panel); color:var(--ink3); border-radius:7px; padding:5px 12px; font-size:12px; font-family:"JetBrains Mono",monospace; font-weight:600; cursor:pointer; }
+    .fbtn.active { background:var(--code); color:#04130E; border-color:var(--code); font-weight:700; }
+    table { width:100%; border-collapse:collapse; font-size:12.8px; font-variant-numeric:tabular-nums; background:var(--panel); border-radius:13px; overflow:hidden; border:1px solid var(--rule2); }
     th, td { padding:10px 12px; border-bottom:1px solid var(--rule); text-align:left; }
-    th { background:#111927; color:var(--ink2); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+    th { background:#0F172A; color:var(--ink3); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; }
+    tbody tr { cursor:pointer; transition:background .12s; }
+    tbody tr:hover { background:rgba(56,189,248,0.06); }
     td.num, th.num { text-align:right; font-family:"JetBrains Mono",monospace; }
-    .tag { font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 7px; border-radius:5px; background:#162235; color:var(--cyan); }
-    .win { color:var(--code); font-weight:700; }
-    .nncol { color:#FDA4AF; }
+    .tag { font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 7px; border-radius:5px; background:#152238; color:var(--cyan); font-weight:600; }
+    .win { color:var(--code-ink); font-weight:700; }
+    .nncol { color:var(--nn-ink); }
   </style>
 </head>
 <body>
   <header class="bar">
     <div class="bar-in">
-      <a class="brand" href="index.html"><svg viewBox="0 0 128 128" width="28" height="28" style="vertical-align:-7px;margin-right:8px;border-radius:7px;"><defs><linearGradient id="nbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="55%" stop-color="#10B981"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient></defs><rect x="6" y="6" width="116" height="116" rx="29" fill="#080E1E" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="3"/><path d="M 27.5 34.5 L 13.5 64 L 27.5 93.5 L 29.8 92.2 L 18.2 64 L 29.8 35.8 Z" fill="#38BDF8" opacity="0.7"/><path d="M 100.5 34.5 L 114.5 64 L 100.5 93.5 L 98.2 92.2 L 109.8 64 L 98.2 35.8 Z" fill="#10B981" opacity="0.7"/><polygon points="33,31.5 39.5,28 46,31.5 39.5,35" fill="#E0F2FE"/><polygon points="33,31.5 39.5,35 39.5,101 33,97.5" fill="#7DD3FC"/><polygon points="39.5,35 46,31.5 46,97.5 39.5,101" fill="#0284C7"/><polygon points="49.5,29.5 55.5,26.5 78.5,87.5 78.5,99.5 49.5,42.5" fill="url(#nbG)"/><polygon points="82,47.5 88.5,44 95,47.5 88.5,51" fill="#D1FAE5"/><polygon points="82,47.5 88.5,51 88.5,101 82,97.5" fill="#34D399"/><polygon points="88.5,51 95,47.5 95,97.5 88.5,101" fill="#059669"/><path d="M 88.5 14.5 Q 89.8 25.8 100.5 27.5 Q 89.8 29.2 88.5 40.5 Q 87.2 29.2 76.5 27.5 Q 87.2 25.8 88.5 14.5 Z" fill="#FFFFFF"/></svg>Nano<span>Heuristic</span></a>
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 128 128" width="30" height="30" style="border-radius:7px;"><defs><linearGradient id="nbG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="55%" stop-color="#10B981"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient></defs><rect x="6" y="6" width="116" height="116" rx="29" fill="#080E1E" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="3"/><path d="M 27.5 34.5 L 13.5 64 L 27.5 93.5 L 29.8 92.2 L 18.2 64 L 29.8 35.8 Z" fill="#38BDF8" opacity="0.72"/><path d="M 100.5 34.5 L 114.5 64 L 100.5 93.5 L 98.2 92.2 L 109.8 64 L 98.2 35.8 Z" fill="#10B981" opacity="0.72"/><polygon points="33,31.5 39.5,28 46,31.5 39.5,35" fill="#E0F2FE"/><polygon points="33,31.5 39.5,35 39.5,101 33,97.5" fill="#7DD3FC"/><polygon points="39.5,35 46,31.5 46,97.5 39.5,101" fill="#0284C7"/><polygon points="49.5,29.5 55.5,26.5 78.5,87.5 78.5,99.5 49.5,42.5" fill="url(#nbG)"/><polygon points="82,47.5 88.5,44 95,47.5 88.5,51" fill="#D1FAE5"/><polygon points="82,47.5 88.5,51 88.5,101 82,97.5" fill="#34D399"/><polygon points="88.5,51 95,47.5 95,97.5 88.5,101" fill="#059669"/><path d="M 88.5 14.5 Q 89.8 25.8 100.5 27.5 Q 89.8 29.2 88.5 40.5 Q 87.2 29.2 76.5 27.5 Q 87.2 25.8 88.5 14.5 Z" fill="#FFFFFF"/></svg>
+        <span>Nano<span class="brand-grad">Heuristic</span></span>
+      </a>
       <nav class="nav">
-        <a class="on" href="index.html"><span data-zh>代码 vs 神经网络总榜</span><span data-en>Code vs Neural Nets</span></a>
-        <a href="demo.html"><span data-zh>实时对决实验室</span><span data-en>Live Duel Lab</span></a>
+        <a class="on" href="index.html"><span data-zh>16 项大满贯总榜与导读</span><span data-en>16-Arena Monograph</span></a>
+        <a href="demo.html"><span data-zh>五大实时交互实验室 →</span><span data-en>5 Interactive Labs →</span></a>
         <a href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub ↗</a>
-        <button class="lbtn" id="langBtn">EN / 中</button>
+        <button class="lbtn" id="langBtn">中 / EN</button>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <div class="tribute">
-      <span data-zh>致敬与灵感源泉：<strong style="color:#F8FAFC">Jiayi Weng (@trinkle23897)</strong> — <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a> · <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a></span>
-      <span data-en>Tribute &amp; Inspiration: <strong style="color:#F8FAFC">Jiayi Weng (@trinkle23897)</strong> — <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a> · <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a></span>
+      <div>
+        <span data-zh>致敬与核心灵感：<strong style="color:#F8FAFC">Jiayi Weng (@trinkle23897)</strong> — <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">《Beating Neural Nets with Code》</a> · <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a></span>
+        <span data-en>Tribute &amp; Core Inspiration: <strong style="color:#F8FAFC">Jiayi Weng (@trinkle23897)</strong> — <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank">Beating Neural Nets with Code</a> · <a href="https://github.com/Trinkle23897/beating-neural-nets" target="_blank">Trinkle23897/beating-neural-nets</a></span>
+      </div>
+      <span class="mono" style="font-size:11.5px;color:var(--code-ink);">ZERO NEURAL WEIGHTS · ZERO BACKPROPAGATION · HLI AUDITED</span>
     </div>
 
     <section class="hero">
       <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--code);font-weight:700;">16 REAL ARENAS · 8 NEURAL ARCHITECTURES DEFEATED · 16/16 WINS (167× SMALLER)</div>
+        <div class="mono" style="font-size:11.5px;color:var(--code-ink);font-weight:700;">16 REAL FRONTIER ARENAS · 8 DEEP LEARNING ARCHITECTURES DEFEATED · HLI 77.95 [S]</div>
         <h1>
-          <span data-zh>用 3.7 KB 纯代码正面击败真实训练的 PyTorch 神经网络</span>
-          <span data-en>Beating Trained PyTorch Neural Networks with 3.7 KB of Pure Code</span>
+          <span data-zh>用 3.7 KB 可解释纯代码，正面击败 16 个真实训练的 PyTorch 神经网络</span>
+          <span data-en>Beating 16 H200-Trained PyTorch Neural Networks with 3.7 KB of Pure Code</span>
         </h1>
         <p style="color:var(--ink2);font-size:15px;margin:0 0 22px;">
-          <span data-zh>零合成玩具任务：在 17 自由度 3D 全身人形推搡抗扰、猎豹/双足高速奔跑、30-DoF 灵巧手、真实 CIFAR-10 / Fashion-MNIST / Omniglot、真实 7.6 万参数神经网络优化器发现与 19.4 万参数残差卷积 Hex 等 12 个真实竞技场上，从 232 字节种子进化出的纯代码实现 12/12 全面胜出。</span>
-          <span data-en>Zero synthetic toy puzzles: across 17-DoF 3D Humanoid push-recovery, HalfCheetah/Walker2d sprinting, 30-DoF ShadowHand/Dactyl, real CIFAR-10/Fashion-MNIST/Omniglot, real 76K-param MLP optimizer discovery, and 194K-param HexConvNet, kilobyte-scale code achieves 12/12 wins.</span>
+          <span data-zh>拒绝合成玩具题目：在 <strong>9 项真实 3D MuJoCo 具身机械臂、30-DoF 灵巧手与全身抗扰运动</strong>，<strong>3 项真实视觉数据集（CIFAR-10 / Fashion-MNIST / Omniglot）</strong>，以及 <strong>4 项前沿神经求解器对决（对抗 356K 自回归 GPT、279K 傅里叶神经算子 FNO-1D、194K AlphaGo 残差网络与 76K-MLP AdamW）</strong>共 16 个竞技场上，从平均 262 字节种子进化出的纯代码实现 <strong>16/16 盲测全胜（80.7 vs 44.6，体积缩小 167 倍）</strong>。</span>
+          <span data-en>Zero synthetic toy puzzles: across 9 real 3D MuJoCo embodied manipulation &amp; locomotion arenas, 3 real vision datasets (CIFAR-10, Fashion-MNIST, Omniglot), and 4 frontier neural-solver duels (vs 356K Causal GPT, 279K FNO-1D, 194K Residual HexConvNet, and AdamW on a 76K-param MLP), pure code evolved from 262-byte seeds achieves a 16/16 blind-OOD sweep (80.7 vs 44.6, 167× smaller).</span>
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn btn-p" href="demo.html"><span data-zh>进入「代码 vs 神经网络」实时对决实验室 →</span><span data-en>Enter Live Code-vs-NN Duel Lab →</span></a>
+          <a class="btn btn-p" href="demo.html"><span data-zh>进入五大实时交互实验室（激波 / 强光显微镜 / 可对弈 Hex / 3D 分屏）→</span><span data-en>Open 5 Interactive Visual Labs (PDE / Vision / Playable Hex / 3D) →</span></a>
           <a class="btn btn-o" href="https://github.com/WayneJin0918/NanoHeuristic" target="_blank">GitHub</a>
         </div>
       </div>
       <div>
-        <video class="hero-vid" src="assets/nanoheuristic_10s_hero.mp4" poster="assets/nanoheuristic_10s_hero.gif" autoplay loop muted playsinline></video>
+        <video class="hero-vid" src="assets/nanoheuristic_10s_hero.mp4" poster="assets/nanoheuristic_10s_hero.gif" autoplay loop muted playsinline controls></video>
       </div>
     </section>
 
     <div class="kpis">
-      <div class="kpi"><div class="kv" style="color:var(--code)">16 / 16 WINS</div><div class="kl"><span data-zh>对决 H200 实训 PyTorch 神经网络盲测全胜（82.2 vs 51.4，+30.8 优势）</span><span data-en>12/12 Blind-OOD victories vs H200-trained PyTorch Neural Nets (+30.8 margin)</span></div></div>
-      <div class="kpi"><div class="kv" style="color:var(--cyan)">167× SMALLER</div><div class="kl"><span data-zh>纯代码平均仅 3.7 KB，对比 PyTorch 神经网络平均 578 KB 浮点权重</span><span data-en>3.7 KB mean pure code vs 578 KB mean PyTorch float32 weights</span></div></div>
-      <div class="kpi"><div class="kv" style="color:var(--amber)">232 BYTES</div><div class="kl"><span data-zh>v0_seed 极简起始种子平均体积（经 v1 1.4 KB 原语跃迁至 v2 3.7 KB）</span><span data-en>Mean v0_seed starter size (evolving via v1 1.4 KB to v2 3.7 KB)</span></div></div>
-      <div class="kpi"><div class="kv" style="color:#C084FC">80.0% vs 74.6%</div><div class="kl"><span data-zh>1.8 KB Muon+Lion 代码在真实 7.6 万参数 MLP 上击败 AdamW</span><span data-en>1.8 KB Muon+Lion code beats AdamW training a real 76,330-param MLP</span></div></div>
+      <div class="kpi" style="--accent:var(--code)">
+        <div class="kv" style="color:var(--code-ink)">16 / 16 WINS</div>
+        <div class="kl"><span data-zh>盲测分布偏移（OOD）全胜 H200 实训神经网络（均分 80.7 vs 44.6，净胜 +36.1 分）</span><span data-en>16/16 blind-OOD victories vs H200-trained PyTorch NNs (80.7 vs 44.6, +36.1 margin)</span></div>
+      </div>
+      <div class="kpi" style="--accent:var(--cyan)">
+        <div class="kv" style="color:var(--cyan)">HLI 77.95 [S]</div>
+        <div class="kl"><span data-zh>Heuristic Learning Index 综合效能（v0 36.5 → v1 69.6 → v2 78.0，大幅超越无约束 NN 基准 42.5）</span><span data-en>Audited Quality × Parsimony × Learning Economy (v0 36.5 → v1 69.6 → v2 78.0 vs NN ref 42.5)</span></div>
+      </div>
+      <div class="kpi" style="--accent:var(--amber)">
+        <div class="kv" style="color:#FCD34D">167× SMALLER</div>
+        <div class="kl"><span data-zh>纯代码平均仅 3.7 KB（78.7 行 SLOC），对比 PyTorch 神经网络平均 622 KB 浮点权重</span><span data-en>3.7 KB mean readable Python (78.7 SLOC) vs 622 KB mean PyTorch float32 weights</span></div>
+      </div>
+      <div class="kpi" style="--accent:var(--violet)">
+        <div class="kv" style="color:#DDD6FE">8 ARCH FAMILIES</div>
+        <div class="kl"><span data-zh>全面击败 GPT、FNO-1D、ConvNet-BN、ProtoNet、AlphaGo ResNet、AdamW 与灵巧手 RL 网络</span><span data-en>Defeats Causal GPT, FNO-1D, ConvNet-BN, ProtoNet, AlphaGo ResNet, AdamW &amp; RL MLPs</span></div>
+      </div>
     </div>
 
-    <h2 style="font-size:20px;margin:34px 0 6px;"><span data-zh>12 项「纯代码进化 (v0 → v1 → v2) vs. 真实 PyTorch 神经网络」正面对决榜</span><span data-en>12-Arena Code Evolution (v0 → v1 → v2) vs. Trained PyTorch Neural Networks</span></h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Track</th>
-          <th>Real Arena &amp; PyTorch Opponent</th>
-          <th class="num">v0 Seed HLI</th>
-          <th class="num">v1 Harness HLI</th>
-          <th class="num">v2 Oracle HLI [ID/OOD]</th>
-          <th class="num">PyTorch NN (HLI-Ref)</th>
-          <th class="num">OOD Win &amp; Size</th>
-        </tr>
-      </thead>
-      <tbody id="tb"></tbody>
-    </table>
+    <!-- 4 Unmistakable Signature Case Studies -->
+    <div class="sec-hd">
+      <div>
+        <div class="mono" style="font-size:11.5px;color:var(--cyan);font-weight:700;"><span data-zh>四大最具视觉冲击力的破局实证（点击卡片直接进入对应交互沙盒）</span><span data-en>FOUR UNMISTAKABLE CASE STUDIES (CLICK TO LAUNCH INTERACTIVE SANDBOX)</span></div>
+        <h2><span data-zh>神经网络究竟输在哪里？千字节启发式代码抓住了什么物理与数学本质？</span><span data-en>Why Do Neural Nets Shatter Under OOD—and What Invariants Does Kilobyte Code Capture?</span></h2>
+      </div>
+    </div>
+
+    <div class="cases-grid">
+      <a class="ccard" href="demo.html#lab2">
+        <div>
+          <span class="tag">CASE 01 · SCIENTIFIC PDE · HLI 93.3 [SS] (850× SMALLER)</span>
+          <h3><span data-zh>刀锋激波方程：36 行去混叠谱方法 vs 27.9 万参数 FNO-1D</span><span data-en>Burgers Shockwave Cliff: 36-Line Spectral RK4 vs 279K FNO-1D</span></h3>
+          <p><span data-zh><strong>为什么极度明显：</strong>1.09 MB 的傅里叶神经算子截断在 k=14 个低频模态，一旦粘性降至 ν=0.004 形成垂直激波，激波两侧立刻爆出肉眼刺眼的<strong>吉布斯（Gibbs）高频锯齿假震荡（OOD 暴跌至 34.5）</strong>；而 1.3 KB 纯代码使用 Orszag 2/3 去混叠准则与积分因子 RK4，零震荡贴合真解（<strong>99.5 OOD</strong>）。</span><span data-en><strong>Why it's unmistakable:</strong> 1.09 MB FNO-1D truncates at k=14 modes—when viscosity drops to ν=0.004, violent crimson Gibbs ringing erupts across the shock cliff (34.5 OOD), while 1.3 KB Orszag 2/3-dealiased Integrating-Factor RK4 tracks the shock razor-clean at 99.5 OOD.</span></p>
+        </div>
+        <div class="eq-chip">dealias = (k &lt;= M//3); uh = E2*uh + dt/6*(E2*a + 2*E*(b+c) + d)</div>
+        <div class="cfoot"><span class="nncol">FNO-1D: 34.5 OOD (1.09 MB)</span><span class="win"><span data-zh>进入激波实时手绘沙盒 →</span><span data-en>Launch Live Shockwave Sandbox →</span></span></div>
+      </a>
+
+      <a class="ccard" href="demo.html#lab1">
+        <div>
+          <span class="tag">CASE 02 · 3D EMBODIED ROBOTICS · 9 MUJOCO DUELS</span>
+          <h3><span data-zh>生锈门锁、25N 猛推与厨房三连控：几何与牛顿力学击败黑盒策略</span><span data-en>Stiff Door Latch, 25N Humanoid Shove &amp; 3-Appliance Panda Kitchen</span></h3>
+          <p><span data-zh><strong>为什么极度明显：</strong>分屏画面中，左侧神经网络在 2.2 倍高刚度门把手上直接打滑脱手（<strong>0° 锁死</strong>）、受 25N 侧推当场扑街（<strong>1.5m 摔倒</strong>）、在三阶段厨房灶台前空抓卡死（<strong>0/3</strong>）；右侧 3.3~5.3 KB 代码凭五指包络锁扣、牛顿第三定律承重髋反作用力矩与阻尼雅可比伪逆实现 <strong>89° 全开 / 19.7m 冲刺 / 3/3 全通</strong>！</span><span data-en><strong>Why it's unmistakable:</strong> Split-screen 3D physics shows PyTorch MLPs slipping off stiff latches (0°), crashing flat on 25N shoves (1.5m), and stalling at 0/3 kitchen appliances—while 3.3–5.3 KB mechanics &amp; Jacobian FSM code swings doors 89° wide, sprints 19.7m, and solves 3/3 appliances.</span></p>
+        </div>
+        <div class="eq-chip">tq = servo + stance_w * (newton_rxn - servo.sum()); dq = J_pinv @ (tgt - ee)</div>
+        <div class="cfoot"><span class="nncol">NN OOD: 9.7–61.2 (330–626 KB)</span><span class="win"><span data-zh>观看高清分屏对决与源码 →</span><span data-en>Watch 3D Split Duels &amp; Code →</span></span></div>
+      </a>
+
+      <a class="ccard" href="demo.html#lab3">
+        <div>
+          <span class="tag">CASE 03 · ZERO-GRADIENT VISION · +33.2 OOD MARGIN</span>
+          <h3><span data-zh>侧向强光射灯与传感器噪点：4.5 KB 光照平面剥离 vs 1.65 MB 卷积网络</span><span data-en>Spotlight Glare &amp; Sensor Noise: 4.5 KB Plane Removal vs 1.65 MB CNN</span></h3>
+          <p><span data-zh><strong>为什么极度明显：</strong>当真实服饰/自然照片叠加橱窗侧向强光渐变时，1.65 MB 卷积网络把亮斑直接误判为手提包或外套（Fashion-MNIST OOD 腰斩至 <strong>50.4%</strong>）；而 4.5 KB 代码从外圈 2 像素边框最小二乘拟合二维光照平面并一把减去，配合 Jiayi 伪逆局部块与共现核稳居 <strong>83.6%</strong>。</span><span data-en><strong>Why it's unmistakable:</strong> Under directional 2D spotlight glare, a 1.65 MB BatchNorm ConvNet mistakes illumination ramps for bright fabric (crashing to 50.4% OOD), while 4.5 KB border-plane subtraction + pinverse patch kernel ridge holds firm at 83.6%.</span></p>
+        </div>
+        <div class="eq-chip">Fc = median3(X) - fit_border_plane_2px(X); W = pinv(patches_4x4)</div>
+        <div class="cfoot"><span class="nncol">ConvNet-BN: 50.4% (1.65 MB)</span><span class="win"><span data-zh>拖动强光显微镜亲自验证 →</span><span data-en>Scrub Live Glare Microscope →</span></span></div>
+      </a>
+
+      <a class="ccard" href="demo.html#lab4">
+        <div>
+          <span class="tag">CASE 04 · SYMBOLIC &amp; OPTIMIZER DISCOVERY · 100% HEX / MUON</span>
+          <h3><span data-zh>基尔霍夫电路横扫 194K 残差网络 · 复制指针胜 GPT · 1.8KB Muon 胜 AdamW</span><span data-en>Kirchhoff Hex Sweeps 194K ResNet · Copy-Ptr Beats GPT · Muon Beats AdamW</span></h3>
+          <p><span data-zh><strong>为什么极度明显：</strong>7×7 Hex 棋盘上，4.9 KB 双距离电势与双桥护桥反射对 756 KB AlphaGo 残差网络打出 <strong>100% 盲测全胜</strong>；2.7 KB 实时 64 字节复制指针零样本拷贝新代码变量名击败 356K GPT（<strong>46.4% vs 27.9%</strong>）；1.8 KB Newton-Schulz 矩阵正交化在真实 7.6 万参数 MLP 上击败 AdamW（<strong>80.0% vs 74.6%</strong>）。</span><span data-en><strong>Why it's unmistakable:</strong> 4.9 KB 0-1 BFS potential + Two-Bridge defense sweeps a 194K Residual ConvNet 100%–0%; a 64-byte Copy-Pointer beats a 356K GPT on novel Python identifiers; 1.8 KB Newton-Schulz orthogonalization beats AdamW training a real 76K-param MLP.</span></p>
+        </div>
+        <div class="eq-chip">for _ in range(3): X = 1.5*X - 0.5*(X @ X.T @ X)  # Muon Ortho + MAD Gate</div>
+        <div class="cfoot"><span class="nncol">HexConvNet 50% | GPT 27.9%</span><span class="win"><span data-zh>亲自下棋挑战 4.9KB 电路 AI →</span><span data-en>Play vs 4.9KB Kirchhoff Hex AI →</span></span></div>
+      </a>
+    </div>
+
+    <!-- HLI Evaluation System Charter Summary -->
+    <section class="hli-banner">
+      <div>
+        <div class="mono" style="font-size:11.5px;color:var(--code-ink);font-weight:700;">HEURISTIC LEARNING INDEX (HLI) · 合规 · 精简 · 低消耗 · 强泛化</div>
+        <h3 style="margin:5px 0 8px;font-size:18.5px;">
+          <span data-zh>不只是比最终涨点：从「学习总消耗 × 程序代码体积 × 盲测泛化成效」三维严格评估</span>
+          <span data-en>Beyond Raw Accuracy: Auditing Learning Cost × Program Parsimony × Blind-OOD Effectiveness</span>
+        </h3>
+        <p style="margin:0;font-size:13.4px;color:var(--ink2);">
+          <span data-zh>为防止把神经网络浮点权重硬编码塞进代码字符串（Weight Smuggling）或靠无限暴力搜索刷榜，<code>nanoheuristic.hli</code> 实施香农信息熵与字面量张量红线审计（<code>G_comp ∈ {0,1}</code>），结合 SHA-256 账本记录学习过程 Token、演化轮次与沙盒评估次数（<code>LCU</code>），确保每一个高分启发式都<strong>真正简单、合规、可解释、可复现</strong>。</span>
+          <span data-en>To prevent weight smuggling or brute-force overfitting, <code>nanoheuristic.hli</code> enforces AST literal &amp; Shannon-entropy anti-smuggling gates (<code>G_comp ∈ {0,1}</code>) alongside SHA-256 <code>LearningLedger</code> cost accounting (<code>LCU</code>: LLM tokens + mutation rounds + ID sandbox trials; 0 OOD access).</span>
+        </p>
+      </div>
+      <div class="eq-chip" style="font-size:12.2px;line-height:1.75;padding:14px 16px;">
+        HLI = G_comp · [ 0.55·Q + min(1, Q/45)·(0.25·P + 0.20·E) ]<br/>
+        <span style="color:var(--ink3)">• v0 Seed (262 B · 0.21 LCU):</span>  HLI 36.53 [D]<br/>
+        <span style="color:var(--cyan)">• v1 Harness (1.2 KB · 2.76 LCU):</span> HLI 69.57 [A] (11/16 Wins)<br/>
+        <span style="color:var(--code-ink);font-weight:700;">• v2 Oracle (3.7 KB · 7.98 LCU):  HLI 77.95 [S] (16/16 Wins!)</span>
+      </div>
+    </section>
+
+    <!-- Full 16-Arena Interactive Leaderboard -->
+    <div class="sec-hd" style="margin-top:42px;">
+      <div>
+        <div class="mono" style="font-size:11.5px;color:var(--code-ink);font-weight:700;"><span data-zh>点击表中任意一行，直接跳转实验室查看该任务的对决可视化与 v0→v1→v2 完整源码</span><span data-en>CLICK ANY ROW TO OPEN ITS INTERACTIVE VISUALIZATION &amp; v0→v1→v2 PYTHON SOURCE</span></div>
+        <h2><span data-zh>16 项「纯代码三阶进化 (v0 → v1 → v2) vs 实训 PyTorch 神经网络」HLI 大满贯总榜</span><span data-en>16-Arena Pure-Code Evolution (v0 → v1 → v2) vs. Trained PyTorch Neural Nets Leaderboard</span></h2>
+      </div>
+      <div class="flt-row" id="fltRow">
+        <button class="fbtn active" data-trk="all"><span data-zh>全部 16 项</span><span data-en>All 16</span></button>
+        <button class="fbtn" data-trk="robotics"><span data-zh>3D 具身与灵巧手 (9)</span><span data-en>3D Robotics (9)</span></button>
+        <button class="fbtn" data-trk="vision"><span data-zh>真实视觉分类 (3)</span><span data-en>Real Vision (3)</span></button>
+        <button class="fbtn" data-trk="discovery"><span data-zh>前沿算子/博弈/优化器 (4)</span><span data-en>Frontier Discovery (4)</span></button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th><span data-zh>真实竞技场 &amp; H200 神经网络对手</span><span data-en>Real Arena &amp; H200 PyTorch Opponent</span></th>
+            <th class="num">v0 Seed HLI</th>
+            <th class="num">v1 Harness HLI</th>
+            <th class="num">v2 Pure Code HLI [ID/OOD]</th>
+            <th class="num">PyTorch NN [ID/OOD]</th>
+            <th class="num"><span data-zh>盲测净胜 &amp; 压缩比</span><span data-en>OOD Win &amp; Size</span></th>
+          </tr>
+        </thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
   </main>
 
   <script>
     const html = document.documentElement;
     html.dataset.lang = localStorage.getItem("nh_lang") || "zh";
-    document.getElementById("langBtn").onclick = () => { html.dataset.lang = html.dataset.lang==="zh"?"en":"zh"; localStorage.setItem("nh_lang", html.dataset.lang); };
-    const ROWS = [["robotics", "franka_kitchen · vs 3D Panda MLP (329KB)", "HLI 11.0 [291B · 0.2 LCU]", "HLI 18.1 [1.3KB · 2.5 LCU]", "HLI 72.9 [A] (87.5/66.1)", "41.2 / 9.7 (Ref 28.3)", "+56.4 OOD (68×)"], ["robotics", "ant_maze_nav · vs 3D AntMaze MLP (378KB)", "HLI 39.2 [212B · 0.2 LCU]", "HLI 70.6 [544B · 2.4 LCU]", "HLI 83.1 [S] (95.6/92.8)", "73.8 / 25.7 (Ref 39.7)", "+67.1 OOD (108×)"], ["robotics", "humanoid_run · vs 3D Humanoid MLP (626KB)", "HLI 22.8 [214B · 0.2 LCU]", "HLI 79.9 [2.1KB · 3.5 LCU]", "HLI 80.9 [S] (99.9/79.8)", "38.5 / 17.3 (Ref 28.6)", "+62.5 OOD (197×)"], ["robotics", "cheetah_sprint · vs HalfCheetah MLP (284KB)", "HLI 18.9 [196B · 0.2 LCU]", "HLI 18.1 [1.0KB · 2.5 LCU]", "HLI 75.7 [A] (86.1/76.9)", "68.8 / 36.2 (Ref 42.2)", "+40.7 OOD (64×)"], ["robotics", "walker_biped · vs Walker2d MLP (284KB)", "HLI 11.2 [210B · 0.2 LCU]", "HLI 38.8 [1.7KB · 3.0 LCU]", "HLI 82.7 [S] (99.6/86.3)", "88.9 / 72.4 (Ref 54.8)", "+13.9 OOD (109×)"], ["robotics", "adroit_door · vs 28-DoF Door MLP (328KB)", "HLI 23.7 [310B · 0.2 LCU]", "HLI 83.2 [3.0KB · 4.4 LCU]", "HLI 80.5 [S] (95.8/92.6)", "79.3 / 61.2 (Ref 50.2)", "+31.4 OOD (64×)"], ["robotics", "adroit_hammer · vs 26-DoF Hammer MLP (333KB)", "HLI 16.4 [301B · 0.2 LCU]", "HLI 90.1 [1.9KB · 4.0 LCU]", "HLI 80.1 [S] (97.9/97.8)", "95.5 / 87.3 (Ref 59.5)", "+10.5 OOD (69×)"], ["robotics", "adroit_relocate · vs 30-DoF Sphere MLP (330KB)", "HLI 32.1 [282B · 0.2 LCU]", "HLI 92.7 [2.0KB · 3.8 LCU]", "HLI 83.9 [S] (97.1/94.4)", "74.3 / 57.3 (Ref 48.4)", "+37.2 OOD (94×)"], ["robotics", "dactyl_tactile · vs 92-Touch Cube MLP (448KB)", "HLI 29.7 [181B · 0.2 LCU]", "HLI 81.2 [1.1KB · 3.3 LCU]", "HLI 75.5 [A] (89.8/77.5)", "64.1 / 34.2 (Ref 39.8)", "+43.2 OOD (96×)"], ["vision", "cifar10_real · vs 4-Layer ConvNet (1.00MB)", "HLI 48.9 [268B · 0.2 LCU]", "HLI 70.0 [350B · 2.0 LCU]", "HLI 61.2 [B] (61.0/48.8)", "73.5 / 37.8 (Ref 38.8)", "+11.0 OOD (206×)"], ["vision", "fmnist_real · vs LeNet-BN ConvNet (1.65MB)", "HLI 83.4 [268B · 0.2 LCU]", "HLI 86.0 [350B · 2.0 LCU]", "HLI 77.1 [A] (85.5/83.6)", "85.9 / 50.4 (Ref 42.3)", "+33.2 OOD (372×)"], ["vision", "omniglot_real · vs 4-Block ProtoNet (437KB)", "HLI 44.3 [234B · 0.2 LCU]", "HLI 80.7 [312B · 1.4 LCU]", "HLI 77.5 [A] (88.6/69.1)", "80.8 / 37.8 (Ref 43.3)", "+31.4 OOD (150×)"], ["discovery", "code_vs_gpt · vs Causal GPT (1.39MB)", "HLI 60.9 [384B · 0.2 LCU]", "HLI 71.4 [467B · 2.0 LCU]", "HLI 67.6 [B] (55.1/46.4)", "42.1 / 27.9 (Ref 30.4)", "+18.5 OOD (525×)"], ["discovery", "pde_vs_fno · vs Fourier FNO-1D (1.09MB)", "HLI 60.1 [521B · 0.2 LCU]", "HLI 81.5 [805B · 2.0 LCU]", "HLI 93.3 [SS] (100.0/99.5)", "97.2 / 34.5 (Ref 41.0)", "+65.0 OOD (850×)"], ["discovery", "train_real_mlp · vs AdamW on 76K MLP (298KB)", "HLI 74.2 [101B · 0.2 LCU]", "HLI 84.9 [1.0KB · 2.7 LCU]", "HLI 78.7 [S] (79.4/80.0)", "78.8 / 74.6 (Ref 53.8)", "+5.4 OOD (164×)"], ["discovery", "hex_vs_convnet · vs Residual HexConvNet (756KB)", "HLI 7.7 [217B · 0.2 LCU]", "HLI 66.1 [1.7KB · 2.9 LCU]", "HLI 76.6 [A] (62.5/100.0)", "50.0 / 50.0 (Ref 39.7)", "+50.0 OOD (156×)"], ["ALL 16", "16-ARENA HLI GRAND-SLAM MEAN", "HLI 36.53 [262B · 0.21 LCU]", "HLI 69.57 [1.2KB · 2.76 LCU]", "HLI 77.95 [S] (86.3/80.7)", "70.8 / 44.6 (Ref 42.5)", "16/16 WINS (167×)"]];
-    document.getElementById("tb").innerHTML = ROWS.map((r,i) =>
-      `<tr style="${i===16?'font-weight:700;background:#131E30':''}"><td><span class="tag">${r[0]}</span></td><td>${r[1]}</td><td class="num" style="color:var(--ink3)">${r[2]}</td><td class="num">${r[3]}</td><td class="num win">${r[4]}</td><td class="num nncol">${r[5]}</td><td class="num win">${r[6]}</td></tr>`
-    ).join("");
+    document.getElementById("langBtn").onclick = () => {
+      html.dataset.lang = html.dataset.lang === "zh" ? "en" : "zh";
+      localStorage.setItem("nh_lang", html.dataset.lang);
+      renderTable();
+    };
+
+    const LAB_FOR_TASK = {
+      pde_vs_fno:"lab2", fmnist_real:"lab3", cifar10_real:"lab3", omniglot_real:"lab3",
+      hex_vs_convnet:"lab4", code_vs_gpt:"lab5", train_real_mlp:"lab5"
+    };
+
+    const ROWS = [
+      ["franka_kitchen","robotics","9-DoF Franka 厨房三家电 · vs Visuomotor MLP (329KB)","franka_kitchen · vs 3D Panda MLP (329KB)","HLI 11.0 [291B]","HLI 18.1 [1.3KB]","HLI 72.9 [A] (87.5 / 66.1)","41.2 / 9.7 (Ref 28.3)","+56.4 OOD (68×)"],
+      ["ant_maze_nav","robotics","8-DoF 3D 四足 U型迷宫 · vs Goal-Cond MLP (378KB)","ant_maze_nav · vs 3D AntMaze MLP (378KB)","HLI 39.2 [212B]","HLI 70.6 [544B]","HLI 83.1 [S] (95.6 / 92.8)","73.8 / 25.7 (Ref 39.7)","+67.1 OOD (108×)"],
+      ["humanoid_run","robotics","17-DoF 3D 人形 25N 抗推 · vs Humanoid MLP (626KB)","humanoid_run · vs 3D Humanoid MLP (626KB)","HLI 22.8 [214B]","HLI 79.9 [2.1KB]","HLI 80.9 [S] (99.9 / 79.8)","38.5 / 17.3 (Ref 28.6)","+62.5 OOD (197×)"],
+      ["adroit_door","robotics","28-DoF 灵巧手生锈门锁 · vs Door MLP (328KB)","adroit_door · vs 28-DoF Door MLP (328KB)","HLI 23.7 [310B]","HLI 83.2 [3.0KB]","HLI 80.5 [S] (95.8 / 92.6)","79.3 / 61.2 (Ref 50.2)","+31.4 OOD (64×)"],
+      ["adroit_hammer","robotics","26-DoF 灵巧手重锤砸钉 · vs Hammer MLP (333KB)","adroit_hammer · vs 26-DoF Hammer MLP (333KB)","HLI 16.4 [301B]","HLI 90.1 [1.9KB]","HLI 80.1 [S] (97.9 / 97.8)","95.5 / 87.3 (Ref 59.5)","+10.5 OOD (69×)"],
+      ["adroit_relocate","robotics","30-DoF 灵巧手湿滑重球 · vs Relocate MLP (330KB)","adroit_relocate · vs 30-DoF Sphere MLP (330KB)","HLI 32.1 [282B]","HLI 92.7 [2.0KB]","HLI 83.9 [S] (97.1 / 94.4)","74.3 / 57.3 (Ref 48.4)","+37.2 OOD (94×)"],
+      ["dactyl_tactile","robotics","20-DoF Dactyl 92触点转魔方 · vs Tactile MLP (448KB)","dactyl_tactile · vs 92-Touch Cube MLP (448KB)","HLI 29.7 [181B]","HLI 81.2 [1.1KB]","HLI 75.5 [A] (89.8 / 77.5)","64.1 / 34.2 (Ref 39.8)","+43.3 OOD (96×)"],
+      ["cheetah_sprint","robotics","6-DoF 猎豹重载湿滑飞奔 · vs HalfCheetah MLP (284KB)","cheetah_sprint · vs HalfCheetah MLP (284KB)","HLI 18.9 [196B]","HLI 18.1 [1.0KB]","HLI 75.7 [A] (86.1 / 76.9)","68.8 / 36.2 (Ref 42.2)","+40.7 OOD (64×)"],
+      ["walker_biped","robotics","6-DoF 双足行者动态奔跑 · vs Walker2d MLP (284KB)","walker_biped · vs Walker2d MLP (284KB)","HLI 11.2 [210B]","HLI 38.8 [1.7KB]","HLI 82.7 [S] (99.6 / 86.3)","88.9 / 72.4 (Ref 54.8)","+13.9 OOD (109×)"],
+      ["pde_vs_fno","discovery","Burgers 刀锋激波 PDE · vs 279K FNO-1D (1.09MB)","pde_vs_fno · vs 279K Fourier FNO-1D (1.09MB)","HLI 60.1 [521B]","HLI 81.5 [805B]","HLI 93.3 [SS] (100.0 / 99.5)","97.2 / 34.5 (Ref 41.0)","+65.0 OOD (850×)"],
+      ["fmnist_real","vision","真实 Fashion-MNIST 强光服饰 · vs 422K ConvNet (1.65MB)","fmnist_real · vs 422K LeNet-BN ConvNet (1.65MB)","HLI 83.4 [268B]","HLI 86.0 [350B]","HLI 77.1 [A] (85.5 / 83.6)","85.9 / 50.4 (Ref 42.3)","+33.2 OOD (372×)"],
+      ["omniglot_real","vision","真实 Omniglot 世界文字 1-Shot · vs 112K ProtoNet (437KB)","omniglot_real · vs 112K ProtoConvNet (437KB)","HLI 44.3 [234B]","HLI 80.7 [312B]","HLI 77.5 [A] (88.6 / 69.1)","80.8 / 37.8 (Ref 43.3)","+31.4 OOD (150×)"],
+      ["cifar10_real","vision","真实 CIFAR-10 自然图像 · vs 256K ConvNet-BN (1.00MB)","cifar10_real · vs 256K 4-Layer ConvNet (1.00MB)","HLI 48.9 [268B]","HLI 70.0 [350B]","HLI 61.2 [B] (61.0 / 48.8)","73.5 / 37.8 (Ref 38.8)","+11.0 OOD (206×)"],
+      ["hex_vs_convnet","discovery","7×7 Hex 全局博弈 · vs 194K AlphaGo ResNet (756KB)","hex_vs_convnet · vs 194K Residual HexConvNet (756KB)","HLI 7.7 [217B]","HLI 66.1 [1.7KB]","HLI 76.6 [A] (62.5 / 100.0)","50.0 / 50.0 (Ref 39.7)","+50.0 OOD (156×)"],
+      ["code_vs_gpt","discovery","真实 Python 代码流预测 · vs 356K Causal GPT (1.39MB)","code_vs_gpt · vs 356K Causal GPT (1.39MB)","HLI 60.9 [384B]","HLI 71.4 [467B]","HLI 67.6 [B] (55.1 / 46.4)","42.1 / 27.9 (Ref 30.4)","+18.5 OOD (525×)"],
+      ["train_real_mlp","discovery","真实 7.6万参数 MLP 优化器 · vs PyTorch AdamW (298KB)","train_real_mlp · vs AdamW on 76K MLP (298KB)","HLI 74.2 [101B]","HLI 84.9 [1.0KB]","HLI 78.7 [S] (79.4 / 80.0)","78.8 / 74.6 (Ref 53.8)","+5.4 OOD (164×)"]
+    ];
+
+    let curTrk = "all";
+    document.querySelectorAll("#fltRow .fbtn").forEach(b => b.onclick = () => {
+      curTrk = b.dataset.trk;
+      document.querySelectorAll("#fltRow .fbtn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderTable();
+    });
+
+    function renderTable() {
+      const zh = html.dataset.lang === "zh";
+      const sub = ROWS.filter(r => curTrk === "all" || r[1] === curTrk);
+      let htmlRows = sub.map(r => {
+        const lab = LAB_FOR_TASK[r[0]] || "lab1";
+        return `<tr onclick="window.location.href='demo.html?arena=${r[0]}#${lab}'">
+          <td><span class="tag">${r[1]}</span></td>
+          <td style="font-weight:600;">${zh ? r[2] : r[3]} <span class="mono" style="color:var(--cyan);font-size:11px;">↗</span></td>
+          <td class="num" style="color:var(--ink4)">${r[4]}</td>
+          <td class="num">${r[5]}</td>
+          <td class="num win">${r[6]}</td>
+          <td class="num nncol">${r[7]}</td>
+          <td class="num win">${r[8]}</td>
+        </tr>`;
+      }).join("");
+
+      if (curTrk === "all") {
+        htmlRows += `<tr onclick="window.location.href='demo.html'" style="font-weight:800;background:#111C30;">
+          <td><span class="tag" style="background:var(--code);color:#04130E;">ALL 16</span></td>
+          <td>${zh ? "16 项大满贯盲测算术均值 (100% HLI 合规审计通过)" : "16-ARENA HLI GRAND-SLAM MEAN (100% HLI Audited)"}</td>
+          <td class="num" style="color:var(--ink3)">HLI 36.53 [262B]</td>
+          <td class="num">HLI 69.57 [1.2KB]</td>
+          <td class="num win">HLI 77.95 [S] (86.3 / 80.7)</td>
+          <td class="num nncol">70.8 / 44.6 (Ref 42.5)</td>
+          <td class="num win">16/16 WINS (167×)</td>
+        </tr>`;
+      }
+      document.getElementById("tb").innerHTML = htmlRows;
+    }
+    renderTable();
   </script>
 </body>
 </html>
