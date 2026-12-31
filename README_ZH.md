@@ -1,58 +1,133 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo_wordmark_dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo_wordmark_light.svg" />
-  <img alt="NanoHeuristic Logo" src="assets/brand/logo_wordmark_dark.svg" width="540" />
-</picture>
+<img src="assets/readme/banner.png" alt="NanoHeuristic" width="100%" />
 
-<h3>基于 Heuristic Learning Index (HLI) 的「简单 · 实效 · 合规」启发式代码学习评估体系<br/><sub>16 项真实竞技场对决 8 大深度神经网络家族 · 统一综合评估「Learning 过程总消耗 × 程序大小代码量 × 最终盲测泛化效果」</sub></h3>
+<h3>几 KB 可读代码，对决训练好的神经网络。</h3>
 
 <p>
-  <a href="https://trinkle23897.github.io/beating-neural-nets/"><img src="https://img.shields.io/badge/致敬与灵感-Jiayi%20Weng%20(%40trinkle23897)-0F766E?style=flat-square" alt="Inspired by Jiayi Weng" /></a>
-  <a href="docs/HLI_CHARTER.md"><img src="https://img.shields.io/badge/Heuristic%20Learning%20Index-77.95%20%5BS%5D%20(对比%20NN参照%2042.5)-10B981?style=flat-square" alt="HLI 77.95" /></a>
-  <a href="benchmarks/v62_oracle_hli.json"><img src="https://img.shields.io/badge/对决%20H200%20PyTorch%20神经网络-16%2F16%20全胜%20(浓缩%20167x)-38BDF8?style=flat-square" alt="16/16 Wins" /></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/Docs-English-1A73E8?style=flat-square" alt="English" /></a>
+  <a href="https://waynejin0918.github.io/NanoHeuristic/"><b>项目主页</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://waynejin0918.github.io/NanoHeuristic/demo.html"><b>交互实验室</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/HLI_CHARTER.md"><b>HLI 评估协议</b></a>
+  &nbsp;·&nbsp;
+  <a href="README.md"><b>English</b></a>
 </p>
 
-<br />
-
-<img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic" width="94%" />
+<p>
+  <img src="https://img.shields.io/badge/任务-16-225D8E?style=flat-square" alt="16 tasks" />
+  <img src="https://img.shields.io/badge/领域-6-225D8E?style=flat-square" alt="6 domains" />
+  <img src="https://img.shields.io/badge/神经网络基线-8_类-D95E34?style=flat-square" alt="8 families" />
+  <img src="https://img.shields.io/badge/盲测胜场-16%2F16-225D8E?style=flat-square" alt="16/16" />
+</p>
 
 </div>
 
 <br />
 
-## 我们的核心目标与 `Heuristic Learning Index (HLI)` 评估体系
+<p align="center">
+  <img src="assets/nanoheuristic_10s_hero.gif" alt="NanoHeuristic" width="100%" />
+</p>
 
-致敬 **Jiayi Weng（[`@trinkle23897`](https://github.com/Trinkle23897)）** 的 [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/)，我们的目标是在更多真实下游任务上构建**简单（10 行 `register_simple_task` 接入新任务）、实效（直面 8 大真实 PyTorch 神经网络家族）、合规（AST 零神经网络沙箱 + 香农熵防 Base64 权重偷渡 + SHA-256 零 OOD 泄漏账本）**的启发式学习标准评估体系（详见 [docs/HLI_CHARTER.md](docs/HLI_CHARTER.md)）：
+NanoHeuristic 想回答一个问题：**数据分布一旦偏移，纯手写、可读的 Python 代码能比训练好的神经网络走多远？** 没有权重，没有反向传播。每个解法都是一个一分钟能读完的文件，在真实任务的分布偏移盲测集上，和真实训练的 PyTorch 模型正面对比。
 
-$$\text{HLI}(p, \mathcal{L}) = G_{\text{comp}}(p, \mathcal{L}) \times \left[ 0.55\,\mathcal{Q}(p) + \min\!\left(1, \frac{\mathcal{Q}(p)}{45}\right) \cdot \Big( 0.25\,\mathcal{P}(p) + 0.20\,\mathcal{E}(\mathcal{L}) \Big) \right]$$
+灵感来自翁家翌（[@trinkle23897](https://github.com/Trinkle23897)）的 [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/)，我们想看看这个思路能不能推广到更多领域。
 
-- **`HLI-Q`（55% · 最终效果）**：`0.35 * ID + 0.65 * Blind OOD` + 对决实训 PyTorch 神经网络胜率增益 + 实时推理延迟达标率。
-- **`HLI-P`（25% · 程序大小与代码量）**：联合度量可执行字节数 `code_bytes`、`zlib_bytes`（最小描述长度 MDL 代理）、语法树复杂度 `ast_nodes` 与有效行数 `SLOC`。
-- **`HLI-E`（20% · Learning 过程总消耗）**：审计账本 `LearningLedger` 统一计量合成总 Token 数、ID 评估试验次数与墙钟耗时（$\text{LCU} = T_{\text{tok}}/4000 + N_{\text{id}}/8 + T_{\text{sec}}/15$）。
+## 六个领域，一个基准
 
----
+<p align="center">
+  <img src="assets/readme/domains.png" alt="六个领域" width="100%" />
+</p>
 
-## 16 项大满贯竞技场 `HLI` 三维综合评估总榜（`v2_oracle`）
+| | 领域 | 任务 | 神经网络基线 |
+| :-- | :-- | :-- | :-- |
+| 01 | **视觉** | CIFAR-10 · Fashion-MNIST · Omniglot 单样本 | ConvNet · LeNet-BN · ProtoNet |
+| 02 | **代码** | Python 源码逐字节预测 | 两层因果 GPT |
+| 03 | **物理** | 高雷诺数 Burgers 激波 | FNO-1D |
+| 04 | **优化器** | 训练 7.6 万参数 MLP | AdamW |
+| 05 | **博弈** | 7×7 Hex | 残差策略-价值卷积网络 |
+| 06 | **机器人** | 人形 · 双足 · 猎豹 · 四足迷宫 · Franka 厨房 · Adroit 开门 / 锤钉 / 搬运 · Dactyl | DAgger / 行为克隆 MLP |
 
-| 赛道 | 真实竞技场 | PyTorch 神经网络 | 代码体积 (`Zlib MDL`) | 学习总消耗 `LCU` | `ID / OOD` vs NN | **综合 `HLI` (`效果Q/精简P/消耗E`)** |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **`robotics`** | `franka_kitchen` | 3D Panda MLP (`329KB`) | `4.9KB` (`1685B` zlib) | `13.3` (`42K` tok) | **87.5 / 66.1** vs 41.2/9.7 | **72.9 `[A]`** (`80/66/62`) |
-| **`robotics`** | `ant_maze_nav` | 3D AntMaze MLP (`378KB`) | `3.5KB` (`1459B` zlib) | `11.6` (`36K` tok) | **95.6 / 92.8** vs 73.8/25.7 | **83.1 `[S]`** (`95/72/64`) |
-| **`robotics`** | `humanoid_run` | 3D Humanoid MLP (`626KB`) | `3.2KB` (`1411B` zlib) | `11.1` (`33K` tok) | **99.9 / 79.8** vs 38.5/17.3 | **80.9 `[S]`** (`90/74/65`) |
-| **`robotics`** | `cheetah_sprint` | HalfCheetah MLP (`284KB`) | `4.4KB` (`1690B` zlib) | `13.3` (`42K` tok) | **86.1 / 76.9** vs 68.8/36.2 | **75.7 `[A]`** (`85/66/62`) |
-| **`robotics`** | `walker_biped` | Walker2d MLP (`284KB`) | `2.6KB` (`1031B` zlib) | `10.3` (`30K` tok) | **99.6 / 86.3** vs 88.9/72.4 | **82.7 `[S]`** (`90/80/66`) |
-| **`robotics`** | `adroit_door` | 28-DoF Door MLP (`328KB`) | `5.1KB` (`1513B` zlib) | `16.4` (`43K` tok) | **95.8 / 92.6** vs 79.3/61.2 | **80.5 `[S]`** (`95/66/58`) |
-| **`robotics`** | `adroit_hammer` | 26-DoF Hammer MLP (`333KB`) | `4.9KB` (`1389B` zlib) | `16.5` (`42K` tok) | **97.9 / 97.8** vs 95.5/87.3 | **80.1 `[S]`** (`94/67/58`) |
-| **`robotics`** | `adroit_relocate` | 30-DoF Sphere MLP (`330KB`) | `3.5KB` (`1152B` zlib) | `13.9` (`34K` tok) | **97.1 / 94.4** vs 74.3/57.3 | **83.9 `[S]`** (`97/75/61`) |
-| **`robotics`** | `dactyl_tactile` | 92-Touch Cube MLP (`448KB`) | `4.7KB` (`1722B` zlib) | `16.7` (`42K` tok) | **89.8 / 77.5** vs 64.1/34.2 | **75.5 `[A]`** (`86/66/57`) |
-| **`vision`** | `cifar10_real` | 4-Layer ConvNet (`1.00MB`) | `4.9KB` (`1500B` zlib) | `13.7` (`43K` tok) | **61.0 / 48.8** vs 73.5/37.8 | **61.2 `[B]`** (`59/67/61`) |
-| **`vision`** | `fmnist_real` | LeNet-BN ConvNet (`1.65MB`) | `4.4KB` (`1502B` zlib) | `13.3` (`41K` tok) | **85.5 / 83.6** vs 85.9/50.4 | **77.1 `[A]`** (`87/68/62`) |
-| **`vision`** | `omniglot_real` | 4-Block ProtoNet (`437KB`) | `2.9KB` (`1178B` zlib) | `10.4` (`31K` tok) | **88.6 / 69.1** vs 80.8/37.8 | **77.5 `[A]`** (`82/78/66`) |
-| **`discovery`** | `code_vs_gpt` | Causal `GPT` (`1.39MB`) | `2.6KB` (`1208B` zlib) | `9.8` (`28K` tok) | **55.1 / 46.4** vs 42.1/27.9 | **67.6 `[B]`** (`62/80/67`) |
-| **`discovery`** | `pde_vs_fno` | Fourier `FNO-1D` (`1.09MB`) | `1.3KB` (`790B` zlib) | `8.1` (`21K` tok) | **100.0 / 99.5** vs 97.2/34.5 | **93.3 `[SS]`** (`100/98/70`) |
-| **`discovery`** | `train_real_mlp` | `AdamW` on 76K MLP (`298KB`) | `1.8KB` (`740B` zlib) | `9.0` (`25K` tok) | **79.4 / 80.0** vs 78.8/74.6 | **78.7 `[S]`** (`77/91/68`) |
-| **`discovery`** | `hex_vs_convnet` | Residual `HexConvNet` (`756KB`) | `4.9KB` (`1450B` zlib) | `14.9` (`43K` tok) | **62.5 / 100.0** vs 50.0/50.0 | **76.6 `[A]`** (`87/66/60`) |
-| **ALL 16** | **16 场全域均值** | **H200 PyTorch NNs (`622KB`)** | `3.7KB` (`1339B` zlib) | `12.6 LCU` | **86.3 / 80.7** vs 70.8/44.6 | **77.95 `[S]`** (`85/74/63`) |
+每个任务都有同分布测试集和**盲测偏移测试集**（光照与传感器噪声、陌生书写者、粘性降低 10 倍、未见过的代码模块、梯度尖峰、侧向冲击、更硬的门锁、更重的负载……）。写代码和调参的过程中，代码完全接触不到盲测集。
+
+## 结果速览
+
+| | 平均程序大小 | 同分布 / 盲测 | 盲测胜神经网络 | HLI |
+| :-- | :--: | :--: | :--: | :--: |
+| `v0_seed` | 262 B | 25.5 / 16.6 | 1 / 16 | 36.5 · D |
+| `v1_evolved` | 1.2 KB | 62.6 / 52.7 | 11 / 16 | 69.6 · A |
+| **`v2_oracle`** | **3.7 KB** | **86.3 / 80.7** | **16 / 16** | **78.0 · S** |
+| *PyTorch 神经网络* | *622 KB 权重* | *70.8 / 44.6* | — | *42.5 参照* |
+
+差距最大的地方都出现在分布偏移下：28 行谱方法能贴住激波，FNO-1D 却出现振荡；复制指针能复用小 GPT 没见过的变量名；闭环控制器被侧向推了一把还能继续走。神经网络仍然更强的地方（比如干净的 CIFAR-10）表里也如实列出。
+
+<details>
+<summary><b>16 项任务完整榜单</b></summary>
+<br />
+
+| 领域 | 任务 | 网络权重 | 代码 | 代码 同分布 / 盲测 | 网络 同分布 / 盲测 | HLI |
+| :-- | :-- | --: | --: | :--: | :--: | :--: |
+| 机器人 | `franka_kitchen` | 329 KB | 4.9 KB | 87.5 / 66.1 | 41.2 / 9.7 | 72.9 A |
+| 机器人 | `ant_maze_nav` | 378 KB | 3.5 KB | 95.6 / 92.8 | 73.8 / 25.7 | 83.1 S |
+| 机器人 | `humanoid_run` | 626 KB | 3.2 KB | 99.9 / 79.8 | 38.5 / 17.3 | 80.9 S |
+| 机器人 | `cheetah_sprint` | 284 KB | 4.4 KB | 86.1 / 76.9 | 68.8 / 36.2 | 75.7 A |
+| 机器人 | `walker_biped` | 284 KB | 2.6 KB | 99.6 / 86.3 | 88.9 / 72.4 | 82.7 S |
+| 机器人 | `adroit_door` | 328 KB | 5.1 KB | 95.8 / 92.6 | 79.3 / 61.2 | 80.5 S |
+| 机器人 | `adroit_hammer` | 333 KB | 4.9 KB | 97.9 / 97.8 | 95.5 / 87.3 | 80.1 S |
+| 机器人 | `adroit_relocate` | 330 KB | 3.5 KB | 97.1 / 94.4 | 74.3 / 57.3 | 83.9 S |
+| 机器人 | `dactyl_tactile` | 448 KB | 4.7 KB | 89.8 / 77.5 | 64.1 / 34.2 | 75.5 A |
+| 视觉 | `cifar10_real` | 1.00 MB | 4.9 KB | 61.0 / 48.8 | 73.5 / 37.8 | 61.2 B |
+| 视觉 | `fmnist_real` | 1.65 MB | 4.4 KB | 85.5 / 83.6 | 85.9 / 50.4 | 77.1 A |
+| 视觉 | `omniglot_real` | 437 KB | 2.9 KB | 88.6 / 69.1 | 80.8 / 37.8 | 77.5 A |
+| 代码 | `code_vs_gpt` | 1.39 MB | 2.6 KB | 55.1 / 46.4 | 42.1 / 27.9 | 67.6 B |
+| 物理 | `pde_vs_fno` | 1.09 MB | 1.3 KB | 100.0 / 99.5 | 97.2 / 34.5 | 93.3 SS |
+| 优化器 | `train_real_mlp` | 298 KB | 1.8 KB | 79.4 / 80.0 | 78.8 / 74.6 | 78.7 S |
+| 博弈 | `hex_vs_convnet` | 756 KB | 4.9 KB | 62.5 / 100.0 | 50.0 / 50.0 | 76.6 A |
+
+数据来源：[`benchmarks/v62_oracle_hli.json`](benchmarks/v62_oracle_hli.json)
+</details>
+
+## 怎么打分
+
+只看准确率，会鼓励 50 KB 的特判和无上限的暴力搜索。NanoHeuristic 用 **Heuristic Learning Index（HLI，0–100）** 给每个提交打分：
+
+- **效果（55%）**：同分布与盲测得分（偏重盲测），以及相对神经网络基线的优势。
+- **精简（25%）**：程序的字节数、zlib 压缩大小和语法树大小。
+- **学习成本（20%）**：写出这段代码所用的 token、同分布评估次数和耗时。
+
+提交必须通过三项检查，否则记零分：不引入神经网络 / 自动求导 / I/O 库；没有偷渡权重（字面量大小与字节熵检测）；SHA-256 账本证明从未接触盲测集。
+
+<details>
+<summary><b>公式</b></summary>
+<br />
+
+$$\text{HLI} = G_{\text{comp}} \times \left[ 0.55\,\mathcal{Q} + \min\!\left(1, \tfrac{\mathcal{Q}}{45}\right)\left(0.25\,\mathcal{P} + 0.20\,\mathcal{E}\right) \right]$$
+
+每一项的定义见 [`docs/HLI_CHARTER.md`](docs/HLI_CHARTER.md)。
+</details>
+
+## 快速开始
+
+```bash
+pip install -e ".[dev]"
+
+# 评测全部 16 个任务
+OMP_NUM_THREADS=8 nanoheuristic suite --dir nanoheuristic/solutions/oracle --tier v2_oracle
+
+# 单个程序对决它的神经网络基线
+nanoheuristic eval --task pde_vs_fno --solution nanoheuristic/solutions/oracle/pde_vs_fno.py
+
+# 只用同分布数据的可审计学习循环，并校验提交
+nanoheuristic learn --task pde_vs_fno --solution nanoheuristic/solutions/small_harness/pde_vs_fno.py --rounds 2
+nanoheuristic verify-submission benchmarks/v62_oracle_hli.json
+```
+
+用 `register_simple_task` 大约十行就能接入新任务，详见[评估协议](docs/HLI_CHARTER.md)。
+
+## 参与贡献
+
+最有价值的贡献是新任务：系统启发式（KV-Cache 淘汰、调度）、时间序列、表格数据偏移。仓库里有[提议新任务](.github/ISSUE_TEMPLATE/propose_task.md)和[提交启发式](.github/ISSUE_TEMPLATE/submit_heuristic.md)的 Issue 模板。
+
+## 致谢
+
+灵感来自翁家翌的 [*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/)（[仓库](https://github.com/Trinkle23897/beating-neural-nets)）。
